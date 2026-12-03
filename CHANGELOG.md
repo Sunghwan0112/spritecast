@@ -3,6 +3,48 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.38.0 — 2026-12-03 — weapons to hold (CC0), pixel sets at one body size, a character's 3D from its three drawn views
+
+- Fixed *(the user: "the bag is on one side - mirrored, it came out on both"; then "why two sides at all - one is enough, symmetric or
+  not")*: Tripo was given the turnaround's left view as the right one mirrored, and a chibi mage's satchel, worn across the body, came out
+  on both hips. Tripo now gets the three drawn views only (front, right, back) and makes the left side itself: one bag, one strap, coloured.
+  Meshy keeps the mirrored left (from three it smeared the left side's colours - reference/character.md).
+- Fixed *(the user: "the sides are not cut clean")*: each turnaround view was cut with a 40 px margin that took in the next figure's
+  fingertips and hat star - Tripo made them a piece floating by the hand. The margin is kept white now.
+- Fixed: a ground line drawn under all three figures joined them into one ("expected three figures, found 1"); a thin band of dark rows
+  across the sheet is taken out before the figures are found - only where it lies on the paper, white above and below it (three
+  skirts side by side at one height read as a line, and a band whitened through them became thin strings in the model that stretched
+  in the walk: the user, "the merchant's hand is odd when she walks").
+- **pixelart.py --body N** *(the user: "they are all different sizes" - "is it a skill-update level?")*: four chibi characters asked at the
+  same --px 96 came out with bodies a fifth apart - the height counted a hat: the witch hat made the mage's body small, the hatless
+  merchant's big. --body sizes by the NECK bone instead (the feet to it N px, a head, a hat or hair above as tall as it comes; read off the
+  rig, charlib.neck_fraction) and sets --px from it; the same --body for every character of one game gives them one body size.
+- Fixed *(the user: "they float above their shadows")*: a pixel set asked big (--px 113-124) came back smaller than asked - the image model
+  draws its squares at a size of its own (8.6 px where the guide had 6) - but its shadows were made at the asked size, a third too big,
+  the feet standing above their middle. Each shadow is now made at the size the sprites really came out and laid on their own feet.
+- Fixed *(the user: "the size goes up and down a little - big is fine, but the proportion must hold")*: a sheet's figure size was searched from
+  0.86 of the render up; asked big, the figures came back about 0.75, every sheet read as 0.86 and none was corrected - the mage's last
+  two frames, drawn on a sheet with squares 8 % smaller, came out 9 % bigger. Searched from 0.5 now: every sheet brought to one size
+  (each frame's head the same width to a pixel), and the shadows sized right with it.
+- README: the chibi knight's slash (the bundled CC0 short sword in hand) and the mage's cast from her open hand *(the user: "can the warrior
+  attack and the mage cast?"; a wand tried, then "cast by hand - the hand's angle is unnatural")*, on
+  bundled moves (Quaternius's Sword_Attack; his spell enter, hold, shoot and exit joined by compose.py), with bundled pixel effects
+  (docs/chibi-attack.gif). reference/pixel.md: build every animation of a set at once (--clips walk,slash) - one alone drops the others.
+- **A 3D sword in the hand** *(the user: "the knight's sword looks odd - didn't we have CC0 assets?")*: `props/short-sword.glb`, Quaternius's
+  CC0 short sword (Low Poly Medieval Weapons), with `"hold": {"kind": "sword", "model": "short-sword.glb"}` - rendered as a sword (blade,
+  guard, grip) instead of the plain stick, so the image model draws the sword it sees. The crossguard is found as the model's widest slice and
+  the fist closes halfway between it and the pommel (render_char.html swordModel). props/README.md lists the held things and their licenses.
+  And the rest of that pack *(the user: "can it hold those weapons too?")*: `dagger`, `long-sword`, `katana`, `axe`, `club`, `spear` - an axe,
+  a club or a spear held by `"grip_at"` (a share of its length from the end held; set in its .json), each rendered in the chibi knight's
+  hand through his sword attack and looked at.
+- Fixed: an action that held a thing and then held none (the chibi mage's wand taken away - the user: "the hand's angle is unnatural, cast
+  by hand") kept its old held/body renders, and pixelart.py stopped on their other size; `render` clears them with the hold.
+- **`"canvas"` for the walk** *(the user: "the mage's shadow is cut")*: a tall witch hat's shadow, cast up-left by the sun, ran off the walk's
+  512 picture and was cut flat at its edge. The spec's `"canvas"` (px at the 512 scale, the same middle and figure size - as an action's own)
+  now gives the walk and the standing frame more room, in `render` and in the depth pass alike.
+- README in six languages: four chibi pixel-art characters *(the user: "pixel games are mostly chibi - put in a few")* - each designed on
+  the chibi mannequin, made over its own Tripo model and drawn in one facing, about $0.37 and 75 Tripo credits each (docs/chibi-pixel.gif).
+
 ## 0.37.0 — 2026-12-03 — 20 person mannequins (thanks to Tripo)
 
 - **Fifteen new person mannequins** *(the user: "let's add many more person mannequins - Tripo gave us API credits")*: a muscular, a

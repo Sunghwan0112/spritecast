@@ -150,7 +150,9 @@ monsters, townspeople - use `creature.py` below, not a 3D model each.
 - **On the mannequin (`creature.py`), most moves need no download** *(the user)*: Quaternius's Universal Animation Library 1 and 2 and
   RobotExpressive (CC0) come with the skill (`motions/`, credited in README) and are read as they are, joined into a new move by `compose.py`, straightened and kept on the ground as they are carried
   - creature.md "Moves from elsewhere". Mixamo still works; offer it when no free move fits.
-- **Weapons and effects on the mannequin**: a held 3D model (`"hold": {"kind": "pistol", "model": "pistol.glb"}` - `props/`), both hands
+- **Weapons and effects on the mannequin**: a held 3D model (`"hold": {"kind": "pistol", "model": "pistol.glb"}` - `props/`; a sword:
+  `"hold": {"kind": "sword", "model": "short-sword.glb", "length": 0.5}` - and `dagger`, `long-sword`, `katana`, `axe`, `club`, `spear`: Quaternius's
+  CC0 weapons in `props/` (props/README.md: their lengths), the fist found on the grip), both hands
   on it (`"support"`), and effects for drawn sprites (`"trail"`: `"muzzle"` for a shot - with its bullet, a sprite of its own the exported
   character fires; `"slash"` for a cut; `"lightning"` - a bolt drawn at sprite size, a ring on a sideways cut, an afterimage, the body lit at
   the hit, a strike into the ground, each a kind turned off by frame in `bodyedit.py`) - creature.md "A thing of its own in the hand"; a
@@ -199,7 +201,8 @@ For what a game needs many of, no 3D model of each is made. A spec with `"style"
   PAID picture a facing (~$0.06 each; `walk --only south-east` first, show it, then the rest), the design may be the side view's.
   `out/walk-<facing>.png`, `out/stand-<facing>.png`, an `anchor` (the ground under the figure) and a `[across, down]` step each.
 - **Pixel art - from the side or from above: the character's own 3D model** (Tripo: `charpipe.py` + `pixelart.py`, as the Rain Girl game
-  was made), not the mannequin - the user's call: the mannequin is for painted sprites. Shrunk to sprite pixels it leaves the image model
+  was made), not the mannequin - the user's call: the mannequin is for painted sprites. Several characters for one game: the same
+  `pixelart.py --body N` for each (sized by the neck bone - a hat does not shrink the body as it does by `--px`). Shrunk to sprite pixels it leaves the image model
   too little to follow (a held umbrella a line one pixel wide hung down in three frames of eight where the 3D swung it forward; a walk's
   legs came out wrong). `"pixel": 96` still runs on the mannequin (`pixeldesign` first, two PAID sheets a facing ~$0.07 each, actions in
   the side view ~3 sheets; `mannequin` prints a NOTE) - only when the user asks for it after hearing this.

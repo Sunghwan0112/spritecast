@@ -428,6 +428,10 @@ a postura (3 frames do rig), golpeia com o efeito de água, volta a subir (mais 
 
 </details>
 
+<p align="center"><img src="docs/chibi-pixel.gif" alt="Quatro personagens chibi em pixel art andando em direção à câmera sobre um piso isométrico, cada um com sua sombra: uma maga de chapéu de bruxa, um jovem cavaleiro de capa vermelha, um fazendeiro de chapéu de palha e uma comerciante de avental" width="100%"><br><b>Chibi, como a maioria dos jogos de pixel.</b> Cada um foi desenhado sobre o manequim chibi, depois feito sobre o próprio modelo 3D (Tripo - pixel art sempre usa o seu) e desenhado em uma direção, todos com o mesmo tamanho de corpo (<code>--body 68</code>, para que um chapéu não encolha quem o usa): uns $0.37 e 75 créditos da Tripo cada.</p>
+
+<p align="center"><img src="docs/chibi-attack.gif" alt="O cavaleiro chibi golpeando com uma espada curta e a maga chibi lançando um feitiço com a mão aberta, com um rastro de espada e um brilho arcano nos dedos, dos efeitos de pixel incluídos" width="70%"><br>Os ataques, com movimentos gratuitos que vêm com o SpriteCast: o ataque de espada do Quaternius para o cavaleiro (na mão, a espada curta CC0 incluída); para a maga, os movimentos de feitiço dele (entrada, espera, disparo e saída) unidos em um (<code>compose.py</code>), lançado com a mão aberta. O rastro e o brilho arcano são efeitos de pixel incluídos. Uns $0.22 por movimento.</p>
+
 Para um jogo desenhado em pixels - um beat 'em up, um jogo de luta, um plataforma de fliperama - o mesmo personagem como pixel art de verdade, com cerca de 100 px
 de altura: uma cor por pixel, uma paleta de umas 40, um contorno escuro, sem desfoque, e a sombra 3D de cada frame. Não é um redimensionamento dos
 frames pintados: a ordem é ao contrário.

@@ -38,6 +38,29 @@ def facing(src):
     return -math.degrees(math.atan2(v[0], v[2]))
 
 
+def neck_fraction(src):
+    """how far up the figure its NECK bone is, of its whole height (the mesh's lowest point to its highest - a hat's tip, spiky hair), at rest.
+    pixelart.py --body sizes by it: the hat and the hair above the neck do not count (0.37.1 - four chibi characters asked at the same
+    96 px came out with their bodies a fifth apart: a tall witch hat made the mage's body small, a hatless merchant's big)"""
+    js, _ = read_glb(src); nodes = js['nodes']; parent = {c: i for i, n in enumerate(nodes) for c in n.get('children', [])}
+    def mat(n):
+        if 'matrix' in n: return np.array(n['matrix'], float).reshape(4, 4).T
+        x, y, z, w = n.get('rotation', [0, 0, 0, 1]); sc = n.get('scale', [1, 1, 1]); m = np.eye(4)
+        m[:3, :3] = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                              [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]) * sc
+        m[:3, 3] = n.get('translation', [0, 0, 0]); return m
+    def world_y(i):
+        m = mat(nodes[i])
+        while i in parent: i = parent[i]; m = mat(nodes[i]) @ m
+        return m[1, 3]
+    name = {(n.get('name') or '').split(':')[-1]: i for i, n in enumerate(nodes)}
+    if 'Neck' not in name: return None
+    ys = [v for n in nodes if 'mesh' in n for pr in js['meshes'][n['mesh']]['primitives']
+          for v in (js['accessors'][pr['attributes']['POSITION']]['min'][1], js['accessors'][pr['attributes']['POSITION']]['max'][1])]
+    lo, hi = min(ys), max(ys)                     # (a skinned mesh's positions are where it stands at rest, its node's own place not applied)
+    return (world_y(name['Neck']) - lo) / (hi - lo) if hi > lo else None
+
+
 def turn_root(src, dst, deg):
     """the scene's root nodes turned deg about +Y"""
     import math
