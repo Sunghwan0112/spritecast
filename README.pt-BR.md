@@ -7,14 +7,14 @@
 <p align="center"><b>Entra uma ilustração. Sai um personagem de jogo.</b><br>
 Um gerador de sprites 2D para o Claude Code, isométrico ou de rolagem lateral: caminhadas em 8 direções, ações e pixel art<br>
 no ângulo de câmera do seu jogo, uma sombra 3D sob cada frame, os props para ficar ao lado deles -<br>
-e, sem Tripo nem um modelo 3D de cada um, personagens, monstros e moradores da vila desenhados sobre o manequim 3D do SpriteCast.</p>
+e, sem um modelo 3D de cada um, personagens, monstros e moradores da vila desenhados sobre o manequim 3D do SpriteCast.</p>
 
-<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a> <a href="https://www.tripo3d.ai"><img src="https://img.shields.io/badge/thanks%20to-Tripo-111111?style=flat" alt="Thanks to Tripo - API credits for the mannequins"></a></p>
 
 <p align="center">
 <a href="#o-que-você-pode-fazer">O que você pode fazer</a> ·
 <a href="#personagens-que-andam">Personagens</a> ·
-<a href="#sem-tripo-um-andar-sobre-o-manequim-3d-do-spritecast">Sem Tripo</a> ·
+<a href="#manequim-um-andar-sobre-o-manequim-3d-do-spritecast">Manequim</a> ·
 <a href="#um-jogo-de-rolagem-lateral-uma-direção-e-monstros-desenhados-em-2d">Rolagem lateral</a> ·
 <a href="#pixel-art-tamanho-de-fliperama">Pixel art</a> ·
 <a href="#props-e-cenário">Props</a> ·
@@ -42,7 +42,7 @@ todo frame é a mesma pessoa, e ela anda de verdade.
 
 <p align="center"><img src="docs/fashion-show.gif" alt="A mesma mulher andando por um tapete vermelho em direção à câmera, vista de cima, com quatro looks um após o outro - um vestido azul-claro, um trench coat bege, um blazer grafite oversized, uma jaqueta de couro preta - com fotógrafos disparando flashes atrás de cordões de veludo" width="100%"><br><i>Uma mulher, quatro looks, num tapete vermelho: cada roupa desenhada sobre a mesma caminhada do manequim feminino, vista de cima e vindo em nossa direção. Um design e uma caminhada de 8 quadros por look, $0.12 cada - troque a roupa, os movimentos ficam.</i></p>
 
-<p align="center"><b>A grande atualização (0.32).</b> Todo movimento é desenhado sobre o próprio manequim 3D do SpriteCast - sem Tripo, sem um modelo 3D do seu personagem.<br>
+<p align="center"><b>A grande atualização (0.32).</b> Todo movimento é desenhado sobre o próprio manequim 3D do SpriteCast - sem fazer um modelo 3D do seu personagem.<br>
 O modelo de imagem segue a pose do manequim <b>e as suas proporções</b> - a altura, o comprimento dos membros, o corpo - então é o manequim que decide a forma do seu personagem e como ele se move.<br>
 Por isso o manequim é o mais importante, e cada um é feito com cuidado.<br>
 Uma caminhada, qualquer um dos 86 movimentos gratuitos que vêm com a skill (ataques, um giro, um joinha), uma espada ou uma pistola na mão, as poses entre dois movimentos, o rastro de um golpe - direto para Godot, Phaser, Unity e Aseprite.<br>
@@ -58,13 +58,21 @@ Uma caminhada, qualquer um dos 86 movimentos gratuitos que vêm com a skill (ata
 
 <p align="center"><b>Confira a olho e corrija sem redesenhar.</b> Um modelo de imagem pode, de vez em quando, dar um quadro estranho no meio de um movimento. <code>bodyedit.py</code> toca a sequência inteira, um movimento após o outro, e deixa tirar um quadro, copiá-lo, mudar a ordem, ajustar as proporções e apagar o branco que sobrou, vendo o resultado na hora.<br>Na maioria das vezes não há nada a corrigir; quando há, você vê e conserta aqui em vez de pagar por outro desenho. O processo já iguala automaticamente, até certo ponto, as cabeças entre os movimentos; se uma ainda não bater, ou as pernas ou o tronco saírem de outro tamanho que na folha anterior, ajuste aqui também: não dá muito trabalho, e com as novas versões do GPT Image as proporções devem se manter melhor de uma folha para outra.<br><img src="docs/bodyedit.png" alt="bodyedit.py: os quadros da caminhada, a ordem de reprodução com mover, copiar e tirar, e todos os movimentos encadeados" width="80%"></p>
 
-<p align="center">Manequins hoje: um homem, uma mulher, um menino, uma menina, uma criança, um animal de quatro patas que se ajusta a qualquer corpo e um lagarto. <b>Mais tipos virão, um a um.</b></p>
+<p align="center"><img src="docs/mannequins.gif" alt="Vinte manequins lisos andando no lugar, lado a lado em escala diante de uma régua de alturas: um bebê, um chibi, uma criança, um anão, uma menina, um menino, uma senhora, uma mulher robusta, uma mulher idol, uma mulher, uma mulher curvilínea, um senhor, uma mulher musculosa, um homem robusto, um homem, um homem idol, uma mulher alta, um homem musculoso, um homem alto e um gigante" width="100%"></p>
+
+<p align="center"><img src="docs/people-drawn.gif" alt="Quinze personagens modernos em estilo anime andando no lugar em escala, um desenhado sobre cada manequim novo: um bebê de capa de chuva amarela, uma colegial chibi, um mecânico anão, uma avó, a dona de um café, uma idol de K-pop, uma cantora de jazz de vermelho, um avô, uma atleta, um chef, um idol, uma modelo de vestido verde, um personal trainer, um modelo de casaco longo e um segurança gigante" width="100%"><br><i>Um personagem desenhado sobre cada manequim novo - um design e uma caminhada de 8 quadros, $0.12 cada. O corpo vem do manequim: a barriga do chef, as costas curvadas dos avós, o passo curto do anão.</i></p>
+
+<p align="center"><img src="docs/wrong-mannequin.gif" alt="Os mesmos três designs - um mecânico anão, um chef barrigudo, uma colegial chibi - andando ao lado do manequim sobre o qual foram desenhados: no certo mantêm o corpo; no homem ou na mulher básicos o anão ganha pernas longas, o chef perde a barriga e a chibi fica de cabeça pequena e pernas longas" width="90%"><br><b>Por que o manequim certo importa.</b> O mesmo design, andando sobre dois manequins: o modelo de imagem segue as proporções do manequim mais que as do design - no homem básico o anão ganha pernas longas e o chef perde a barriga; na mulher a chibi fica de cabeça pequena e pernas longas. Escolha o corpo, ou deixe a descrição escolher.</p>
+
+<p align="center"><b>Agora 20 manequins de pessoas (0.37).</b> Um homem e uma mulher em muitos tipos de corpo - musculoso, robusto, idoso, alto, magro de idol, curvilíneo - e um menino, uma menina, uma criança, um bebê, um anão, um gigante e um chibi, além do animal de quatro patas e do lagarto.<br>O modelo de imagem desenha seu personagem no corpo do manequim: um estalajadeiro barrigudo continua barrigudo em cada movimento. Diga na descrição - "a stout innkeeper", "an old witch", "a dwarf blacksmith", "a K-pop idol" - e o certo é escolhido, ou dê <code>"mannequin": "heavy_man"</code>.</p>
+
+<p align="center"><b>Valeu, <a href="https://www.tripo3d.ai">Tripo</a>!</b> Obrigado pelos créditos de API que deu ao SpriteCast: os quinze manequins novos foram modelados e riggados com eles. Obrigado!</p>
 
 **Tudo no mesmo ângulo.** O que faz um jogo isométrico parecer feito por IA raramente é um sprite ruim: são coisas vistas de câmeras diferentes, lado a lado. Uma personagem desenhada de cima, em pé sobre um ladrilho quadrado posto plano, ao lado de um coração e uma poção de frente, tirados de um pacote de ícones. Desenhe tudo na mesma vista iso e com a mesma luz - a personagem, as árvores e o chão, e também o coração e a poção que ela pega, cada um a partir do seu próprio modelo 3D com sua sombra - e o jogo deixa de parecer colado. (O que fica preso à tela, como os corações dela no topo, pode continuar de frente: desenhado a partir do mesmo coração 3D.)
 
 ![a mesma cena: à esquerda o jogo antes - um ladrilho de grama quadrado e um coração e uma poção de frente de um pacote de ícones; à direita agora - um campo 3D, e o coração e a poção feitos com modelos 3D no ângulo do jogo, com suas sombras](docs/one-angle.png)
 
-<a name="cost"></a>Grátis e MIT: você paga a OpenAI e a Tripo diretamente (1 crédito da Tripo = $0.01), nada vai para o autor, e cada etapa paga mostra o custo e espera o seu OK. Uma personagem que anda custa uns **$3** com o próprio modelo 3D - ou uns **$0.55** desenhada sobre o manequim 3D do SpriteCast, sem Tripo -, um objeto alguns centavos e um monstro de um jogo de rolagem lateral uns **$0.18**; os guias 3D, a finalização, o chão (um campo, um caminho, poças), as sombras 3D, as transparências, as poses de criaturas, o vento, a exportação para Phaser e Godot e o teste não custam nada.
+<a name="cost"></a>Grátis e MIT: você paga a OpenAI e a Tripo diretamente (1 crédito da Tripo = $0.01), nada vai para o autor, e cada etapa paga mostra o custo e espera o seu OK. Uma personagem que anda custa uns **$3** com o próprio modelo 3D - ou uns **$0.55** desenhada sobre o manequim 3D do SpriteCast -, um objeto alguns centavos e um monstro de um jogo de rolagem lateral uns **$0.18**; os guias 3D, a finalização, o chão (um campo, um caminho, poças), as sombras 3D, as transparências, as poses de criaturas, o vento, a exportação para Phaser e Godot e o teste não custam nada.
 
 <details><summary>quanto custa cada coisa</summary>
 
@@ -91,7 +99,7 @@ Esses são os valores que cada script mostra antes de gastar; as contas vieram u
 
 ![um guarda do castelo andando em 8 direções visto de cima, cada uma ao lado do manequim liso sobre cujo andar ele foi desenhado, cada um com sua sombra](docs/mannequin-walk.gif)
 
-<p align="center"><b><a href="#sem-tripo-um-andar-sobre-o-manequim-3d-do-spritecast">Sem Tripo</a></b>: uma caminhada em 8 direções desenhada sobre o manequim 3D do SpriteCast a partir de um design, uns $0.55, sem fazer um modelo 3D da personagem.</p>
+<p align="center"><b><a href="#manequim-um-andar-sobre-o-manequim-3d-do-spritecast">Manequim</a></b>: uma caminhada em 8 direções desenhada sobre o manequim 3D do SpriteCast a partir de um design, uns $0.55, sem fazer um modelo 3D da personagem.</p>
 
 | | |
 |---|---|
@@ -161,8 +169,8 @@ A mesma garota num mundo pintado de rolagem lateral, caçando o que a chuva acor
 
 ## Personagens que andam
 
-Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, sem Tripo, uns $0.55 por 8
-direções ([abaixo](#sem-tripo-um-andar-sobre-o-manequim-3d-do-spritecast)) - ou **com o próprio modelo 3D** feito no Tripo, uns $3: o que precisa uma personagem que vai segurar uma arma e
+Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, uns $0.55 por 8
+direções ([abaixo](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast)) - ou **com o próprio modelo 3D** feito no Tripo, uns $3: o que precisa uma personagem que vai segurar uma arma e
 atacar.
 
 ![uma ilustração → 3D → frames desenhados → uma caminhada em 8 direções](docs/character.pt-BR.png)
@@ -189,13 +197,13 @@ Com seu próprio GLB com rig (`"rig_glb"`), pule direto para `render`. Quanto cu
 
 Mais opções (várias roupas, o vídeo de prévia, Meshy, a personagem de exemplo com o esqueleto): [docs/guide/characters.md](docs/guide/characters.md#walking-characters) (em inglês).
 
-### Sem Tripo: um andar sobre o manequim 3D do SpriteCast
+### Manequim: um andar sobre o manequim 3D do SpriteCast
 
 ![um guarda do castelo andando em 8 direções visto de cima, cada uma ao lado do manequim liso sobre cujo andar ele foi desenhado, cada um com sua sombra](docs/mannequin-walk.gif)
 
-O SpriteCast vem com manequins 3D lisos: um homem, uma mulher, uma criança e um cachorro, carecas e cinza, com o braço direito (no cachorro, a pata
+O SpriteCast vem com manequins 3D lisos: um homem, uma mulher, uma criança e um cachorro, e desde a 0.37 muitos outros corpos ([as 20 pessoas](#-agora-desenhado-sobre-um-manequim-3d)), carecas e cinza, com o braço direito (no cachorro, a pata
 dianteira direita) em vermelho e a perna direita em amarelo, o braço esquerdo em azul e a perna esquerda em verde. O `creature.py` renderiza andando, com a câmera do jogo, aquele que a sua descrição nomeia (grátis), e o
-modelo de imagem desenha a sua personagem sobre as poses dele: um design e depois uma imagem por direção. Sem Tripo e sem fazer um modelo 3D da
+modelo de imagem desenha a sua personagem sobre as poses dele: um design e depois uma imagem por direção. Sem fazer um modelo 3D da
 personagem: uma caminhada em 8 direções sai por uns $0.54.
 
 ```
@@ -266,7 +274,7 @@ ele faça (levar um golpe, se desfazer, um pulo) como uma folha de quatro moment
   ajustado, cada um manteve o seu porte. Os 8 quadros de um lobo de pedra saíram a menos de 3 px do lugar do manequim.
 - **Uma pessoa.** O design é desenhado em pé como o manequim está, e depois andando sobre as poses dele. Um guarda de capa e uma
   herborista de saia mantiveram fivelas, chaves e trança nos 8 quadros.
-- **O pixel art** não é desenhado no manequim: faça o modelo 3D próprio da personagem no Tripo ([por quê](#sem-tripo-um-andar-sobre-o-manequim-3d-do-spritecast)).
+- **O pixel art** não é desenhado no manequim: faça o modelo 3D próprio da personagem no Tripo ([por quê](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast)).
 - **No jogo** o quadro do andar é lido da distância percorrida (`step` px por passo inteiro), assim patas e pés não escorregam.
 
 <details><summary>um javali e um cervo: o design, o andar desenhado no cachorro como ele era, e no cachorro com as proporções deles</summary>
@@ -282,7 +290,7 @@ ele faça (levar um golpe, se desfazer, um pulo) como uma folha de quatro moment
 O que se apoia com as pernas para os lados já tem manequim: um lagarto (`"mannequin": "lizard"`, ajustado ao comprimento de perna e à
 altura do corpo do design, como o cachorro). As oito pernas de uma aranha, ainda não.
 
-**Um manequim ou o próprio modelo 3D?** Como para qualquer personagem: [quando fazer o próprio modelo 3D](#sem-tripo-um-andar-sobre-o-manequim-3d-do-spritecast).
+**Um manequim ou o próprio modelo 3D?** Como para qualquer personagem: [quando fazer o próprio modelo 3D](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast).
 Detalhes: [reference/creature.md](skills/spritecast/reference/creature.md).
 
 **O cenário visto de lado também é desenhado sobre um modelo 3D.** A muralha atrás deles é um prop: um modelo Tripo feito a partir

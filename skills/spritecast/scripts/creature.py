@@ -1,9 +1,9 @@
 """creature: a monster, an animal or a person drawn straight in 2D - no 3D model of it is made. One design in the look of a picture of yours;
-its walk drawn on the poses of a plain MANNEQUIN (a dog given the design's own proportions; a bald man, woman or child - chosen from "what"
+its walk drawn on the poses of a plain MANNEQUIN (a dog given the design's own proportions; a bald man, woman or child, or one of their builds - chosen from "what"
 when the spec leaves "mannequin" out); any other animation as a sheet of four moments said in words. A side-scrolling game's frames face
 right - a game flips them; "view": "above" draws the walk seen from above in 8 facings (or 4), "pixel": 96 as pixel art.
 
-  a four-legged creature ("mannequin": "dog")                 a person ("mannequin": "man" | "woman" | "child")
+  a four-legged creature ("mannequin": "dog")                 a person ("mannequin": "man" | "woman" | "child" | "old_man" | "dwarf" ... PEOPLE)
     design → mannequin (LOOK) → walk → sheets                   mannequin → design → walk → sheets
 
     python creature.py design    MON.json [--yes] [--again]   PAID (OpenAI, ~$0.06): <name>/design.png, in the look of the spec's "style" picture
@@ -25,7 +25,7 @@ The spec: {"name": "boar", "style": "hero.png", "what": "a stout wild boar ... s
              it when the sheet's first moment is not standing up as the walk does). Every picture is scaled on its own: the model draws its figures at
              a different size in each. "hang": true - a floating thing's frames hang from their tops instead of standing on their bottoms
   mannequin  "dog" (every animal that stands on straight legs under its body - a wolf, a boar, a stag), "lizard" (legs out to the sides and a long
-             tail - a lizard, a newt, a crocodile), "man", "woman", "child", a .glb of your own (an animal's), or false for a creature with no walk of
+             tail - a lizard, a newt, a crocodile), a person (PEOPLE below: "man", "woman", "child", "old_man", "curvy_woman", "dwarf", "chibi" ...), a .glb of your own (an animal's), or false for a creature with no walk of
              this kind (a blob, a cloud: sheets only). Each animal's is fitted to the design: its legs' length, its body's depth
   turn       a person: degrees the body is turned toward the viewer as it walks sideways (45; 0 a flat profile)
   view       "side" (default) or "above": a game seen from above ("pitch" 30) - "facings" 8 | 4 | "cardinal", "mirror": true flips the west ones
@@ -48,7 +48,9 @@ import charpipe as CP, charlib as CL          # noqa: E402
 STANCE = 0.62                                 # of a step, each paw is on the ground (render_char.html legPose: phase < STANCE)
 NEAR = {'fore': 0.75, 'hind': 0.5}            # the near legs' (red: the right ones, RF and RH) place in the step - render_char.html PHASE
 PLANS = ('lizard',)                    # other body plans: a Tripo-made mannequin with its own rig, its walk made on it (render_char.html loadPlan), fitted to the design
-PEOPLE = ('man', 'woman', 'boy', 'girl', 'child'); PACE = 0.6                # the person mannequins; of a person's step, each foot is on the ground (only a fallback now)
+PEOPLE = ('man', 'woman', 'boy', 'girl', 'child', 'toddler', 'muscular_man', 'muscular_woman', 'heavy_man', 'heavy_woman', 'old_man', 'old_woman',
+          'tall_man', 'tall_woman', 'curvy_woman', 'idol_man', 'idol_woman', 'dwarf', 'giant', 'chibi'); PACE = 0.6                # the person mannequins; of a person's step, each foot is on the ground (only a fallback now)
+PEOPLE_SAID = ', '.join(f'"{p}"' for p in PEOPLE)
 DIRS8 = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west']
 ANGLE = {'east': 0, 'north-east': 45, 'north': 90, 'north-west': 135, 'west': 180, 'south-west': 225, 'south': 270, 'south-east': 315}   # on the ground, degrees
 VIEWS = {'south': "walks straight toward the viewer, DOWN the picture - a FRONT view: we see its face and its front",
@@ -77,7 +79,10 @@ PLAIN = 'a plain mannequin, every limb its own colour'
 # hand's z; +90 trailed it flat behind, -90 held it flat ahead, -130 and -160 across the chest - looked at in the renders, 2026-11-28)
 SWORDS = {'small': dict(length=0.55, grip_len=0.11, grip=[0, 0, -25]), 'medium': dict(length=0.9, grip_len=0.15, grip=[0, 0, -40]),
           'large': dict(length=1.3, grip_len=0.28, grip=[0, 0, -60])}
-HEIGHT_M = {'man': 1.75, 'woman': 1.65, 'boy': 1.55, 'girl': 1.5, 'child': 1.25}
+# the bodies after the first five: made with API credits Tripo gave (2026-12-03) - they wear plain fitted shorts (a woman a sports top too) of their own grey
+HEIGHT_M = {'man': 1.75, 'woman': 1.65, 'boy': 1.55, 'girl': 1.5, 'child': 1.25, 'toddler': 0.95,
+           'muscular_man': 1.85, 'muscular_woman': 1.72, 'heavy_man': 1.75, 'heavy_woman': 1.62, 'old_man': 1.68, 'old_woman': 1.55,
+           'tall_man': 1.9, 'tall_woman': 1.8, 'curvy_woman': 1.68, 'idol_man': 1.78, 'idol_woman': 1.65, 'dwarf': 1.35, 'giant': 2.6, 'chibi': 1.0}
 # THE BOY AND THE GIRL (about twelve: the child's head is too big for them, the grown-ups' too small - the user). One model, the boy's: the girl is it with
 # the shoulders narrower and the hips a little wider (her own turnaround, a bare figure of a twelve-year-old girl, OpenAI's safety check turned down)
 GLB = {'girl': 'boy'}; SHAPE = {'girl': {'shoulder_wide': 0.88, 'hip_wide': 1.12}}      # (mannequin.json's words: a mannequin rendered before the four colours has other words - rendered again)
@@ -129,14 +134,14 @@ def load(path):
     if sw:
         sw = {'size': sw} if isinstance(sw, str) else dict(sw); sw['size'] = {'s': 'small', 'm': 'medium', 'l': 'large'}.get(str(sw.get('size', 'medium')).lower()[:1], sw.get('size'))
         if sw['size'] not in SWORDS: sys.exit('spec: "sword" is "small" (a short sword, 0.55 m), "medium" (an arming sword, 0.9 m) or "large" (a greatsword, 1.3 m) - or {"size": .., "hand": "right"}')
-        if not s['person']: sys.exit('spec: "sword" goes with a person\'s mannequin ("man", "woman", "child")')
+        if not s['person']: sys.exit('spec: "sword" goes with a person\'s mannequin (' + PEOPLE_SAID + ')')
         if s['mirrored']: sys.exit('spec: with a "sword" in one hand no facing can be flipped from its pair - the sword would change hands. Take "mirror" out')
         sw.setdefault('hand', 'right')
         sw['shape'] = {**SWORDS[sw['size']], **{k: float(sw[k]) for k in ('length', 'grip_len') if k in sw}}      # ("length", "grip_len": metres of its own - an umbrella 0.75)
     s['sword'] = sw or None
     acts = s.get('actions') or {}
     if acts:
-        if not s['person']: sys.exit('spec: "actions" (a Mixamo clip on the mannequin) go with a person\'s mannequin ("man", "woman", "child"); an animal\'s moves are "sheets"')
+        if not s['person']: sys.exit('spec: "actions" (a Mixamo clip on the mannequin) go with a person\'s mannequin (' + PEOPLE_SAID + '); an animal\'s moves are "sheets"')
         if s['above']: sys.exit('spec: "actions" are drawn in the side view for now ("view": "side")')
         for n_, a_ in acts.items():
             if a_.get('between'):
@@ -516,7 +521,7 @@ def mannequin(s, d, root, args):
     to the distance between its fore and hind feet - walking in the side view. A person: the bald man, woman or child as it is, walking turned `turn` degrees toward the
     viewer (the design is then drawn to IT). Either way its frames are laid out as the guide the walk is drawn on"""
     if s['mannequin'] is None: sys.exit('mannequin: the spec leaves "mannequin" out, and "what" names no man, woman, child (a boy, a girl) or animal on four legs to '
-                                        'choose one by - give it: "mannequin": "man", "woman", "child", "dog" (any four-legged animal), "lizard", an animal\'s .glb of yours, or '
+                                        'choose one by - give it: "mannequin": ' + PEOPLE_SAID + ', "dog" (any four-legged animal), "lizard", an animal\'s .glb of yours, or '
                                         'false (no walk of this kind: sheets only)')
     if not s['mannequin']: sys.exit('mannequin: this spec has "mannequin": false - its animations are "sheets"')
     if s.get('mannequin_by'): print(f'mannequin: "{s["mannequin"]}" - the spec leaves "mannequin" out, and "what" says "{s["mannequin_by"]}" (give "mannequin" for another)')
@@ -560,7 +565,7 @@ def mannequin(s, d, root, args):
     if not (d / 'design.png').exists(): sys.exit('mannequin: `design` first (or put your own design at <name>/design.png: the creature from the side, facing right, on white)')
     B = build(d); L = B['L']; fit = {k: round(B[v] / L, 3) for k, v in (('leg', 'leg'), ('body', 'depth'), ('nose_up', 'nose_up'), ('nose_out', 'nose_out'))}
     glb = HERE.parent / 'mannequins' / f"{s['mannequin']}.glb" if not str(s['mannequin']).endswith('.glb') else (root / s['mannequin'])
-    if not glb.exists(): sys.exit(f'mannequin: {glb} is not there ("mannequin": "dog", "man", "woman", "child", or an animal\'s .glb of your own)')
+    if not glb.exists(): sys.exit(f'mannequin: {glb} is not there ("mannequin": "dog", {PEOPLE_SAID}, or an animal\'s .glb of your own)')
     # ("turn": 0 - an animal is drawn straight from the side, as its design is: left to the side view's default, 45 since 0.29.0, the dog came
     # out turned toward the viewer - the stag's body short, its step 203 px of the render where it walks 251)
     print(f'mannequin: the design asks for {fit} (each a ratio to the distance between its fore and hind feet)')
@@ -1506,7 +1511,10 @@ def seen_words(a_, faces=None):
     return seen
 
 
-WHO = {'man': 'man', 'woman': 'woman', 'boy': 'boy of about twelve', 'girl': 'girl of about twelve', 'child': 'child'}
+WHO = {'man': 'man', 'woman': 'woman', 'boy': 'boy of about twelve', 'girl': 'girl of about twelve', 'child': 'child', 'toddler': 'toddler of about three',
+       'muscular_man': 'heavily muscular man', 'muscular_woman': 'strong athletic woman', 'heavy_man': 'heavy stout man', 'heavy_woman': 'heavy plump woman',
+       'old_man': 'old man, a little stooped', 'old_woman': 'old woman, a little stooped', 'tall_man': 'tall slender man', 'tall_woman': 'tall slender woman',
+       'curvy_woman': 'curvy woman', 'idol_man': 'slim young man of an idol build', 'idol_woman': 'slim young woman of an idol build', 'dwarf': 'stocky dwarf', 'giant': 'huge brutish giant', 'chibi': 'chibi figure, a very big head on a small body'}
 
 
 def legs_still(d, name):

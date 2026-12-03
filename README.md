@@ -7,14 +7,14 @@
 <p align="center"><b>One illustration in. A game character out.</b><br>
 A 2D sprite generator for Claude Code, isometric or side-scrolling: 8-direction walks, actions and pixel art<br>
 at your game's camera angle, a 3D shadow under every frame, the props to stand beside them -<br>
-and, with no Tripo and no 3D model of each, characters, monsters and townspeople drawn over SpriteCast's own 3D mannequin.</p>
+and, with no 3D model of each, characters, monsters and townspeople drawn over SpriteCast's own 3D mannequin.</p>
 
-<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a> <a href="https://www.tripo3d.ai"><img src="https://img.shields.io/badge/thanks%20to-Tripo-111111?style=flat" alt="Thanks to Tripo - API credits for the mannequins"></a></p>
 
 <p align="center">
 <a href="#what-you-can-make">What you can make</a> ·
 <a href="#walking-characters">Characters</a> ·
-<a href="#no-tripo-a-walk-on-spritecasts-3d-mannequin">No Tripo</a> ·
+<a href="#mannequin-a-walk-on-spritecasts-3d-mannequin">Mannequin</a> ·
 <a href="#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d">Side-scrollers</a> ·
 <a href="#pixel-art-arcade-size">Pixel art</a> ·
 <a href="#props-and-scenery">Props</a> ·
@@ -38,7 +38,7 @@ every frame is the same person, and she actually walks.
 
 <p align="center"><img src="docs/fashion-show.gif" alt="The same woman walking down a red carpet toward the camera, seen from above, in four outfits one after another - a sky-blue summer dress, a beige trench coat, an oversized charcoal blazer, a black leather jacket - photographers flashing behind velvet ropes" width="100%"><br><i>One woman, four looks, down a red carpet: every outfit drawn on the same walk of the woman mannequin, seen from above and coming toward us. A design and an 8-frame walk per look, $0.12 each - change the clothes, keep the moves.</i></p>
 
-<p align="center"><b>The big update (0.32).</b> Every move is drawn over SpriteCast's own posed 3D mannequin - no Tripo, no 3D model of your character.<br>
+<p align="center"><b>The big update (0.32).</b> Every move is drawn over SpriteCast's own posed 3D mannequin - no 3D model of your character to make.<br>
 The image model follows the mannequin's pose <b>and its proportions</b> - its height, the length of its limbs, its build - so the mannequin decides how your character is shaped and how it moves.<br>
 That is why the mannequin matters most, and each one is made with care.<br>
 A walk, any of the 86 free moves that come with the skill (attacks, a turn, a thumbs-up), a sword or a pistol in the hand, the poses between two moves, a swing's trail - out to Godot, Phaser, Unity and Aseprite.<br>
@@ -54,13 +54,21 @@ A walk, any of the 86 free moves that come with the skill (attacks, a turn, a th
 
 <p align="center"><b>Check it by eye, fix it without redrawing.</b> An image model can now and then give one odd frame in a move. <code>bodyedit.py</code> plays the whole sequence, move into move, and lets you take a frame out, copy it, put frames in another order, set proportions, and erase leftover white - and watch the result at once.<br>Most of the time nothing needs fixing; when something does, you see it and mend it here instead of paying for another drawing. The pipeline already evens the heads from move to move automatically, to a degree; if one is still off, or the legs or the body come out a different length from the sheet before, set them right here too - it is not much work, and as GPT Image gets new versions the proportions will likely hold better from sheet to sheet.<br><img src="docs/bodyedit.png" alt="bodyedit.py: the walk's frames, the play order with move, copy and take out, and every move played as they join" width="80%"></p>
 
-<p align="center">Mannequins today: a man, a woman, a boy, a girl, a child, a four-legged animal fitted to any build, and a lizard. <b>More kinds are coming, one by one.</b></p>
+<p align="center"><img src="docs/mannequins.gif" alt="Twenty plain mannequins walking in place, side by side to scale on a height chart: a toddler, a chibi, a child, a dwarf, a girl, a boy, an old woman, a heavy woman, an idol woman, a woman, a curvy woman, an old man, a muscular woman, a heavy man, a man, an idol man, a tall woman, a muscular man, a tall man and a giant" width="100%"></p>
+
+<p align="center"><img src="docs/people-drawn.gif" alt="Fifteen modern characters in anime style walking in place to scale, one drawn on each new mannequin: a toddler in a yellow raincoat, a chibi schoolgirl, a dwarf mechanic, a grandmother, a café owner, a K-pop idol, a jazz singer in red, a grandfather, an athlete, a chef, a male idol, a model in a green gown, a personal trainer, a model in a long coat and a giant bouncer" width="100%"><br><i>One character drawn on each new mannequin - a design and an 8-frame walk, $0.12 each. The build comes from the mannequin: the chef's belly, the grandparents' stoop, the dwarf's short stride.</i></p>
+
+<p align="center"><img src="docs/wrong-mannequin.gif" alt="The same three designs - a dwarf mechanic, a stout chef, a chibi schoolgirl - each walked beside the mannequin it was drawn on: on the right one they keep their build; on the plain man or woman mannequin the dwarf grows long legs, the chef loses his belly and the chibi gets a small head and long legs" width="90%"><br><b>Why the right mannequin matters.</b> The same design, walked on two mannequins: the image model follows the mannequin's proportions over the design's - on the plain man the dwarf grows long legs and the chef loses his belly; on the woman the chibi gets a small head and long legs. Pick the build, or let the description pick it.</p>
+
+<p align="center"><b>20 person mannequins now (0.37).</b> A man and a woman in many builds - muscular, heavy, old, tall, idol-slim, curvy - a boy, a girl, a child, a toddler, a dwarf, a giant and a chibi, besides the four-legged animal and the lizard.<br>The image model draws your character in the mannequin's build, so a stout innkeeper stays stout in every move. Say it in the description - "a stout innkeeper", "an old witch", "a dwarf blacksmith", "a K-pop idol" - and the right one is chosen, or give <code>"mannequin": "heavy_man"</code>.</p>
+
+<p align="center"><b>Thanks to <a href="https://www.tripo3d.ai">Tripo</a></b> for the API credits it gave SpriteCast: the fifteen new mannequins were modelled and rigged with them. Thank you!</p>
 
 **Everything at one angle.** What makes an isometric game look AI-made is rarely one bad sprite - it is things seen from different cameras side by side: a character drawn from above, standing on a square tile laid flat, beside a front-on heart and potion from an icon pack. Draw everything at the same iso view and in the same light - the character, the trees and the ground, and also the heart and the potion she picks up, each from its own 3D model with its shadow - and the game stops looking pasted together. (What sits on the screen, like her hearts at the top, can stay front-on - drawn from the same 3D heart.)
 
 ![the same scene: on the left the game before - a square grass tile and a front-on heart and potion from an icon pack; on the right now - a 3D meadow, and the heart and potion made from 3D models at the game's angle, with their shadows](docs/one-angle.png)
 
-<a name="cost"></a>Free and MIT: you pay OpenAI and Tripo directly (1 Tripo credit = $0.01), nothing goes to the author, and every paid step shows its cost and waits for your OK. A walking character is about **$3** with its own 3D model - or about **$0.55** drawn over SpriteCast's own 3D mannequin, with no Tripo - a prop a few cents, a side-scroller's monster about **$0.18** - and the 3D guides, the finishing, the ground (a meadow, a path, puddles), the 3D shadows, see-through things, creatures' poses, the wind, the export to Phaser and Godot and the try cost nothing.
+<a name="cost"></a>Free and MIT: you pay OpenAI and Tripo directly (1 Tripo credit = $0.01), nothing goes to the author, and every paid step shows its cost and waits for your OK. A walking character is about **$3** with its own 3D model - or about **$0.55** drawn over SpriteCast's own 3D mannequin - a prop a few cents, a side-scroller's monster about **$0.18** - and the 3D guides, the finishing, the ground (a meadow, a path, puddles), the 3D shadows, see-through things, creatures' poses, the wind, the export to Phaser and Godot and the try cost nothing.
 
 <details><summary>what each one costs</summary>
 
@@ -87,7 +95,7 @@ These are the figures each script prints before it spends; the bills have come i
 
 ![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on, each with its shadow](docs/mannequin-walk.gif)
 
-<p align="center"><b><a href="#no-tripo-a-walk-on-spritecasts-3d-mannequin">No Tripo</a></b>: a walk in 8 facings drawn over SpriteCast's own 3D mannequin, from one design - about $0.55, with no 3D model made of the character.</p>
+<p align="center"><b><a href="#mannequin-a-walk-on-spritecasts-3d-mannequin">Mannequin</a></b>: a walk in 8 facings drawn over SpriteCast's own 3D mannequin, from one design - about $0.55, with no 3D model made of the character.</p>
 
 | | |
 |---|---|
@@ -157,8 +165,8 @@ The same girl in a painted side-scrolling world, hunting what the rain has woken
 
 ## Walking characters
 
-Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, no Tripo, about $0.55 for 8 facings
-([below](#no-tripo-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
+Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.55 for 8 facings
+([below](#mannequin-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
 a weapon and attack needs.
 
 ![an illustration → 3D → drawn frames → an 8-facing walk](docs/character.png)
@@ -184,13 +192,13 @@ Or `"facings": 4`: the four diagonals only (south-east, south-west, north-east, 
 With your own rigged GLB (`"rig_glb"`), skip to `render`. What a character costs: [the table at the top](#cost).
 More options (several outfits, the preview video, Meshy, the example character with her rig): [docs/guide/characters.md](docs/guide/characters.md#walking-characters).
 
-### No Tripo: a walk on SpriteCast's 3D mannequin
+### Mannequin: a walk on SpriteCast's 3D mannequin
 
 ![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on, each with its shadow](docs/mannequin-walk.gif)
 
-SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog: bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
+SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog, and since 0.37 many more builds ([all 20 people](#-now-drawn-on-a-3d-mannequin)): bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
 `creature.py` renders the one your description names walking, with the game's camera (free), and the image model draws your
-character over its poses: one design, then one picture a facing. No Tripo, and no 3D model made of the character: a walk in 8 facings is
+character over its poses: one design, then one picture a facing. No 3D model made of the character: a walk in 8 facings is
 about $0.54.
 
 ```
@@ -262,7 +270,7 @@ words. About $0.06 a picture.
   frames came out within 3 px of the mannequin's places.
 - **A person.** The design is drawn standing as the mannequin stands, then walking on its poses. A cloaked guard and a herbalist
   in a skirt kept their buckles, keys and braid through all 8 frames.
-- **Pixel art** is not drawn on the mannequin: make the character's own 3D model with Tripo ([why](#no-tripo-a-walk-on-spritecasts-3d-mannequin)).
+- **Pixel art** is not drawn on the mannequin: make the character's own 3D model with Tripo ([why](#mannequin-a-walk-on-spritecasts-3d-mannequin)).
 - **In the game** the walk's frame is read off the distance walked (`step` px a whole step), so paws and feet do not slide.
 
 <details><summary>a boar and a stag: the design, the walk drawn on the dog as it was, and on the dog given their proportions</summary>
@@ -278,7 +286,7 @@ words. About $0.06 a picture.
 What stands with its legs out to the sides has a mannequin now: a lizard (`"mannequin": "lizard"`, fitted to the design's leg length
 and body depth as the dog is). A spider's eight legs, not yet.
 
-**A mannequin or its own 3D model?** As for any character: [when to make its own 3D model](#no-tripo-a-walk-on-spritecasts-3d-mannequin).
+**A mannequin or its own 3D model?** As for any character: [when to make its own 3D model](#mannequin-a-walk-on-spritecasts-3d-mannequin).
 Details: [reference/creature.md](skills/spritecast/reference/creature.md).
 
 **Scenery seen from the side is drawn over a 3D model too.** The castle wall behind them is a prop: a Tripo model made from words,

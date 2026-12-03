@@ -599,9 +599,13 @@ def defringe(im, band=None, inner=None):
 # ---- which of SpriteCast's mannequins a figure said in words is ------------------------------------------------------------------------
 # (creature.py's "mannequin" and isoprop.py's "body" when a spec leaves them out - the user: a man on the man, a woman on the woman, a child,
 # a boy or a girl on the child, an animal on four legs on the dog)
-WHO = {'child': r'child|children|kids?|toddlers?|infants?|bab(?:y|ies)|little ones?|little (?:girls?|boys?)',
-       'girl': r'girls?|lass|lasses|schoolgirls?|maidens?',
-       'boy': r'boys?|lads?|schoolboys?|youngsters?',
+WHO = {'chibi': r'chibis?|super-deformed|sd (?:characters?|figures?|style)',
+       'dwarf': r'dwar(?:f|fs|ves)',
+       'giant': r'ogres?|trolls?|titans?|cyclops(?:es)?|giants?(?=\s*(?:$|[,.;:)(-]|(?:of|with|who|in|wearing|holding|carrying|and)\b))',
+       'toddler': r'toddlers?|infants?|bab(?:y|ies)',
+       'child': r'child|children|kids?|little ones?|little (?:girls?|boys?)',
+       'girl': r'girls?(?![- ](?:groups?|bands?))|lass|lasses|schoolgirls?|maidens?',
+       'boy': r'boys?(?![- ](?:groups?|bands?))|lads?|schoolboys?|youngsters?',
        'woman': r'wom[ae]n|lad(?:y|ies)|queens?|princess(?:es)?|witch(?:es)?|maids?|nuns?|(?:grand)?mothers?|wi(?:fe|ves)|priestess(?:es)?|'
                 r'sorceress(?:es)?|heroines?|waitress(?:es)?|empress(?:es)?|duchess(?:es)?|countess(?:es)?|females?|she|her|hers|herself',
        'man': r'm[ae]n|gentlem[ae]n|kings?|princes?|wizards?|monks?|(?:grand)?fathers?|husbands?|priests?|sorcerers?|lords?|males?|guys?|he|him|his|himself',
@@ -610,12 +614,36 @@ WHO = {'child': r'child|children|kids?|toddlers?|infants?|bab(?:y|ies)|little on
               r'hyenas?|panthers?|leopards?|jaguars?|camels?|buffalo(?:es)?|bison|badgers?|raccoons?|squirrels?|antelopes?|gazelles?|reindeer|cattle|'
               r'four-legged|quadrupeds?|paws|hooves|hoofs',
        'lizard': r'lizards?|geckos?|iguanas?|skinks?|chameleons?|newts?|salamanders?|crocodiles?|alligators?|caimans?|gharials?|komodo'}
+# A BUILD SAID OF A MAN OR A WOMAN moves them onto its own mannequin (made with API credits Tripo gave, 2026-12-03): words only ever said
+# of a body anywhere in the text, the ones also said of things ("an old sword", "a tall hat") only just before the word that named the person.
+# The first kind that fits wins, in this order
+BUILD_OF = [('old', r'elderly|aged|senior|grey-haired|gray-haired|white-haired|wrinkled|hunched|stooped', r'old|ancient'),
+            ('heavy', r'fat|obese|overweight|stout|portly|plump|chubby|rotund|pot-bellied|paunchy|big-bellied|corpulent|tubby', r'heavy|large|round'),
+            ('muscular', r'muscular|muscled|brawny|burly|beefy|hulking|bodybuilders?|strongm[ae]n|athletic|amazons?', r'strong|powerful|mighty'),
+            ('curvy', r'curvy|voluptuous|hourglass|buxom|busty|glamorous|glamour|pin-ups?|bombshells?', r'shapely'),
+            ('idol', r'idols?|k-?pop|kpop', r'idol'),
+            ('tall', r'lanky|willowy|long-legged|leggy|runway|supermodels?', r'tall|model')]
+BUILDS = {'man': ('old', 'heavy', 'muscular', 'idol', 'tall'), 'woman': ('old', 'heavy', 'muscular', 'curvy', 'idol', 'tall')}
+
+
+def build_of(t, k, at):
+    """the build-made mannequin a man or a woman stands on ('heavy_man' ...) and the word that said it, or (k, None)"""
+    import re
+    near = t[max(0, t.rfind('.', 0, at) + 1, at - 60):at]
+    for b, anywhere, close in BUILD_OF:
+        if b not in BUILDS[k]: continue
+        m = re.search(rf'\b(?:{anywhere})\b', t) or re.search(rf'\b(?:{close}|{anywhere})(?:[\s,]+[\w-]+){{0,2}}[\s,]*$', near)       # ("an old, wise man": two words between at most)
+        if m: return f'{b}_{k}', m.group(0).split()[0].strip(',')
+    return k, None
+
+
 _AGE = {w: i + 1 for i, w in enumerate('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
 
 
 def who_of(text):
     """which mannequin a figure said in words stands on: 'man', 'woman', 'boy', 'girl' (about twelve: between the child and the grown-ups), 'child' (a
-    little one) or 'dog' (any animal on four legs). The FIRST such word in the words decides - "a castle guard - a man of about thirty ... his dog" is a man,
+    little one), 'toddler', 'dwarf', 'giant', 'chibi', a man's or a woman's build ('old_man', 'heavy_woman', 'curvy_woman' ...: BUILD_OF) or 'dog'
+    (any animal on four legs). The FIRST such word in the words decides - "a castle guard - a man of about thirty ... his dog" is a man,
     "a wolf ... her cubs" a wolf - and an age moves it: under 10 a child, 10 to 16 a boy or a girl (a man or a boy a boy, a woman or a girl a girl), from 17
     a man or a woman. ("she-wolf": the "she" is the wolf's.) → (mannequin, the word that decided) or (None, None) when the words name none of them"""
     import re
@@ -626,12 +654,22 @@ def who_of(text):
     # ONLY to an animal - "a four-legged beast ... her cubs" stays on four legs, not on the woman a "her" names)
     gen = lambda h: re.fullmatch(r'four-legged|quadrupeds?|paws|hooves|hoofs', h[2])
     first = min(hits); named = [h for h in hits if h[1] in ('dog', 'lizard') and not gen(h)]
-    _, k, w = min(named) if gen(first) and named else first
-    if k in ('man', 'woman', 'boy', 'girl', 'child'):
+    at, k, w = min(named) if gen(first) and named else first
+    if k in ('man', 'woman', 'boy', 'girl', 'child', 'toddler'):
         n = '|'.join(['\\d+'] + list(_AGE))
         a = re.search(rf'\b(?:of about|of around|aged|age|of)\s+({n})\b(?!\s*(?:m\b|cm|metres|meters|feet|ft|inches|kg|pounds))', t) or re.search(rf'\b({n})[- ]years?[- ]old\b', t)
         if a:
             v = a.group(1); v = int(v) if v.isdigit() else _AGE[v]; male = k in ('man', 'boy') or (k == 'child' and re.search(r'\b(?:he|him|his)\b', t))
-            to = 'child' if v < 10 else ('boy' if male else 'girl') if v <= 16 else ('man' if male else 'woman')
+            male = male or (k == 'toddler' and re.search(r'\\b(?:he|him|his)\\b', t))
+            to = 'toddler' if v < 4 else 'child' if v < 10 else ('boy' if male else 'girl') if v <= 16 else ('man' if male else 'woman')
+            if v >= 60: to = 'old_man' if male else 'old_woman'
+            if to in ('man', 'woman'):
+                b, bw = build_of(t, to, at)
+                if b != to: return b, f'{bw} ... {w}'
             if to != k: return to, f'{w} ... {a.group(0)}'
+    if k in ('girl', 'boy') and re.search(r'\b(?:idols?|k-?pop|kpop)\b', t):          # (an idol "girl" or "boy" with no age: a grown-up's idol build)
+        return ('idol_woman' if k == 'girl' else 'idol_man'), f'idol ... {w}'
+    if k in BUILDS:
+        b, bw = build_of(t, k, at)
+        if b != k: return b, f'{bw} ... {w}'
     return k, w

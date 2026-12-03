@@ -7,14 +7,14 @@
 <p align="center"><b>放进一张插画，得到一个游戏角色。</b><br>
 一个用于 Claude Code 的 2D 精灵图生成器，等距或横版卷轴都行：8 方向行走、动作和像素画，<br>
 都按你游戏的相机角度生成，每一帧下面都有 3D 阴影，还有能摆在旁边的道具 ——<br>
-以及不用 Tripo、不必每个都做 3D 模型、画在 SpriteCast 自带 3D 人偶走路姿势上的角色、怪物和镇民。</p>
+以及不必每个都做 3D 模型、画在 SpriteCast 自带 3D 人偶走路姿势上的角色、怪物和镇民。</p>
 
-<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+<p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a> <a href="https://www.tripo3d.ai"><img src="https://img.shields.io/badge/thanks%20to-Tripo-111111?style=flat" alt="Thanks to Tripo - API credits for the mannequins"></a></p>
 
 <p align="center">
 <a href="#能做什么">能做什么</a> ·
 <a href="#行走角色">角色</a> ·
-<a href="#不用-tripo画在-spritecast-的-3d-人偶的走路上">不用 Tripo</a> ·
+<a href="#人偶画在-spritecast-的-3d-人偶的走路上">人偶</a> ·
 <a href="#横版卷轴游戏只画一个朝向怪物用-2d-画">横版卷轴</a> ·
 <a href="#像素画街机尺寸">像素画</a> ·
 <a href="#道具与场景">道具</a> ·
@@ -42,7 +42,7 @@ claude plugin install spritecast@spritecast
 
 <p align="center"><img src="docs/fashion-show.gif" alt="同一位女性在俯视的红毯上朝镜头走来，服装接连变换——天蓝色连衣裙、米色风衣、炭灰色宽松西装外套、黑色皮夹克——天鹅绒围绳后的摄影师闪光灯不断" width="100%"><br><i>一个人，四套造型，走在红毯上：每套衣服都画在女性人体模型的同一段走路上，俯视，朝我们走来。每套造型一张设计图加 8 帧走路，$0.12——换衣服，动作不变。</i></p>
 
-<p align="center"><b>大更新 (0.32)。</b>每个动作都画在 SpriteCast 自己的 3D 人体模型上 - 不需要 Tripo,也不需要角色的 3D 模型。<br>
+<p align="center"><b>大更新 (0.32)。</b>每个动作都画在 SpriteCast 自己的 3D 人体模型上 - 不需要角色的 3D 模型。<br>
 图像模型不仅跟随模型的姿势,还跟随它的<b>比例</b> - 身高、四肢长度、体型。所以角色的样子和动作由模型决定。<br>
 这就是模型最重要的原因,每一个都精心制作。<br>
 走路、技能自带的 86 个免费动作中的任意一个(攻击、转身、竖大拇指)、手中的剑或手枪、两个动作之间的姿势、挥动的轨迹 - 直接导出到 Godot、Phaser、Unity、Aseprite。<br>
@@ -58,13 +58,21 @@ claude plugin install spritecast@spritecast
 
 <p align="center"><b>用眼睛检查,不重画就能修。</b> 由于 AI 绘图的特性,动作中间偶尔会混进一帧别扭的画面。<code>bodyedit.py</code> 把所有动作连起来播放,可以去掉帧、复制帧、调整顺序、调整身体比例、擦掉残留的白边,结果立刻可见。<br>大多数情况下没有需要修的地方;有问题时,也不用多花钱重画,边用眼睛确认质量边修改。 流程里已经有在动作之间自动统一头部大小的功能(到一定程度);如果还是对不上,或者腿、躯干的比例和前一张图不一样,也在这里调整 - 工作量不大,而且随着 GPT Image 版本更新,各张图之间的比例一致性应该会更好。<br><img src="docs/bodyedit.png" alt="bodyedit.py:走路的各帧、可移动/复制/移除的播放顺序,以及所有动作连起来的播放" width="80%"></p>
 
-<p align="center">现有模型:男性、女性、少年、少女、儿童、能适配任何体型的四足动物,以及蜥蜴。<b>模型会按类别陆续增加。</b></p>
+<p align="center"><img src="docs/mannequins.gif" alt="二十个素色人偶按真实比例并排站在身高刻度前原地行走:幼儿、Q版、儿童、矮人、少女、少年、老奶奶、丰满的女人、偶像身材的女人、女人、性感身材的女人、老爷爷、肌肉女人、胖男人、男人、偶像身材的男人、高个女人、肌肉男人、高个男人、巨人" width="100%"></p>
+
+<p align="center"><img src="docs/people-drawn.gif" alt="在每个新人偶上各画一个动漫风的现代角色,15 人按真实比例原地行走:穿黄雨衣的幼儿、Q 版女高中生、矮人修车工、奶奶、咖啡店老板、K-pop 偶像、红裙爵士歌手、爷爷、运动员、厨师、男偶像、绿裙模特、私人教练、长大衣模特和巨人保镖" width="100%"><br><i>每个新人偶画一个角色 —— 一张设计图加 8 帧行走,每个 $0.12。体型来自人偶:厨师的肚子、老人微驼的背、矮人短短的步子。</i></p>
+
+<p align="center"><img src="docs/wrong-mannequin.gif" alt="同样三个设计 —— 矮人修车工、发福的厨师、Q 版女高中生 —— 各自在所依据的人偶旁行走:用对的人偶时体型不变;在普通男人或女人人偶上,矮人腿变长、厨师肚子变小、Q 版头变小腿变长" width="90%"><br><b>为什么要选对人偶。</b> 同一个设计在两个人偶上行走:图像模型更跟随人偶的比例而不是设计 —— 在普通男人人偶上矮人腿变长、厨师肚子变小;在女人人偶上 Q 版头变小、腿变长。选好体型,或者让描述替你选。</p>
+
+<p align="center"><b>现在有 20 个人形人偶 (0.37)。</b> 多种体型的男人和女人 —— 肌肉、丰满、年长、高挑、偶像般纤瘦、性感 —— 还有少年、少女、儿童、幼儿、矮人、巨人和 Q 版,四足动物和蜥蜴照旧。<br>图像模型按人偶的体型画你的角色,所以发福的旅店老板在每个动作里都是发福的。在描述里写上 —— "a stout innkeeper"、"an old witch"、"a dwarf blacksmith"、"a K-pop idol" —— 就会选中对应的人偶,也可以直接写 <code>"mannequin": "heavy_man"</code>。</p>
+
+<p align="center"><b>感谢 <a href="https://www.tripo3d.ai">Tripo</a>!</b> 感谢他们给 SpriteCast 的 API 额度,这 15 个新人偶就是用这些额度建模和绑定骨骼的。谢谢!</p>
 
 **所有东西用同一个角度。** 等距游戏看起来像 AI 做的，原因很少是某一张图画得差，而是不同机位看到的东西摆在一起：从斜上方画的角色站在平铺的方形贴图上，旁边放着图标包里正面的爱心和药水。不只是角色、树木和地面，连她捡起的爱心和药水，都用同样的等距视角、同样的光来画——每样都有自己的 3D 模型和影子——游戏就不再像拼贴出来的。（像顶部的生命爱心这类贴在屏幕上的 UI 可以保持正面，用同一个 3D 爱心从正面画即可。）
 
 ![同一场景：左边是以前的游戏——方形草地贴图和图标包里正面的爱心和药水；右边是现在——3D 草地，以及用 3D 模型按游戏角度做出的爱心和药水及其影子](docs/one-angle.png)
 
-<a name="cost"></a>免费，MIT 许可：你直接付费给 OpenAI 和 Tripo（Tripo 1 点 = $0.01），作者不收任何钱，每个付费步骤都会显示费用并等你确认。一个会走路的角色用它自己的 3D 模型约 **$3**，不用 Tripo、画在 SpriteCast 自带的 3D 人偶上约 **$0.55**，道具只要几美分，横版卷轴游戏的一个怪物约 **$0.18**；3D 引导图、收尾、地面（草地、小路、水洼）、3D 影子、半透明、生物的姿势、风、导出到 Phaser 和 Godot 以及试用都免费。
+<a name="cost"></a>免费，MIT 许可：你直接付费给 OpenAI 和 Tripo（Tripo 1 点 = $0.01），作者不收任何钱，每个付费步骤都会显示费用并等你确认。一个会走路的角色用它自己的 3D 模型约 **$3**，画在 SpriteCast 自带的 3D 人偶上约 **$0.55**，道具只要几美分，横版卷轴游戏的一个怪物约 **$0.18**；3D 引导图、收尾、地面（草地、小路、水洼）、3D 影子、半透明、生物的姿势、风、导出到 Phaser 和 Godot 以及试用都免费。
 
 <details><summary>各项费用</summary>
 
@@ -91,7 +99,7 @@ claude plugin install spritecast@spritecast
 
 ![从上方看、朝 8 个方向走路的城堡卫兵，每个朝向旁边是画他时所依据的素色人偶的走路，两者都带影子](docs/mannequin-walk.gif)
 
-<p align="center"><b><a href="#不用-tripo画在-spritecast-的-3d-人偶的走路上">不用 Tripo</a></b>：由一张设计图画在 SpriteCast 的 3D 人偶上的 8 方向走路，约 $0.55，不做角色的 3D 模型。</p>
+<p align="center"><b><a href="#人偶画在-spritecast-的-3d-人偶的走路上">人偶</a></b>：由一张设计图画在 SpriteCast 的 3D 人偶上的 8 方向走路，约 $0.55，不做角色的 3D 模型。</p>
 
 | | |
 |---|---|
@@ -160,7 +168,7 @@ claude plugin install spritecast@spritecast
 
 ## 行走角色
 
-做走路有两种方式：**画在 SpriteCast 的 3D 人偶上** —— 不做角色的 3D 模型、不用 Tripo，8 个朝向约 $0.55（[见下](#不用-tripo画在-spritecast-的-3d-人偶的走路上)）；
+做走路有两种方式：**画在 SpriteCast 的 3D 人偶上** —— 不做角色的 3D 模型，8 个朝向约 $0.55（[见下](#人偶画在-spritecast-的-3d-人偶的走路上)）；
 或者**用它自己的 3D 模型**，由 Tripo 制作，约 $3 —— 要拿武器攻击的角色需要这种。
 
 ![一张插画 → 3D → 绘制的帧 → 8 个朝向的行走](docs/character.zh-CN.png)
@@ -187,12 +195,12 @@ $PYTHON skills/spritecast/scripts/charpipe.py turnaround hero.json --yes   # the
 
 更多选项（多套服装、预览视频、Meshy、带骨骼的示例角色）：[docs/guide/characters.md](docs/guide/characters.md#walking-characters)（英文）。
 
-### 不用 Tripo：画在 SpriteCast 的 3D 人偶的走路上
+### 人偶：画在 SpriteCast 的 3D 人偶的走路上
 
 ![从上方看、朝 8 个方向走路的城堡卫兵，每个朝向旁边是画他时所依据的素色人偶的走路，两者都带影子](docs/mannequin-walk.gif)
 
-SpriteCast 自带几个素色的 3D 人偶：男人、女人、孩子和狗 —— 没有头发的灰色身体，每条肢体颜色各不相同：右臂（狗是右前腿）红色、右腿黄色，左臂蓝色、左腿绿色。`creature.py` 用游戏的相机渲染
-你的描述所对应的人偶走路（免费），图像模型在它的姿势上画出你的角色：先一张设计图，再每个朝向一张图。不用 Tripo，也不做角色的 3D 模型：
+SpriteCast 自带几个素色的 3D 人偶：男人、女人、孩子和狗，0.37 起还有多种体型（[全部 20 个人形](#-现在画在-3d-人体模型上)） —— 没有头发的灰色身体，每条肢体颜色各不相同：右臂（狗是右前腿）红色、右腿黄色，左臂蓝色、左腿绿色。`creature.py` 用游戏的相机渲染
+你的描述所对应的人偶走路（免费），图像模型在它的姿势上画出你的角色：先一张设计图，再每个朝向一张图。不做角色的 3D 模型：
 8 个朝向的走路约 $0.54。
 
 ```
@@ -257,7 +265,7 @@ Tripo 给四足动物的骨骼绑定走起来很糟（没有脊椎，肩膀挂�
 - **四足生物。** 先把狗人偶拉伸到设计图自己的腿长、身体厚度和脖子（免费）。直接画在原样的狗上时，野猪和鹿都长出了狗的腿；
   调整之后，各自保住了体型。石狼的 8 帧与人偶的位置相差不到 3 px。
 - **人。** 设计图按人偶站立的样子画出来，再画在它的走路姿势上。披斗篷的卫兵和穿裙子的草药商在 8 帧里一直保留着搭扣、钥匙和辫子。
-- **像素画**不画在人偶上：用 Tripo 做角色自己的 3D 模型（[原因](#不用-tripo画在-spritecast-的-3d-人偶的走路上)）。
+- **像素画**不画在人偶上：用 Tripo 做角色自己的 3D 模型（[原因](#人偶画在-spritecast-的-3d-人偶的走路上)）。
 - **在游戏里**，走路的帧按走过的距离来取（一整步是 `step` px），这样脚不会打滑。
 
 <details><summary>野猪和鹿：设计图、画在原样狗人偶上的走路、画在按它们比例调整后的人偶上的走路</summary>
@@ -272,7 +280,7 @@ Tripo 给四足动物的骨骼绑定走起来很糟（没有脊椎，肩膀挂�
 
 腿向两侧伸开站立的东西现在有了蜥蜴人偶（`"mannequin": "lizard"`，和狗一样按设计图的腿长和身体厚度调整）；八条腿的蜘蛛还没有。
 
-**用人偶，还是用它自己的 3D 模型？** 和其他角色一样：[什么时候改用它自己的 3D 模型](#不用-tripo画在-spritecast-的-3d-人偶的走路上)。
+**用人偶，还是用它自己的 3D 模型？** 和其他角色一样：[什么时候改用它自己的 3D 模型](#人偶画在-spritecast-的-3d-人偶的走路上)。
 详见 [reference/creature.md](skills/spritecast/reference/creature.md)。
 
 **从侧面看的场景也画在 3D 模型上。** 他们身后的城墙是一个道具：一个用文字生成的 Tripo 模型，从侧面平视渲染

@@ -3,6 +3,29 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.37.0 — 2026-12-03 — 20 person mannequins (thanks to Tripo)
+
+- **Fifteen new person mannequins** *(the user: "let's add many more person mannequins - Tripo gave us API credits")*: a muscular, a
+  heavy and an old man and woman, a tall man and woman (a model's build), an idol man and woman (about eight heads, slim - *(the user:
+  "the tall ones are too long for an idol")*), a curvy woman, a dwarf, a giant, a chibi and a toddler - with the man, the woman, the boy,
+  the girl and the child, 20 people (`mannequins/<name>.glb`, docs/mannequins.gif to scale). Each made as the first ones were: a GPT
+  turnaround, Tripo's model and rig, modelled and rigged with API credits Tripo gave. Tripo turned down a bare muscular figure (content
+  policy), so the new ones wear plain fitted shorts of their own grey (a woman a sports top too); a design's clothes are drawn over them.
+- **Chosen from the words**: `"what"` (creature.py) and a posed NPC's description (isoprop.py) pick them - "a dwarf", "an ogre" or "a troll"
+  (the giant), "a chibi", "a toddler" or "a baby", an age of 60 and over (old), and a build said of the man or the woman: stout, fat,
+  plump (heavy), old, elderly (old), muscular, brawny (muscular), curvy, glamorous (curvy), idol, K-pop (idol), tall, lanky (tall). A word
+  also said of things ("old", "tall", "heavy") counts only just before the word that names the person - "an old sword - a man" stays the
+  man; "a girl group" or "a boy band" is not a twelve-year-old, and an idol "girl" with no age is the idol woman.
+- Fixed *(the user: "the dwarf's eyes are in an odd place - check the others' too")*: a person mannequin's eyes were placed by the skin
+  Tripo's rig gives the head bone, and that differs by build - the dwarf's face went partly to the neck (its eyes small, sunk under the
+  brow), the old ones' necks to the head (their eyes too big), the muscular woman's head sat off the bone's line (one eye by the ear). They
+  are placed by the head's own shape now: the crown and the nose's tip, the eyes 0.29 of the way up from the nose, their size by the same
+  length, across about the middle of the face's width there (render_char.html plainEyes). All 20 looked at; a mannequin rendered before
+  is rendered again (the renderer is newer).
+- README in six languages: the 20 mannequins walking to scale, under them one modern character drawn on each new mannequin *(the user: "can you make
+  a walk on each - a modern version, anime style")* - a design and an 8-frame walk each, $0.12 (docs/people-drawn.gif); why the right one matters *(the user: "show what happens with the wrong mannequin")* - the same
+  dwarf, chef and chibi designs walked on the plain man or woman: long legs, no belly, a small head (docs/wrong-mannequin.gif) - and thanks to Tripo, with a "thanks to Tripo" badge at the top; the "No Tripo" walk section is now "Mannequin" (the mannequins themselves are made with Tripo).
+
 ## 0.36.5 — 2026-12-02 — a held sword kept out of the sizing
 
 - Fixed *(the user: "the grander knight's sword is bent")*: making a head bigger or smaller scaled everything above the neck about the

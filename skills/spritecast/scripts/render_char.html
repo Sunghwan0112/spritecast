@@ -1213,14 +1213,32 @@ function plainEyes() {
     for (const sd of [-1, 1]) { const c = skin(2, ae, be, 0, 1, sd, hi - lo); if (c !== null) eye(R, ae, be, c, [ae, be, 0]); }
     H.userData.eyes = true; root.updateMatrixWorld(true); return;
   }
-  let b0 = 1e9, b1 = -1e9; for (const p of P) { b0 = Math.min(b0, p[1]); b1 = Math.max(b1, p[1]); }
-  // the eyes 0.42 of the way up from the chin, level with the top of the ear (a child's are under the middle; at the skin all on the head's
-  // middle they sat on the forehead - the user: "marked a little high")
-  const hh = b1 - b0, be = b0 + 0.42 * hh, band = P.filter((p) => Math.abs(p[1] - be) < 0.06 * hh), half = band.reduce((m, p) => Math.max(m, Math.abs(p[2])), 0);
-  const R = 0.055 * hh;
+  // BY THE HEAD'S OWN SHAPE, NOT ITS SKIN WEIGHTS (0.37: the user, "the dwarf's eyes are in an odd place"): how much of the face Tripo's rig
+  // gives the head bone differs by build - the dwarf's face went partly to the neck (its eyes small, sunk under the brow), the old ones' necks to
+  // the head (their eyes too big), the muscular woman's head sat off the bone's line (one eye by the ear). So the crown (the head's top, its own
+  // skin), then every vertex of the figure near it, and in them the NOSE's tip - the face's most forward point below the brow, which every
+  // mannequin has. The eyes a little above the nose (0.29 of the way up to the crown, as the man's sat when the user passed them), their size
+  // by the same length, across about the middle of the face's own width there
+  let cr = -1e9, lo = 1e9; for (const p of P) { cr = Math.max(cr, p[1]); lo = Math.min(lo, p[1]); }
+  const top = P.filter((p) => p[1] > cr - 0.35 * (cr - lo));
+  let t0 = 1e9, t1 = -1e9; for (const p of top) { t0 = Math.min(t0, p[2]); t1 = Math.max(t1, p[2]); }
+  const HW = t1 - t0, mid0 = (t0 + t1) / 2, A = [];                              // the head's width near its top; every vertex in a box about the head
+  root.traverse((o) => {
+    if (!o.isSkinnedMesh) return; const X = o.geometry.attributes.position;
+    for (let i = 0; i < X.count; i++) {
+      v.fromBufferAttribute(X, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld).sub(O);
+      const a = v.dot(f), b = v.dot(u), c = v.dot(r);
+      if (b < cr - 1.6 * HW || b > cr + 0.01 || Math.abs(c - mid0) > 0.9 * HW || Math.abs(a) > 1.2 * HW) continue; A.push([a, b, c]);
+    }
+  });
+  let nose = null; for (const p of A) if (Math.abs(p[2] - mid0) < 0.12 * HW && p[1] < cr - 0.4 * HW && p[1] > cr - 1.05 * HW && (!nose || p[0] > nose[0])) nose = p;
+  if (!nose) { H.userData.eyes = true; return; }
+  const L = cr - nose[1], be = nose[1] + 0.29 * L, band = A.filter((p) => Math.abs(p[1] - be) < 0.04 * L && p[0] > nose[0] - 0.8 * HW);
+  const r0 = band.reduce((m, p) => Math.min(m, p[2]), 1e9), r1 = band.reduce((m, p) => Math.max(m, p[2]), -1e9), mid = (r0 + r1) / 2, half = (r1 - r0) / 2;
+  const R = 0.075 * L, P0 = P; P.length = 0; for (const p of A) P0.push(p);      // (skin() reads P: the depth now from every vertex there)
   for (const sd of [-1, 1]) {
-    const ce = sd * 0.32 * half, a = skin(0, be, ce, 1, 2, 1, hh);
-    if (a !== null) eye(R, a, be, ce, [a - 0.5 * hh, be, 0]);
+    const ce = mid + sd * 0.32 * half, a = skin(0, be, ce, 1, 2, 1, 1.4 * L);
+    if (a !== null) eye(R, a, be, ce, [a - 0.7 * L, be, mid]);
   }
   H.userData.eyes = true; root.updateMatrixWorld(true);
 }

@@ -179,12 +179,13 @@ For what a game needs many of, no 3D model of each is made. A spec with `"style"
   a dog's legs) → `walk` (PAID: 8 frames on those poses).
 - **One with its legs out to the sides** (a lizard, a gecko, a newt, a crocodile; `"mannequin": "lizard"`): the same steps on the grey
   lizard - fitted to the design's leg length and body depth, walking in a trot with its body bending in an S.
-- **A person** (`"mannequin": "man" | "woman" | "boy" | "girl" | "child"`): `mannequin` FIRST (free: the bald figure walking, and standing in the view
+- **A person** (`"mannequin": "man" | "woman" | "boy" | "girl" | "child" | "toddler"`, a build of a man or a woman - `"muscular_man"`, `"heavy_woman"`, `"old_man"`, `"tall_woman"`, `"idol_man"`, `"curvy_woman"` ... - or `"dwarf"`, `"giant"`, `"chibi"`: creature.py PEOPLE, all 20 in docs/mannequins.gif; the builds wear plain fitted shorts of their own grey): `mannequin` FIRST (free: the bald figure walking, and standing in the view
   the design is drawn in) → `design` (PAID: the character drawn standing as the mannequin stands, of its build) → `walk` (PAID). No
   fitting for people. Every mannequin has EYES - two black dots on a person's face, one on each side of an animal's head - and each action's prompt
   says, frame by frame from the 3D, where it turns its back or bows its head: on a bald round head the image model could not tell its back from
   its face (a recovery from a spinning cut, her back to the viewer, came back drawn face up). Left out, `"mannequin"` is chosen from `"what"` - a man, a woman, a boy or a girl (about twelve), a child (a little
-  one), an animal on four legs (the dog), an age moving it; `mannequin` prints the word that chose it.
+  one), a toddler, a dwarf, a giant (an ogre, a troll), a chibi, an animal on four legs (the dog), an age moving it (60 and over: old), a build said of
+  the man or the woman (stout, old, muscular, curvy, idol, tall) moving it onto that build; `mannequin` prints the word that chose it.
 - **Walking with a weapon** (`"sword": "small" | "medium" | "large"`, or `{"length": m}`): the mannequin holds a magenta stick; the walk is
   drawn with the weapon of the DESIGN along it (draw the design holding it). Kept out of the body; only the holding hand holds it. A long one:
   `"grip"` for the walk, `"stand_grip"` for the standing picture, `"clear": false` (reference/creature.md, A sword in the hand).
