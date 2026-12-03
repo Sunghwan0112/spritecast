@@ -39,7 +39,7 @@ A walk, any of the 86 free moves that come with the skill (attacks, a turn, a th
 <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
 </p>
 
-![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; a row of actions from the same 3D, the swing throwing water; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine and a lizard each walking beside the mannequin it was drawn on](docs/hero.gif)
+![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a cut with lightning, then a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
 
 <p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: what the 3D adds.<br>Bottom: a side-scroller's creatures and people - the heroine too - each beside the plain mannequin whose walk it was drawn on.</i></p>
 
