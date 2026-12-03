@@ -1,11 +1,42 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
+![GPT solo: una dirección, siempre la misma pierna delante, sin sombra. SpriteCast: el mismo personaje caminando en ocho direcciones sobre el suelo del juego, cada una con su sombra; sobre el maniquí 3D, un corte con rayo, una embestida de rayo y un disparo; en pixel art; y para un juego de scroll lateral, un lobo de piedra, un ciervo, un guardia, una herbolaria, la heroína, cada uno andando junto al maniquí sobre el que se dibujó, y la heroína en el nivel 10 como caballera](docs/hero.es.gif)
+
+<p align="center"><i>El mismo modelo de imagen, la misma hoja de personaje. Izquierda: lo que salió al pedirle a GPT una caminata. Derecha: lo que aporta el 3D.<br>Abajo: las criaturas y la gente de un juego de scroll lateral - la heroína también -, cada una junto al maniquí liso sobre cuyo andar se dibujó.</i></p>
+
 <p align="center"><b>Entra una ilustración. Sale un personaje de juego.</b><br>
 Un generador de sprites 2D para Claude Code, isométricos o de scroll lateral: caminatas en 8 direcciones, acciones y pixel art<br>
 con el ángulo de cámara de tu juego, una sombra 3D bajo cada fotograma, los props que van a su lado -<br>
 y, sin Tripo ni un modelo 3D de cada uno, personajes, monstruos y gente del pueblo dibujados sobre el maniquí 3D de SpriteCast.</p>
 
 <p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+
+<p align="center">
+<a href="#lo-que-puedes-hacer">Lo que puedes hacer</a> ·
+<a href="#personajes-que-caminan">Personajes</a> ·
+<a href="#sin-tripo-un-andar-sobre-el-maniquí-3d-de-spritecast">Sin Tripo</a> ·
+<a href="#un-juego-de-scroll-lateral-una-orientación-y-monstruos-dibujados-en-2d">Scroll lateral</a> ·
+<a href="#pixel-art-tamaño-arcade">Pixel art</a> ·
+<a href="#props-y-escenario">Props</a> ·
+<a href="#instalación">Instalación</a> ·
+<a href="#preguntas-frecuentes">Preguntas frecuentes</a> ·
+<a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português</a>
+</p>
+
+![un carrito de ramen callejero como modelo 3D desde cuatro lados, y esos mismos cuatro lados como sprites en pixel art junto al pequeño personaje en píxeles](docs/pixel-props.es.png)
+
+<p align="center"><i>Y cosas, no solo personas: cualquier objeto en pixel art, desde cualquier lado, a la escala del personaje. <a href="#props-en-pixel-art-cualquier-objeto-desde-cualquier-lado">Cómo</a>.</i></p>
+
+```
+claude plugin marketplace add Sunghwan0112/spritecast
+claude plugin install spritecast@spritecast
+```
+
+Luego solo pide: *"Aquí está mi personaje (hero.png). Haz que camine en 8 direcciones."*
+**Para probarlo gratis, sin clave**, pídele a Claude *"prueba SpriteCast"*.
+
+Un modelo de imagen (el de OpenAI, con tu propia clave) hace el dibujo. El cuerpo, el movimiento, el ángulo y la sombra salen del 3D, así que
+cada fotograma es la misma persona, y de verdad camina.
 
 <h2 align="center">🆕 Ahora se dibuja sobre un maniquí 3D</h2>
 
@@ -26,37 +57,6 @@ Un paseo, cualquiera de los 86 movimientos gratuitos que vienen con la skill (at
 <p align="center"><b>Revísalo a ojo y arréglalo sin volver a dibujar.</b> Un modelo de imagen puede dar de vez en cuando un fotograma raro en un movimiento. <code>bodyedit.py</code> reproduce toda la secuencia, un movimiento tras otro, y te deja quitar un fotograma, copiarlo, cambiar el orden, ajustar las proporciones y borrar el blanco sobrante, viendo el resultado al instante.<br>Casi siempre no hay nada que arreglar; cuando lo hay, lo ves y lo corriges aquí en lugar de pagar otro dibujo. El proceso ya iguala automáticamente, hasta cierto punto, las cabezas entre movimientos; si una sigue sin cuadrar, o las piernas o el torso salen de otro largo que en la hoja anterior, también se ajustan aquí: no es mucho trabajo, y con las nuevas versiones de GPT Image las proporciones probablemente se mantendrán mejor de una hoja a otra.<br><img src="docs/bodyedit.png" alt="bodyedit.py: los fotogramas del paseo, el orden de reproducción con mover, copiar y quitar, y todos los movimientos encadenados" width="80%"></p>
 
 <p align="center">Maniquíes hoy: un hombre, una mujer, un niño, una niña, un niño pequeño, un animal de cuatro patas que se ajusta a cualquier complexión y un lagarto. <b>Vendrán más tipos, uno a uno.</b></p>
-
-<p align="center">
-<a href="#lo-que-puedes-hacer">Lo que puedes hacer</a> ·
-<a href="#personajes-que-caminan">Personajes</a> ·
-<a href="#sin-tripo-un-andar-sobre-el-maniquí-3d-de-spritecast">Sin Tripo</a> ·
-<a href="#un-juego-de-scroll-lateral-una-orientación-y-monstruos-dibujados-en-2d">Scroll lateral</a> ·
-<a href="#pixel-art-tamaño-arcade">Pixel art</a> ·
-<a href="#props-y-escenario">Props</a> ·
-<a href="#instalación">Instalación</a> ·
-<a href="#preguntas-frecuentes">Preguntas frecuentes</a> ·
-<a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português</a>
-</p>
-
-![GPT solo: una dirección, siempre la misma pierna delante, sin sombra. SpriteCast: el mismo personaje caminando en ocho direcciones sobre el suelo del juego, cada una con su sombra; sobre el maniquí 3D, un corte con rayo, una embestida de rayo y un disparo; en pixel art; y para un juego de scroll lateral, un lobo de piedra, un ciervo, un guardia, una herbolaria, la heroína, cada uno andando junto al maniquí sobre el que se dibujó, y la heroína en el nivel 10 como caballera](docs/hero.es.gif)
-
-<p align="center"><i>El mismo modelo de imagen, la misma hoja de personaje. Izquierda: lo que salió al pedirle a GPT una caminata. Derecha: lo que aporta el 3D.<br>Abajo: las criaturas y la gente de un juego de scroll lateral - la heroína también -, cada una junto al maniquí liso sobre cuyo andar se dibujó.</i></p>
-
-![un carrito de ramen callejero como modelo 3D desde cuatro lados, y esos mismos cuatro lados como sprites en pixel art junto al pequeño personaje en píxeles](docs/pixel-props.es.png)
-
-<p align="center"><i>Y cosas, no solo personas: cualquier objeto en pixel art, desde cualquier lado, a la escala del personaje. <a href="#props-en-pixel-art-cualquier-objeto-desde-cualquier-lado">Cómo</a>.</i></p>
-
-```
-claude plugin marketplace add Sunghwan0112/spritecast
-claude plugin install spritecast@spritecast
-```
-
-Luego solo pide: *"Aquí está mi personaje (hero.png). Haz que camine en 8 direcciones."*
-**Para probarlo gratis, sin clave**, pídele a Claude *"prueba SpriteCast"*.
-
-Un modelo de imagen (el de OpenAI, con tu propia clave) hace el dibujo. El cuerpo, el movimiento, el ángulo y la sombra salen del 3D, así que
-cada fotograma es la misma persona, y de verdad camina.
 
 **Todo con el mismo ángulo.** Lo que hace que un juego isométrico parezca hecho por IA rara vez es un sprite malo: son cosas vistas desde cámaras distintas, una al lado de otra. Un personaje dibujado desde arriba, de pie sobre una baldosa cuadrada puesta plana, junto a un corazón y una poción de frente sacados de un pack de iconos. Dibuja todo con la misma vista iso y la misma luz - el personaje, los árboles y el suelo, y también el corazón y la poción que recoge, cada uno desde su propio modelo 3D con su sombra - y el juego deja de parecer un collage. (Lo que va pegado a la pantalla, como sus corazones arriba, puede quedar de frente: dibujado desde el mismo corazón 3D.)
 

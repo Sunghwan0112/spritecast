@@ -1,11 +1,42 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
+![只用 GPT：只有一个方向，总是同一条腿在前，没有阴影。SpriteCast：同一个角色在游戏地面上朝八个方向行走，每个方向都有阴影；3D 人体模型上的闪电斩击、闪电突进和射击；像素画版本；以及横版卷轴游戏用的石狼、鹿、卫兵、草药商、主角，各自走在画它所依据的人偶旁边，还有 Lv 10 成为骑士的主角](docs/hero.zh-CN.gif)
+
+<p align="center"><i>同一个图像模型，同一张角色设定图。左：让 GPT 画行走，原样输出的结果。右：3D 带来的东西。<br>下：横版卷轴游戏的生物和人，现在连主角也是，每个都画在旁边那个素色人偶的走路上。</i></p>
+
 <p align="center"><b>放进一张插画，得到一个游戏角色。</b><br>
 一个用于 Claude Code 的 2D 精灵图生成器，等距或横版卷轴都行：8 方向行走、动作和像素画，<br>
 都按你游戏的相机角度生成，每一帧下面都有 3D 阴影，还有能摆在旁边的道具 ——<br>
 以及不用 Tripo、不必每个都做 3D 模型、画在 SpriteCast 自带 3D 人偶走路姿势上的角色、怪物和镇民。</p>
 
 <p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+
+<p align="center">
+<a href="#能做什么">能做什么</a> ·
+<a href="#行走角色">角色</a> ·
+<a href="#不用-tripo画在-spritecast-的-3d-人偶的走路上">不用 Tripo</a> ·
+<a href="#横版卷轴游戏只画一个朝向怪物用-2d-画">横版卷轴</a> ·
+<a href="#像素画街机尺寸">像素画</a> ·
+<a href="#道具与场景">道具</a> ·
+<a href="#安装">安装</a> ·
+<a href="#常见问题">常见问题</a> ·
+<a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
+</p>
+
+![一辆拉面小摊车的 3D 模型的四个面，以及同样四个面的像素画精灵图，旁边是小小的像素角色](docs/pixel-props.zh-CN.png)
+
+<p align="center"><i>不只是人，物体也行：任何物体都能做成像素画，任意一面，与角色同一比例。<a href="#像素画道具任何物体任何一面">做法</a>。</i></p>
+
+```
+claude plugin marketplace add Sunghwan0112/spritecast
+claude plugin install spritecast@spritecast
+```
+
+然后直接说：*"这是我的角色（hero.png）。让她朝 8 个方向走。"*
+**想免费试用、不需要密钥**，就让 Claude *"try SpriteCast"*。
+
+画图由图像模型完成（OpenAI 的，用你自己的密钥）。身体、动作、角度和阴影来自 3D，所以
+每一帧都是同一个人，而且她真的在走。
 
 <h2 align="center">🆕 现在画在 3D 人体模型上</h2>
 
@@ -26,37 +57,6 @@
 <p align="center"><b>用眼睛检查,不重画就能修。</b> 由于 AI 绘图的特性,动作中间偶尔会混进一帧别扭的画面。<code>bodyedit.py</code> 把所有动作连起来播放,可以去掉帧、复制帧、调整顺序、调整身体比例、擦掉残留的白边,结果立刻可见。<br>大多数情况下没有需要修的地方;有问题时,也不用多花钱重画,边用眼睛确认质量边修改。 流程里已经有在动作之间自动统一头部大小的功能(到一定程度);如果还是对不上,或者腿、躯干的比例和前一张图不一样,也在这里调整 - 工作量不大,而且随着 GPT Image 版本更新,各张图之间的比例一致性应该会更好。<br><img src="docs/bodyedit.png" alt="bodyedit.py:走路的各帧、可移动/复制/移除的播放顺序,以及所有动作连起来的播放" width="80%"></p>
 
 <p align="center">现有模型:男性、女性、少年、少女、儿童、能适配任何体型的四足动物,以及蜥蜴。<b>模型会按类别陆续增加。</b></p>
-
-<p align="center">
-<a href="#能做什么">能做什么</a> ·
-<a href="#行走角色">角色</a> ·
-<a href="#不用-tripo画在-spritecast-的-3d-人偶的走路上">不用 Tripo</a> ·
-<a href="#横版卷轴游戏只画一个朝向怪物用-2d-画">横版卷轴</a> ·
-<a href="#像素画街机尺寸">像素画</a> ·
-<a href="#道具与场景">道具</a> ·
-<a href="#安装">安装</a> ·
-<a href="#常见问题">常见问题</a> ·
-<a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
-</p>
-
-![只用 GPT：只有一个方向，总是同一条腿在前，没有阴影。SpriteCast：同一个角色在游戏地面上朝八个方向行走，每个方向都有阴影；3D 人体模型上的闪电斩击、闪电突进和射击；像素画版本；以及横版卷轴游戏用的石狼、鹿、卫兵、草药商、主角，各自走在画它所依据的人偶旁边，还有 Lv 10 成为骑士的主角](docs/hero.zh-CN.gif)
-
-<p align="center"><i>同一个图像模型，同一张角色设定图。左：让 GPT 画行走，原样输出的结果。右：3D 带来的东西。<br>下：横版卷轴游戏的生物和人，现在连主角也是，每个都画在旁边那个素色人偶的走路上。</i></p>
-
-![一辆拉面小摊车的 3D 模型的四个面，以及同样四个面的像素画精灵图，旁边是小小的像素角色](docs/pixel-props.zh-CN.png)
-
-<p align="center"><i>不只是人，物体也行：任何物体都能做成像素画，任意一面，与角色同一比例。<a href="#像素画道具任何物体任何一面">做法</a>。</i></p>
-
-```
-claude plugin marketplace add Sunghwan0112/spritecast
-claude plugin install spritecast@spritecast
-```
-
-然后直接说：*"这是我的角色（hero.png）。让她朝 8 个方向走。"*
-**想免费试用、不需要密钥**，就让 Claude *"try SpriteCast"*。
-
-画图由图像模型完成（OpenAI 的，用你自己的密钥）。身体、动作、角度和阴影来自 3D，所以
-每一帧都是同一个人，而且她真的在走。
 
 **所有东西用同一个角度。** 等距游戏看起来像 AI 做的，原因很少是某一张图画得差，而是不同机位看到的东西摆在一起：从斜上方画的角色站在平铺的方形贴图上，旁边放着图标包里正面的爱心和药水。不只是角色、树木和地面，连她捡起的爱心和药水，都用同样的等距视角、同样的光来画——每样都有自己的 3D 模型和影子——游戏就不再像拼贴出来的。（像顶部的生命爱心这类贴在屏幕上的 UI 可以保持正面，用同一个 3D 爱心从正面画即可。）
 

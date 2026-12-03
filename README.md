@@ -1,11 +1,38 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
+![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a cut with lightning, then a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
+
+<p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: what the 3D adds.<br>Bottom: a side-scroller's creatures and people - the heroine too - each beside the plain mannequin whose walk it was drawn on.</i></p>
+
 <p align="center"><b>One illustration in. A game character out.</b><br>
 A 2D sprite generator for Claude Code, isometric or side-scrolling: 8-direction walks, actions and pixel art<br>
 at your game's camera angle, a 3D shadow under every frame, the props to stand beside them -<br>
 and, with no Tripo and no 3D model of each, characters, monsters and townspeople drawn over SpriteCast's own 3D mannequin.</p>
 
 <p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+
+<p align="center">
+<a href="#what-you-can-make">What you can make</a> ·
+<a href="#walking-characters">Characters</a> ·
+<a href="#no-tripo-a-walk-on-spritecasts-3d-mannequin">No Tripo</a> ·
+<a href="#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d">Side-scrollers</a> ·
+<a href="#pixel-art-arcade-size">Pixel art</a> ·
+<a href="#props-and-scenery">Props</a> ·
+<a href="#install">Install</a> ·
+<a href="#faq">FAQ</a> ·
+<a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
+</p>
+
+```
+claude plugin marketplace add Sunghwan0112/spritecast
+claude plugin install spritecast@spritecast
+```
+
+Then just ask: *"Here's my character (hero.png). Make her walk in 8 directions."*
+**To try it free, with no key**, ask Claude to *"try SpriteCast"*.
+
+An image model (OpenAI's, with your own key) does the drawing. The body, the motion, the angle and the shadow come from 3D - so
+every frame is the same person, and she actually walks.
 
 <h2 align="center">🆕 Now drawn on a 3D mannequin</h2>
 
@@ -26,33 +53,6 @@ A walk, any of the 86 free moves that come with the skill (attacks, a turn, a th
 <p align="center"><b>Check it by eye, fix it without redrawing.</b> An image model can now and then give one odd frame in a move. <code>bodyedit.py</code> plays the whole sequence, move into move, and lets you take a frame out, copy it, put frames in another order, set proportions, and erase leftover white - and watch the result at once.<br>Most of the time nothing needs fixing; when something does, you see it and mend it here instead of paying for another drawing. The pipeline already evens the heads from move to move automatically, to a degree; if one is still off, or the legs or the body come out a different length from the sheet before, set them right here too - it is not much work, and as GPT Image gets new versions the proportions will likely hold better from sheet to sheet.<br><img src="docs/bodyedit.png" alt="bodyedit.py: the walk's frames, the play order with move, copy and take out, and every move played as they join" width="80%"></p>
 
 <p align="center">Mannequins today: a man, a woman, a boy, a girl, a child, a four-legged animal fitted to any build, and a lizard. <b>More kinds are coming, one by one.</b></p>
-
-<p align="center">
-<a href="#what-you-can-make">What you can make</a> ·
-<a href="#walking-characters">Characters</a> ·
-<a href="#no-tripo-a-walk-on-spritecasts-3d-mannequin">No Tripo</a> ·
-<a href="#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d">Side-scrollers</a> ·
-<a href="#pixel-art-arcade-size">Pixel art</a> ·
-<a href="#props-and-scenery">Props</a> ·
-<a href="#install">Install</a> ·
-<a href="#faq">FAQ</a> ·
-<a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
-</p>
-
-![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a cut with lightning, then a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
-
-<p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: what the 3D adds.<br>Bottom: a side-scroller's creatures and people - the heroine too - each beside the plain mannequin whose walk it was drawn on.</i></p>
-
-```
-claude plugin marketplace add Sunghwan0112/spritecast
-claude plugin install spritecast@spritecast
-```
-
-Then just ask: *"Here's my character (hero.png). Make her walk in 8 directions."*
-**To try it free, with no key**, ask Claude to *"try SpriteCast"*.
-
-An image model (OpenAI's, with your own key) does the drawing. The body, the motion, the angle and the shadow come from 3D - so
-every frame is the same person, and she actually walks.
 
 **Everything at one angle.** What makes an isometric game look AI-made is rarely one bad sprite - it is things seen from different cameras side by side: a character drawn from above, standing on a square tile laid flat, beside a front-on heart and potion from an icon pack. Draw everything at the same iso view and in the same light - the character, the trees and the ground, and also the heart and the potion she picks up, each from its own 3D model with its shadow - and the game stops looking pasted together. (What sits on the screen, like her hearts at the top, can stay front-on - drawn from the same 3D heart.)
 

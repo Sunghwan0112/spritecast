@@ -1,11 +1,42 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
+![GPT만으로: 한 방향, 늘 같은 다리가 앞에, 그림자 없음. SpriteCast: 같은 캐릭터가 게임 바닥 위에서 8방향으로 걷고 프레임마다 그림자가 있음. 3D 마네킹 위의 번개 베기, 번개 돌진과 사격. 픽셀아트로도 나옴. 횡스크롤 게임용으로는 돌늑대, 사슴, 경비병, 약초 상인, 주인공이 각자 자기를 그린 마네킹 옆에서 걷고, Lv 10 기사가 된 주인공도 걸음](docs/hero.ko.gif)
+
+<p align="center"><i>같은 이미지 모델, 같은 캐릭터 시트. 왼쪽: GPT에 걸음을 부탁해서 나온 그대로. 오른쪽: 3D가 더해 주는 것.<br>아래: 횡스크롤 게임의 생물과 사람, 이제 주인공까지. 각각 옆에 있는 민무늬 마네킹의 걷기 위에 그렸어요.</i></p>
+
 <p align="center"><b>일러스트 한 장이 게임 캐릭터가 돼요.</b><br>
 Claude Code용 2D 스프라이트 생성기, 아이소메트릭이든 횡스크롤이든: 8방향 걷기, 동작, 픽셀아트를<br>
 내 게임의 카메라 각도로, 프레임마다 3D 그림자와 함께 만들어요. 옆에 놓을 소품도요.<br>
 Tripo 없이, 하나하나 3D 모델도 만들지 않고 SpriteCast의 3D 마네킹 위에 캐릭터와 몬스터와 마을 사람을 그리기도 해요.</p>
 
 <p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a></p>
+
+<p align="center">
+<a href="#만들-수-있는-것">만들 수 있는 것</a> ·
+<a href="#걷는-캐릭터">캐릭터</a> ·
+<a href="#tripo-없이-spritecast의-3d-마네킹-위에서-걷기">Tripo 없이</a> ·
+<a href="#횡스크롤-게임-한-방향만-그리고-몬스터는-2d로">횡스크롤</a> ·
+<a href="#픽셀아트-아케이드-크기">픽셀아트</a> ·
+<a href="#소품과-배경">소품</a> ·
+<a href="#설치">설치</a> ·
+<a href="#자주-묻는-질문">자주 묻는 질문</a> ·
+<a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
+</p>
+
+![라멘 포장마차의 3D 모델 네 방향과, 같은 네 방향의 픽셀아트 스프라이트. 옆에 작은 픽셀 캐릭터](docs/pixel-props.ko.png)
+
+<p align="center"><i>사람만이 아니에요. 어떤 물건이든, 어느 방향이든, 캐릭터와 같은 축척의 픽셀아트로. <a href="#픽셀아트-소품-어떤-물건이든-어느-방향이든">방법</a>.</i></p>
+
+```
+claude plugin marketplace add Sunghwan0112/spritecast
+claude plugin install spritecast@spritecast
+```
+
+그다음엔 부탁만 하면 돼요: *"내 캐릭터야(hero.png). 8방향으로 걷게 해 줘."*
+**키 없이 무료로 해 보려면** Claude에게 *"SpriteCast 체험해 줘"*라고 하세요.
+
+그림은 이미지 모델(OpenAI, 내 키로)이 그려요. 몸, 움직임, 각도, 그림자는 3D에서 나와요. 그래서 모든 프레임이 같은 사람이고,
+정말로 걸어요.
 
 <h2 align="center">🆕 이제 3D 마네킹 위에 그립니다</h2>
 
@@ -26,37 +57,6 @@ Tripo 없이, 하나하나 3D 모델도 만들지 않고 SpriteCast의 3D 마네
 <p align="center"><b>눈으로 확인하고, 다시 그리지 않고 고칩니다.</b> AI 그림의 특성상 동작 중간에 어색한 프레임이 하나쯤 섞일 수 있어요. <code>bodyedit.py</code>는 모든 동작을 이어서 재생하고, 프레임을 빼고 복사하고 순서를 바꾸고, 비율을 맞추고 남은 흰 부분을 지우면서 결과를 바로 보여줘요.<br>대부분은 고칠 게 없지만, 문제가 있을 때도 돈을 더 들여 다시 그리지 않고 품질을 눈으로 확인하며 고칠 수 있어요. 파이프라인에 머리 크기를 동작 사이에서 어느 정도 자동으로 맞추는 기능이 이미 있지만, 그래도 안 맞거나 다리나 몸통 비율이 앞 시트와 다르게 나오면 여기서 조정하면 돼요. 손이 많이 가는 일은 아니고, GPT Image 버전이 오르면 시트 사이 비율 일관성도 더 좋아질 거예요.<br><img src="docs/bodyedit.png" alt="bodyedit.py: 걷기의 프레임들, 옮기기·복사·빼기가 있는 재생 순서, 모든 동작을 이어서 재생하는 화면" width="80%"></p>
 
 <p align="center">지금 있는 마네킹: 남자, 여자, 소년, 소녀, 아이, 어떤 체형에도 맞춰지는 네발 동물, 그리고 도마뱀. <b>마네킹은 앞으로 종류별로 계속 추가됩니다.</b></p>
-
-<p align="center">
-<a href="#만들-수-있는-것">만들 수 있는 것</a> ·
-<a href="#걷는-캐릭터">캐릭터</a> ·
-<a href="#tripo-없이-spritecast의-3d-마네킹-위에서-걷기">Tripo 없이</a> ·
-<a href="#횡스크롤-게임-한-방향만-그리고-몬스터는-2d로">횡스크롤</a> ·
-<a href="#픽셀아트-아케이드-크기">픽셀아트</a> ·
-<a href="#소품과-배경">소품</a> ·
-<a href="#설치">설치</a> ·
-<a href="#자주-묻는-질문">자주 묻는 질문</a> ·
-<a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
-</p>
-
-![GPT만으로: 한 방향, 늘 같은 다리가 앞에, 그림자 없음. SpriteCast: 같은 캐릭터가 게임 바닥 위에서 8방향으로 걷고 프레임마다 그림자가 있음. 3D 마네킹 위의 번개 베기, 번개 돌진과 사격. 픽셀아트로도 나옴. 횡스크롤 게임용으로는 돌늑대, 사슴, 경비병, 약초 상인, 주인공이 각자 자기를 그린 마네킹 옆에서 걷고, Lv 10 기사가 된 주인공도 걸음](docs/hero.ko.gif)
-
-<p align="center"><i>같은 이미지 모델, 같은 캐릭터 시트. 왼쪽: GPT에 걸음을 부탁해서 나온 그대로. 오른쪽: 3D가 더해 주는 것.<br>아래: 횡스크롤 게임의 생물과 사람, 이제 주인공까지. 각각 옆에 있는 민무늬 마네킹의 걷기 위에 그렸어요.</i></p>
-
-![라멘 포장마차의 3D 모델 네 방향과, 같은 네 방향의 픽셀아트 스프라이트. 옆에 작은 픽셀 캐릭터](docs/pixel-props.ko.png)
-
-<p align="center"><i>사람만이 아니에요. 어떤 물건이든, 어느 방향이든, 캐릭터와 같은 축척의 픽셀아트로. <a href="#픽셀아트-소품-어떤-물건이든-어느-방향이든">방법</a>.</i></p>
-
-```
-claude plugin marketplace add Sunghwan0112/spritecast
-claude plugin install spritecast@spritecast
-```
-
-그다음엔 부탁만 하면 돼요: *"내 캐릭터야(hero.png). 8방향으로 걷게 해 줘."*
-**키 없이 무료로 해 보려면** Claude에게 *"SpriteCast 체험해 줘"*라고 하세요.
-
-그림은 이미지 모델(OpenAI, 내 키로)이 그려요. 몸, 움직임, 각도, 그림자는 3D에서 나와요. 그래서 모든 프레임이 같은 사람이고,
-정말로 걸어요.
 
 **모든 것을 같은 각도로.** 아이소 게임이 AI가 만든 것처럼 보이는 이유는 그림 하나가 못나서인 경우가 드물어요. 서로 다른 카메라에서 본 것들이 나란히 있어서예요. 위에서 비스듬히 그린 캐릭터가 납작하게 깐 사각 타일 위에 서 있고, 그 옆에 아이콘 팩의 정면 하트와 물약이 놓이는 식이죠. 캐릭터와 나무와 바닥뿐 아니라 그녀가 줍는 하트와 물약까지, 모든 것을 같은 아이소 각도와 같은 빛으로 그리세요. 각각 자기 3D 모델과 그림자를 갖고요. 그러면 게임이 오려 붙인 것처럼 보이지 않아요. (화면 위 체력 하트처럼 화면에 붙은 UI는 정면이어도 괜찮아요. 같은 3D 하트를 정면에서 그리면 돼요.)
 
