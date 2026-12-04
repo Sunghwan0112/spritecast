@@ -1,17 +1,17 @@
-# Characters: walks, actions, effects, sitting
+# Characters: walks, actions, effects, sitting, fixing by hand
 
 [← back to the README](../../README.md)
 
 ## Walking characters
 
-Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, no Tripo, about $0.55 for 8 facings
-([below](#no-tripo-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
+Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.55 for 8 facings
+([below](#mannequin-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
 a weapon and attack needs.
 
-![an illustration → 3D → drawn frames → an 8-facing walk](../character.png)
+![an illustration → 3D → drawn frames → an 8-facing walk](../../docs/character.png)
 
 Give it one illustration of a character (facing front, standing straight, no pose) and you get a walk in 8 facings (8 frames each) and 8 standing views, in that
-illustration's look. An image model can't keep a body and a pose from frame to frame, so the motion comes from 3D:
+illustration's look. The motion comes from 3D ([why](../../README.md#why-it-works)):
 1. A turnaround is drawn from the illustration.
 2. [Tripo](https://www.tripo3d.ai) makes the 3D model from it, rigs it and gives it a walk and an idle.
 3. The walk is rendered with the game's camera (free), each frame with the 3D body's own shadow, pressed flat onto the ground
@@ -25,39 +25,19 @@ illustration's look. An image model can't keep a body and a pose from frame to f
 $PYTHON skills/spritecast/scripts/charpipe.py turnaround hero.json --yes   # then 3d (model, rig, renders) and draw (then finish, preview by themselves)
 ```
 All eight facings are drawn by default. A design that is the same on both sides can set `"mirror": true` to flip the west facings
-from the east ones (each keeping its own shadow), about $0.66 less.
-Or `"facings": 4`: the four diagonals only, about half the drawing; the exported character shows the nearest of them for any of the eight directions.
+from the east ones (each keeping its own shadow): about $0.66 less, ~$1.4 of drawing instead of $2.1.
+Or `"facings": 4`: the four diagonals only (south-east, south-west, north-east, north-west), about half the drawing (a walk ~$1 instead of ~$2; pixel art ~$0.7 instead of ~$1.35) - or `"facings": "cardinal"`: south, east, north and west only, for a game that moves up, down, left and right. Either way the character still walks in all eight directions: the exported character shows the nearest of them for any of the eight, keeping the one shown last between two, so walking straight across does not flicker.
 
-Cost per character: about $2.2 (OpenAI; ~$1.5 with `"mirror": true`) and 75 Tripo credits (~$0.75; an animal 30). Or bring your
-own rigged GLB (`"rig_glb"`) and skip to `render`.
+With your own rigged GLB (`"rig_glb"`), skip to `render`. What a character costs: [the table at the top](../../README.md#cost).
+More options (several outfits, the preview video, Meshy, the example character with her rig): [docs/guide/characters.md](../../docs/guide/characters.md#walking-characters).
 
-<details>
-<summary><b>More: the preview video, Meshy, and the example character with her rig</b></summary>
+### Mannequin: a walk on SpriteCast's 3D mannequin
 
-`preview` also makes `walk-all.mp4` (every facing walking at once, with ffmpeg): the quickest way to see a head that grows and
-shrinks or a frame that jumps. Tripo sometimes sends a model back turned sideways or uncoloured; both are fixed for you.
-`"modeler": "meshy"` (and `MESHY_API_KEY`) has [Meshy](https://www.meshy.ai) make the model instead (~30 Meshy credits); the rig
-is still Tripo's.
+![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on, each with its shadow](../../docs/mannequin-walk.gif)
 
-More options (several outfits, anchoring on the soles) and lessons:
-[reference/character.md](../../skills/spritecast/reference/character.md). The girl above is in
-[`examples/rain_girl`](../../examples/rain_girl): her illustration, turnaround, spec, strips, shadows, `character.json` and the sheet.
-She was made with Tripo alone: about $1.7 of drawing and 85 Tripo credits. Her rigged model is there too (`rig.glb`, with its walk,
-run, jump and slash, MIT like the rest of the repo), so you can try the whole 3D side with no keys and nothing paid: copy the folder,
-add `"draw": false` to the spec and run `charpipe.py render rain_girl.json` then `finish` - the strips, shadows and anchors come
-from the 3D model itself. Her spec also shows what `"notes"` is for: the 3D render had dark streaks down the raincoat's sides and
-inside the arms, and one line in `notes` ("no dark line, stripe or seam on it anywhere... leave them out") had them drawn out of
-every frame - a flaw in the model fixed in the drawing, not in 3D.
-
-</details>
-
-## No Tripo: a walk on SpriteCast's 3D mannequin
-
-![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on](../mannequin-walk.gif)
-
-SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog: bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
+SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog, and since 0.37 many more builds ([all 20 people](../../README.md#-now-drawn-on-a-3d-mannequin)): bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
 `creature.py` renders the one your description names walking, with the game's camera (free), and the image model draws your
-character over its poses: one design, then one picture a facing. No Tripo, and no 3D model made of the character: a walk in 8 facings is
+character over its poses: one design, then one picture a facing. No 3D model made of the character: a walk in 8 facings is
 about $0.54.
 
 ```
@@ -76,21 +56,21 @@ $PYTHON skills/spritecast/scripts/creature.py mannequin guard.json   # free: the
   sun is fine - `"sun_disc": 2`, or the real sun's 0.27 - and gives a sharper shadow. Below, one shadow at four sizes: on top the
   mannequin's own, under it the guard in his cloak - at 0.27° the shadow is the bald mannequin's; at 4.5° (the default) the cloak sits inside it.
 
-  ![the same walking frame's shadow from a sun 0.27, 2, 4.5 and 8 degrees in radius: on top under the mannequin, below under the guard in his cloak - the small sun's sharp shadow shows the bald mannequin, the 4.5-degree one is soft enough to hold the cloak](../shadow-sun-sizes.png)
+  ![the same walking frame's shadow from a sun 0.27, 2, 4.5 and 8 degrees in radius: on top under the mannequin, below under the guard in his cloak - the small sun's sharp shadow shows the bald mannequin, the 4.5-degree one is soft enough to hold the cloak](../../docs/shadow-sun-sizes.png)
 
 **When to make its own 3D model instead: pixel art.** The mannequin is for painted sprites - from the side or from above, a weapon in the
-hand, Mixamo attacks. For pixel art, from the side or from above, make the character's own 3D model with Tripo ([above](#walking-characters))
+hand, attacks from the bundled free moves. For pixel art, from the side or from above, make the character's own 3D model with Tripo ([above](#walking-characters))
 and draw it with `pixelart.py` - our [Rain Girl](https://sunghwan0112.github.io/rain-girl/) game was made exactly this way. Shrunk to sprite
 pixels, the mannequin leaves the image model too little to follow: what it holds is a line one pixel wide (in a test the 3D swung the
 umbrella forward and three frames of eight drew it hanging down), and a walk's legs came out wrong.
 
 <details><summary>pixel art made over the character's own 3D model: Rain Girl with her umbrella in four facings</summary>
 
-![Rain Girl walking as pixel art in four facings seen from above, her umbrella in her hand and her shadow cast from her own 3D model - drawn over her Tripo model, as in the game](../pixel-iso-tripo.gif)
+![Rain Girl walking as pixel art in four facings seen from above, her umbrella in her hand and her shadow cast from her own 3D model - drawn over her Tripo model, as in the game](../../docs/pixel-iso-tripo.gif)
 
 </details>
 
-## Four-legged animals
+### Four-legged animals
 
 Tripo's rig for four-legged animals walks badly (no backbone, the shoulders hung off the neck), so an animal gets no bought rig.
 With `"kind": "animal"` the 3D model alone (Tripo, ~30 credits) is enough: its skeleton is found from the mesh (the feet, the
@@ -103,7 +83,7 @@ behind. If Tripo's model grows an extra leg, make it again or use Meshy (`"model
 
 <details><summary>an orange tabby in a yellow raincoat walking in 8 facings</summary>
 
-![an orange tabby in a yellow raincoat walking in 8 facings](../animal-walk.gif)
+![an orange tabby in a yellow raincoat walking in 8 facings](../../docs/animal-walk.gif)
 
 </details>
 
@@ -111,19 +91,13 @@ The cat is in [`examples/tabby_cat`](../../examples/tabby_cat): an orange tabby 
 turnaround, spec, strips, shadows and sheet - 30 Tripo credits and about $2.5 of drawing, redraws and design tries included. Its
 frames fit their renders at 0.76-0.97 (north-east and north-west mixed frame by frame with `"mix"`, see reference/character.md).
 
-## A side-scrolling game: one facing, and monsters drawn in 2D
+### A side-scrolling game: one facing, and monsters drawn in 2D
 
 For a platformer or a side-view RPG, `"view": "side"` puts the camera level, straight from the side. ONE facing is drawn - walking
 right - and the other is its mirror: a walk and the standing view are 3 sheets (~$0.33) where eight facings take 18. The body is
 turned 45° toward the viewer by default, so both eyes show and a swing across the body is not hidden behind it (`"turn": 0` for a
 strict profile). Actions work as before:
 a cut with its water, a jump (`"air"`), a ladder climbed with her back to us (`"face": "away"`).
-
-<details><summary>a side-scrolling game: the rain girl at the foot of a castle wall in the rain, a stag beside her, a stone wolf on the wall, a storm cloud over a wooden ledge</summary>
-
-![a side-scrolling game: the rain girl at the foot of a castle wall in the rain, a stag beside her, a stone wolf on the wall, a storm cloud over a wooden ledge](../side-game.png)
-
-</details>
 
 **Monsters, animals and townspeople need no 3D model each.** `creature.py` draws one design in the look of a picture of your game,
 then its walk on the poses of a plain **mannequin** that comes with SpriteCast - a grey dog, or a bald man, woman or child, the
@@ -135,23 +109,32 @@ words. About $0.06 a picture.
   frames came out within 3 px of the mannequin's places.
 - **A person.** The design is drawn standing as the mannequin stands, then walking on its poses. A cloaked guard and a herbalist
   in a skirt kept their buckles, keys and braid through all 8 frames.
-- **Pixel art** is not drawn on the mannequin: make the character's own 3D model with Tripo ([why](#no-tripo-a-walk-on-spritecasts-3d-mannequin)).
+- **Pixel art** is not drawn on the mannequin: make the character's own 3D model with Tripo ([why](#mannequin-a-walk-on-spritecasts-3d-mannequin)).
 - **In the game** the walk's frame is read off the distance walked (`step` px a whole step), so paws and feet do not slide.
 
 <details><summary>a boar and a stag: the design, the walk drawn on the dog as it was, and on the dog given their proportions</summary>
 
-![a boar and a stag: the design, the walk drawn on the dog as it was (a dog's legs), and on the dog given their proportions](../creature-fit.png)
+![a boar and a stag: the design, the walk drawn on the dog as it was (a dog's legs), and on the dog given their proportions](../../docs/creature-fit.png)
 
-![a stone wolf, a boar and a stag walking, each at its own step](../creature-walk.gif)
+![a stone wolf, a boar and a stag walking, each at its own step](../../docs/creature-walk.gif)
 
-![a bald man and woman mannequin walking, and a cloaked guard and a herbalist drawn on their poses](../people-mannequin.png)
+![a bald man and woman mannequin walking, and a cloaked guard and a herbalist drawn on their poses](../../docs/people-mannequin.png)
 
 </details>
 
 What stands with its legs out to the sides has a mannequin now: a lizard (`"mannequin": "lizard"`, fitted to the design's leg length
 and body depth as the dog is). A spider's eight legs, not yet.
 
-## More actions: run, jump, slash
+**A mannequin or its own 3D model?** As for any character: [when to make its own 3D model](#mannequin-a-walk-on-spritecasts-3d-mannequin).
+Details: [reference/creature.md](../../skills/spritecast/reference/creature.md).
+
+**Scenery seen from the side is drawn over a 3D model too.** The castle wall behind them is a prop: a Tripo model made from words,
+rendered level from the side (`"camera": {"pitch": 6, "yaw": 90}`) and lit, then drawn over. Drawn over grey blocks seen from 12°
+above, its tops were wide floors - seen from above beside characters seen from the side; over grey blocks at 6° it came out flat (a
+guide with no light gives the image model nothing to model the stone by). From its own lit model it has the corbels, the merlons'
+sides and their shadows.
+
+### More actions: run, jump, slash
 
 Beside the walk, a character can run, jump or swing something. List them in the spec, `"actions": ["run", "jump", {"name": "slash",
 "hold": "umbrella"}]`: the rig gets those animations from Tripo (about 10 credits each; run, jump, slash, shoot, dive, climb, fall,
@@ -161,9 +144,9 @@ every frame (an umbrella, a pistol or a water pistol for now; the right hand, or
 image model part by part - most carefully the end at the hand (the handle, the first stretch of the shaft), which is small and against
 the body and is where it guesses otherwise.
 
-**Which to use: Tripo to save time, Mixamo when the result matters.** Tripo gives the moves in one step, with nothing to download - and a walk, a run, a jump (nothing in the hands) come out fine from it. When the result matters more than the time, we recommend [Mixamo](https://www.mixamo.com/#/?page=1&query=melee&type=Motion%2CMotionPack) (free, with an Adobe account), attacks above all: motion-captured moves look more natural, there are thousands, and the attacks of one set start and end in the same stance, so they join into combos (`motion.py link`). It takes a little longer: download one (FBX Binary, 30 fps, Without Skin) and `addclip.py hero.json Move.fbx name` carries it onto the character's rig, free. The catch: Mixamo has no API, so SpriteCast cannot fetch from it - you go to the site, look through the moves and download them yourself; Claude gives you the search link. Rain Girl's combo is two Mixamo moves. Never put the FBX files in a public repository.
+**Which to use: Tripo to save time, the bundled moves when the result matters.** Tripo gives the moves in one step, with nothing to download - and a walk, a run, a jump (nothing in the hands) come out fine from it. When the result matters more than the time, use the free moves that come with SpriteCast (`skills/spritecast/motions`: Quaternius's Universal Animation Library 1 and 2, CC0 - 86 moves: walks, runs, idles, sword and pistol attacks, rolls, waves and more), attacks above all: they look more natural, and the sword attacks start and end in the same stance, so they join into combos (`compose.py`, `motion.py link`). `addclip.py hero.json quaternius/UAL1_Standard.glb#Sword_Attack slash` carries one onto the character's rig, free. A clip of your own (FBX, GLB or BVH) is carried the same way.
 
-![the rain girl running, jumping and slashing with her umbrella - the slash seen from the side](../actions.gif)
+![the rain girl running, jumping and slashing with her umbrella - the slash seen from the side](../../docs/actions.gif)
 
 **Most of it comes out in one go.** The rain girl's walk, run and jump fit their 3D renders at 0.78 or better in every frame, all
 drawn once. The umbrella slash is harder (a thin thing that swings round the body): a weapon drawn in the wrong place is redrawn by
@@ -176,7 +159,7 @@ Below, a water pistol in the left hand: the 3D guide above, the drawn frames und
 
 <details><summary>a water pistol carried in the left hand</summary>
 
-![a water pistol carried in the left hand: walking west, walking east and running, the 3D guide above the drawn frames](../carry-left-hand.gif)
+![a water pistol carried in the left hand: walking west, walking east and running, the 3D guide above the drawn frames](../../docs/carry-left-hand.gif)
 
 </details>
 
@@ -203,11 +186,11 @@ nothing redrawn and `out/` left as it is (`"frame_px"` in the spec sets the defa
 boots and umbrella all read; at 32 the pose and colours hold, but the face is mostly gone - a plain resize, nothing made for that size
 yet (see the [Roadmap](../../README.md#roadmap)).
 
-![the run, jump and slash at 512, 256 (default), 64 and 32 px tall, shown at the same size](../actions-small.gif)
+![the run, jump and slash at 512, 256 (default), 64 and 32 px tall, shown at the same size](../../docs/actions-small.gif)
 
 </details>
 
-## Effects on a swing: water, fire, leaves
+### Effects on a swing: water, fire, leaves
 
 A swing can leave something in the air. Add `"trail"` to the action - `{"name": "slash", "hold": "umbrella", "trail": "water"}` - and
 you get the effect as a sprite of its own, laid over the body. **It is free and nothing is drawn again**: the 3D rig knows where the
@@ -216,7 +199,7 @@ its frames.
 
 <details><summary>the rain girl's umbrella slash with eight effects</summary>
 
-![the rain girl's umbrella slash with eight effects: plain, wind, water, fire, leaves, petals, snow, sparkle](../effects.gif)
+![the rain girl's umbrella slash with eight effects: plain, wind, water, fire, leaves, petals, snow, sparkle](../../docs/effects.gif)
 
 </details>
 
@@ -238,16 +221,16 @@ its frames.
   (a third of a frame before it, on it, a third after), so the water stays with the drawn umbrella instead of running ahead of it.
 - **In pixel art too**, at the sprite's size: solid things keep hard edges, mist stays see-through.
 
-![Rain Girl's two-hit combo as 96-px pixel art, with water and with fire: the swing's own trail and the effects pack's rings (fxpack --set water-swing, fire-swing)](../combo-water-fire.gif)
+![Rain Girl's two-hit combo as 96-px pixel art, with water and with fire: the swing's own trail and the effects pack's rings (fxpack --set water-swing, fire-swing)](../../docs/combo-water-fire.gif)
 
-A combo in pixel art - Rain Girl's downward cut and spinning backhand in four facings, with their water and the backhand's ring (`motion.py`, `fxpack.py`). The two moves are Mixamo's, downloaded yourself - which ones and how, under "Making Rain Girl's combo yourself" below:
+A combo in pixel art - Rain Girl's downward cut and spinning backhand in four facings, with their water and the backhand's ring (`motion.py`, `fxpack.py`):
 
-![Rain Girl's combo as pixel art in four facings: the downward cut, then the spinning backhand with its water spiral, a ring swept round her and a ring on the ground](../combo-pixel.gif)
+![Rain Girl's combo as pixel art in four facings: the downward cut, then the spinning backhand with its water spiral, a ring swept round her and a ring on the ground](../../docs/combo-pixel.gif)
 
 **Honestly:** these are worked out, not painted, so they are clean rather than hand-drawn. The path
 is the held thing's, so an action needs something in the hand. Made and looked at on the umbrella slash only.
 
-## Joining two animations: into a swing and back out
+### Joining two animations: into a swing and back out
 
 A walk does not end in an attack's first pose, and an attack does not end in the walk's: played one after the other, the body jumps.
 The 3D rig makes the frames between (you asked): `{"name": "ready", "between": ["walk", "slash"], "frames": 3}` and
@@ -256,7 +239,7 @@ the stance (3 frames from the rig), swings with the water effect, comes back up 
 
 <details><summary>the rain girl walking with her umbrella, going down into a stance, swi…</summary>
 
-![the rain girl walking with her umbrella, going down into a stance, swinging it with a splash of water and mist, coming back up and walking on](../loop-2d.gif)
+![the rain girl walking with her umbrella, going down into a stance, swinging it with a splash of water and mist, coming back up and walking on](../../docs/loop-2d.gif)
 
 </details>
 
@@ -265,14 +248,14 @@ the stance (3 frames from the rig), swings with the water effect, comes back up 
 - **Free to render, drawn like any action** - one sheet for three or four frames, about $0.08.
 - **Look at them joined**: `charpipe.py loop hero.json --only walk,ready,slash,recover --facing south-east` (free) makes a GIF like the
   one above from the finished frames, so a frame that jumps is seen before anything is drawn again. A pixel set
-  can be fixed that way too, all the frames end to end in the editor: `pixeledit.py hero.json --join walk,ready,slash,recover --facing south-east`.
+  can be fixed that way too, all the frames end to end in the [pixel editor](pixel-art.md#pixel-art-arcade-size) (`--join`).
 - **One frame wrong? Draw it alone.** `charpipe.py frame hero.json --only slash --facing south-east --frame 5 --yes` (~$0.08) draws
   just that frame again; `"frame_words"` in the action tells the image model what that frame's render cannot. Frame 5 above had the
   left fist floating over the umbrella five times running; told the hand is mostly hidden behind her head, it came out right.
 - **The thing in the hand stays in the hand.** For it to be there in the walk too, the walk carries it (here an action on the walk's
   clip with the umbrella); otherwise it would appear from nowhere in the first in-between.
 
-## Skipping the drawing: the 3D renders as the frames
+### Skipping the drawing: the 3D renders as the frames
 
 With `"draw": false` in the spec, no image model draws the frames: the 3D model's own renders (toon-shaded, its own texture) are
 the frames, with the same 3D shadows and anchors. The image model draws only the turnaround (~$0.09); with your own rigged GLB
@@ -282,19 +265,19 @@ the model's texture as it came (blurrier fur and folds).
 
 <details><summary>the same girl and cat walking</summary>
 
-![the same girl and cat walking: the 3D renders alone against the drawn frames](../render-vs-drawn.gif)
+![the same girl and cat walking: the 3D renders alone against the drawn frames](../../docs/render-vs-drawn.gif)
 
 </details>
 
 <details><summary>close-up at the strips' own pixels</summary>
 
-![close-up at the strips' own pixels: 3D only against drawn](../render-vs-drawn-zoom.png)
+![close-up at the strips' own pixels: 3D only against drawn](../../docs/render-vs-drawn-zoom.png)
 
 </details>
 
 ## Sitting
 
-![The rain girl seated in 8 facings, and in the example armchair under its front piece](../sitting.png)
+![The rain girl seated in 8 facings, and in the example armchair under its front piece](../../docs/sitting.png)
 
 Once a character walks, ask Claude to *"make her sit"*. Her 3D model is bent into sitting (thighs level, knees bent, hands on the
 thighs) in 8 facings for free; you look at those renders, then they are drawn like the standing views (two sheets, about $0.22). She
@@ -305,12 +288,12 @@ backrest) from both of their 3D heights - no painting:
 
 <details><summary>The rain girl seated on ten seats</summary>
 
-![The rain girl seated on ten seats: an armchair from four sides, the Tripo armchair, a dining chair from both sides, a pew, a curved bench from both sides](../seats.png)
+![The rain girl seated on ten seats: an armchair from four sides, the Tripo armchair, a dining chair from both sides, a pew, a curved bench from both sides](../../docs/seats.png)
 
 </details>
 
 It finds the seat's height and which way it faces, and sits her back until her knees reach the seat's edge. If she sits a little off,
-drag her on the touch-up page (below): letting go works the front piece out again from there.
+drag her on the touch-up page (below).
 The details: [reference/sitting.md](../../skills/spritecast/reference/sitting.md).
 
 ```
@@ -321,7 +304,7 @@ $PYTHON skills/spritecast/scripts/seat.py <prop>.json <name>.json --height 1.3  
 
 ## Fixing things by hand
 
-![Three seats: the front piece worked out automatically beside the same seat painted and moved by hand](../touchup.png)
+![Three seats: the front piece worked out automatically beside the same seat painted and moved by hand](../../docs/touchup.png)
 
 The automatic steps get you most of the way; the last bit is best done by eye. **Painting by hand is more accurate than any of the
 automatic steps**: above, the pew's back hid the whole girl until it was painted and she was moved up, and the dining chair's and the

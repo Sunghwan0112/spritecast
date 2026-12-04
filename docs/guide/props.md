@@ -1,10 +1,10 @@
-# Props, posed figures, shadows and cameras
+# Props, scenery, posed figures, shadows and cameras
 
 [← back to the README](../../README.md)
 
 ## Props and scenery
 
-![guide → sprite](../showcase.png)
+![guide → sprite](../../docs/showcase.png)
 
 Ask an image model for "an isometric armchair" and you get a nice picture at a slightly wrong angle. Ask again and you get a
 different wrong angle and a different size. Put ten of them on one floor and nothing lines up.
@@ -20,7 +20,7 @@ The props come out painted (the `cozy` look: smooth shading, fine outlines), or 
 
 ## How a session goes
 
-![how a session goes](../session.png)
+![how a session goes](../../docs/session.png)
 
 You describe the prop. Claude asks only for what's missing: the size, the facing, your game's view, your style. It renders the
 guide for free and shows it to you. It tells you the cost and waits for your OK. Then you get `sprite.png`, `shadow.png` and
@@ -37,7 +37,7 @@ All in [`examples/`](../../examples), each with its spec and the files it produc
 
 <details><summary>four facings and a top-down view</summary>
 
-![four facings and a top-down view](../views.png)
+![four facings and a top-down view](../../docs/views.png)
 
 </details>
 `armchair_four_ways`: `views: [0, 90, 180, 270]`. The later views are drawn with the first one as a reference, so it stays the same
@@ -49,7 +49,7 @@ The examples' 3D models (`reading_armchair_tripo`, and the walking characters' m
 
 <details><summary>blocks vs a Tripo model as the guide</summary>
 
-![blocks vs a Tripo model as the guide](../tripo.png)
+![blocks vs a Tripo model as the guide](../../docs/tripo.png)
 
 </details>
 
@@ -70,7 +70,7 @@ Needs `TRIPO_API_KEY`. The blocks stay in the spec as `blocks_draft`.
 
 <details><summary>a mannequin guide and two characters in four facings</summary>
 
-![a mannequin guide and two characters in four facings](../characters.png)
+![a mannequin guide and two characters in four facings](../../docs/characters.png)
 
 </details>
 
@@ -85,7 +85,7 @@ An NPC that only stands needs no illustration and no rig: it works like a prop. 
 
 `"body"` is the plain mannequin that is posed: `"man"`, `"woman"` or `"child"` - three bald figures that come with SpriteCast. (Before 0.29 it was a figure of blocks; the two characters above were drawn on that.)
 
-The anchor is between the feet. About $0.07 for the first facing and $0.08 for each of the others.
+The anchor is between the feet. About $0.08 for the first facing and $0.09 for each of the others.
 
 <details>
 <summary><b>Poses, your own angles, and redrawing one facing</b></summary>
@@ -102,9 +102,9 @@ Each limb is two parts, upper and lower (`[out, forward]` degrees each): turned 
 
 A palm can be turned (`"palm": {"left": "front"}` - a wave's open hand faces forward). And an arm cannot pass through the body or the other arm: after the pose is set, whatever overlaps is pushed apart, so crossed arms lie one over the other.
 
-![six poses on the man, the woman and the child mannequin: stand, wave, point, hold, arms crossed, walk](../mannequin-poses.png)
+![six poses on the man, the woman and the child mannequin: stand, wave, point, hold, arms crossed, walk](../../docs/mannequin-poses.png)
 
-![a waving village boy: the child mannequin's guide and the finished sprite, from the front and from behind](../mannequin-figure.png)
+![a waving village boy: the child mannequin's guide and the finished sprite, from the front and from behind](../../docs/mannequin-figure.png)
 
 **Single pictures.** These posed figures are one picture per facing; for a walk, see [Walking characters](characters.md#walking-characters).
 Look at every facing yourself (the outline check can't see a head turned the wrong way); redraw one with
@@ -126,8 +126,8 @@ the guide under it, or of the nearest guide pixel for hair or leaves past the gu
 
 The shape is the drawing's. Where it starts is the 3D model's: each foot starts its own shadow, and a pot's shadow starts at its
 base. Only what touches the floor has to be exact. Higher up (from 10 % to 35 % of the object's height) the height eases into a
-smooth one read off the screen, so hair, hats and leaves cast a natural shadow instead of the mannequin's corners. Where it stands
-(the blocks up to 12 cm: shoes, a pot's base) the guide's own 3D shadow is added, so the shadow meets the object as a real one
+smooth one read off the screen, so hair, hats and leaves cast a natural shadow instead of the guide's hard edges. Where it stands
+(the guide up to 12 cm: shoes, a pot's base) the guide's own 3D shadow is added, so the shadow meets the object as a real one
 would: on the side away from the light, never in front of it. Posed figures and `loose` things get it; solid props keep the 3D
 shadow, and walking characters cast their 3D body's own (above). Choose with `"shadow": "drawn" | "guide"`.
 
@@ -135,7 +135,7 @@ shadow, and walking characters cast their 3D body's own (above). Choose with `"s
 
 <details><summary>shadows from the blocks and from the drawing</summary>
 
-![shadows from the blocks and from the drawing](../shadows.png)
+![shadows from the blocks and from the drawing](../../docs/shadows.png)
 
 </details>
 
@@ -146,21 +146,10 @@ character.json's `shadow_alpha` (0.56); pixel sets get the shadow in five steps.
 
 <details><summary>the rain girl walking, running and jumping over her shadow</summary>
 
-![the rain girl walking, running and jumping over her shadow - left, as it was: one hard shape at one strength; right, as light falls: deep under the feet, soft and pale at its edge](../character-shadow.png)
+![the rain girl walking, running and jumping over her shadow - left, as it was: one hard shape at one strength; right, as light falls: deep under the feet, soft and pale at its edge](../../docs/character-shadow.png)
 
 </details>
 
 ## Cameras
 
-| `camera` | looks down | for |
-|---|---|---|
-| `"iso-2:1"` (default) | 30°, turned 45° | most isometric games; floor tiles twice as wide as tall |
-| `"isometric"` | 35.26°, turned 45° | true isometric (120° between the axes) |
-| `"topdown"` | 50°, square on | 3/4 top-down RPGs |
-| `"front"` | 12°, square on | side-scrollers |
-| `{"pitch": 40, "yaw": 30}` | anything | your own angle |
-
-`"light": "left"` mirrors the light and the shadow.
-
-Walking characters take `"pitch"` alone, not `camera`: 30 (default, 2:1), 35.26 (true isometric), 50 (3/4 top-down), 12 (front);
-their 8 facings are 45° apart. `camera` covers props and posed figures.
+2:1 isometric (default, 30° down), true isometric, 3/4 top-down, front, or `{"pitch": 40, "yaw": 30}` for your own angle - [the table](../../docs/guide/props.md#cameras).

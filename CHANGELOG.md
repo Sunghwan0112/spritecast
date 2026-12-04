@@ -3,6 +3,22 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.38.1 — 2026-12-03 — paste, move, set down in the pixel editor
+
+- **pixeledit.py: a pasted piece floats** *(the user: "I want to copy part of a face - select it, paste it into the next frame, move it, then
+  set it")*: it appears where it was copied (the same place in another frame), is dragged or moved a pixel with the arrow keys, and is set
+  down with Enter, the new *set it down* button or a click outside it; Esc or *cancel* drops it. It followed the pointer and was set down at
+  the first click, before it could be placed.
+- **pixeledit.py: a selection of any shape** *(the user: "with control, select several ranges together - to copy finely; does Aseprite have
+  it?")*: Aseprite's keys - with the select tool Shift + drag adds a box, Alt + drag takes one away, Shift + Alt keeps where they overlap -
+  and Ctrl + drag adds too. Copy, paste, the move tool and the outline (dark under yellow, seen on pale hair) all keep the shape.
+- **README: an overview; the long sections in the guides** *(the user: "too many images - take out the explanations that repeat")*: each README
+  (six languages) keeps the banner, the first picture, the mannequin section, what you can make, the games made with it, the engines,
+  install and the FAQ - about 300 lines from about 1,050, some 40 pictures fewer. The rest moved as it was into docs/guide/characters.md,
+  pixel-art.md and props.md (brought up to date from the README - they were a copy of 2026-11-29) and, for the translations, into
+  docs/guide/<lang>/; a "guides" list takes their place, and every link and picture path was carried to its new place (all checked).
+- The chibi pixel lineup with the faces fixed by hand in pixeledit.py (docs/chibi-pixel.gif).
+
 ## 0.38.0 — 2026-12-03 — weapons to hold (CC0), pixel sets at one body size, a character's 3D from its three drawn views
 
 - Fixed *(the user: "the bag is on one side - mirrored, it came out on both"; then "why two sides at all - one is enough, symmetric or
