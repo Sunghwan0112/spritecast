@@ -10,10 +10,6 @@
 
 </details>
 
-<p align="center"><img src="../../docs/chibi-pixel.gif" alt="Four chibi pixel-art characters walking toward the camera on an isometric floor, each with its shadow: a mage girl in a witch hat, a young knight with a red cape, a farmer boy in a straw hat, a merchant woman in an apron" width="100%"><br><b>Chibi, as most pixel games are.</b> Each was designed on the chibi mannequin, then made over its own 3D model (Tripo - pixel art always gets its own) and drawn in one facing, all at one body size (<code>--body 68</code>, so a hat does not shrink the one under it): about $0.37 and 75 Tripo credits each.</p>
-
-<p align="center"><img src="../../docs/chibi-attack.gif" alt="The chibi knight slashing with a short sword and the chibi mage casting a spell from her open hand, a bundled pixel slash smear and an arcane burst at her fingertips" width="70%"><br>Their attacks, on free moves that come with SpriteCast: Quaternius's sword attack for the knight (held: the bundled CC0 short sword); for the mage his spell enter, hold, shoot and exit joined into one cast (<code>compose.py</code>), cast from her open hand. The slash smear and the arcane burst are from the bundled pixel effects. About $0.22 a move.</p>
-
 For a game drawn in pixels - a belt-scroller, a fighter, an arcade platformer - the same character as real pixel art, about 100 px
 tall: one colour a pixel, a palette of about 40, a dark outline, no blur, and each frame's 3D shadow. Not a resize of the painted
 frames: the order is the other way round.
@@ -73,7 +69,6 @@ Only the umbrella was fixed by hand: its tip and edge made the same from frame t
 specks were erased, nothing more. In all 1,196 pixels of 51,442 (2.3 %), by someone who does not draw, in a few minutes. What made it quick, and what matters most in pixel art: looking at all 23 frames in a row, playing, not one at a time - a fix is
 making sure no part's pixels change a lot from one frame to the next. Not fixed: in two walk frames
 the umbrella is drawn a little off the 3D one's angle and length.
-
 
 - **The editor shows where the 3D has things** (key `4`): the held thing in red and the body's outline in blue, over the frame you
   are drawing - so an umbrella drawn too long or at the wrong angle is seen at once.
