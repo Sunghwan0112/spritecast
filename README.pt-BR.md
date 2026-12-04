@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![Só o GPT: uma direção, sempre a mesma perna na frente, sem sombra. SpriteCast: o mesmo personagem andando em oito direções no chão do jogo, cada uma com sua sombra; no manequim 3D, um corte com raio, uma investida de raio e um tiro; em pixel art; e, para um jogo de rolagem lateral, um lobo de pedra, um cervo, um guarda, uma herborista, a heroína, cada um andando ao lado do manequim sobre o qual foi desenhado, e a heroína no nível 10 como cavaleira](docs/hero.pt-BR.gif)
+![Só o GPT: uma direção, sempre a mesma perna na frente, sem sombra. SpriteCast: o mesmo personagem andando em oito direções no chão do jogo, cada uma com sua sombra; no manequim 3D, uma investida de raio e um tiro; em pixel art; e, para um jogo de rolagem lateral, um lobo de pedra, um cervo, um guarda, uma herborista, a heroína, cada um andando ao lado do manequim sobre o qual foi desenhado, e a heroína no nível 10 como cavaleira](docs/hero.pt-BR.gif)
 
 <p align="center"><i>O mesmo modelo de imagem, a mesma folha de personagem. À esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. À direita: o que o 3D acrescenta.<br>Embaixo: as criaturas e as pessoas de um jogo de rolagem lateral - a heroína também -, cada uma ao lado do manequim liso sobre cujo andar foi desenhada.</i></p>
 

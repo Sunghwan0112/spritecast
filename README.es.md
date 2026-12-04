@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![GPT solo: una dirección, siempre la misma pierna delante, sin sombra. SpriteCast: el mismo personaje caminando en ocho direcciones sobre el suelo del juego, cada una con su sombra; sobre el maniquí 3D, un corte con rayo, una embestida de rayo y un disparo; en pixel art; y para un juego de scroll lateral, un lobo de piedra, un ciervo, un guardia, una herbolaria, la heroína, cada uno andando junto al maniquí sobre el que se dibujó, y la heroína en el nivel 10 como caballera](docs/hero.es.gif)
+![GPT solo: una dirección, siempre la misma pierna delante, sin sombra. SpriteCast: el mismo personaje caminando en ocho direcciones sobre el suelo del juego, cada una con su sombra; sobre el maniquí 3D, una embestida de rayo y un disparo; en pixel art; y para un juego de scroll lateral, un lobo de piedra, un ciervo, un guardia, una herbolaria, la heroína, cada uno andando junto al maniquí sobre el que se dibujó, y la heroína en el nivel 10 como caballera](docs/hero.es.gif)
 
 <p align="center"><i>El mismo modelo de imagen, la misma hoja de personaje. Izquierda: lo que salió al pedirle a GPT una caminata. Derecha: lo que aporta el 3D.<br>Abajo: las criaturas y la gente de un juego de scroll lateral - la heroína también -, cada una junto al maniquí liso sobre cuyo andar se dibujó.</i></p>
 

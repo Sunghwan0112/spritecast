@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a cut with lightning, then a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
+![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
 
 <p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: what the 3D adds.<br>Bottom: a side-scroller's creatures and people - the heroine too - each beside the plain mannequin whose walk it was drawn on.</i></p>
 
