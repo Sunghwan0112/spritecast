@@ -36,7 +36,7 @@ Mais opções (várias roupas, o vídeo de prévia, Meshy, a personagem de exemp
 
 ![um guarda do castelo andando em 8 direções visto de cima, cada uma ao lado do manequim liso sobre cujo andar ele foi desenhado, cada um com sua sombra](../../../docs/mannequin-walk.gif)
 
-O SpriteCast vem com manequins 3D lisos: um homem, uma mulher, uma criança e um cachorro, e desde a 0.37 muitos outros corpos ([as 20 pessoas](../../../README.pt-BR.md#-agora-desenhado-sobre-um-manequim-3d)), carecas e cinza, com o braço direito (no cachorro, a pata
+O SpriteCast vem com manequins 3D lisos: um homem, uma mulher, uma criança e um cachorro, e desde a 0.37 muitos outros corpos ([as 20 pessoas](../../../README.pt-BR.md#o-que-você-pode-fazer)), carecas e cinza, com o braço direito (no cachorro, a pata
 dianteira direita) em vermelho e a perna direita em amarelo, o braço esquerdo em azul e a perna esquerda em verde. O `creature.py` renderiza andando, com a câmera do jogo, aquele que a sua descrição nomeia (grátis), e o
 modelo de imagem desenha a sua personagem sobre as poses dele: um design e depois uma imagem por direção. Sem fazer um modelo 3D da
 personagem: uma caminhada em 8 direções sai por uns $0.54.

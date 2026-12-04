@@ -35,7 +35,7 @@ More options (several outfits, the preview video, Meshy, the example character w
 
 ![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on, each with its shadow](../../docs/mannequin-walk.gif)
 
-SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog, and since 0.37 many more builds ([all 20 people](../../README.md#-now-drawn-on-a-3d-mannequin)): bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
+SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog, and since 0.37 many more builds ([all 20 people](../../README.md#what-you-can-make)): bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
 `creature.py` renders the one your description names walking, with the game's camera (free), and the image model draws your
 character over its poses: one design, then one picture a facing. No 3D model made of the character: a walk in 8 facings is
 about $0.54.

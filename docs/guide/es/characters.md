@@ -36,7 +36,7 @@ Más opciones (varios atuendos, el vídeo de vista previa, Meshy, el personaje d
 
 ![un guardia del castillo caminando en 8 orientaciones visto desde arriba, cada una junto al maniquí liso sobre cuyo andar se dibujó, cada uno con su sombra](../../../docs/mannequin-walk.gif)
 
-SpriteCast trae maniquíes 3D lisos: un hombre, una mujer, un niño y un perro, y desde la 0.37 muchas más complexiones ([las 20 personas](../../../README.es.md#-ahora-se-dibuja-sobre-un-maniquí-3d)), calvos y grises, con el brazo derecho (en el perro, la pata
+SpriteCast trae maniquíes 3D lisos: un hombre, una mujer, un niño y un perro, y desde la 0.37 muchas más complexiones ([las 20 personas](../../../README.es.md#lo-que-puedes-hacer)), calvos y grises, con el brazo derecho (en el perro, la pata
 delantera derecha) en rojo y la pierna derecha en amarillo, el brazo izquierdo en azul y la pierna izquierda en verde. `creature.py` renderiza caminando, con la cámara del juego, el que nombra tu descripción (gratis), y el modelo de
 imagen dibuja tu personaje sobre sus poses: un diseño y luego una imagen por orientación. Sin hacer un modelo 3D del personaje: un andar
 en 8 orientaciones cuesta unos $0.54.

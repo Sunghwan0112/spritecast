@@ -2,24 +2,22 @@
 
 ![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
 
-<p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: what the 3D adds.<br>Bottom: a side-scroller's creatures and people - the heroine too - each beside the plain mannequin whose walk it was drawn on.</i></p>
+<p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: with SpriteCast.</i></p>
 
 <p align="center"><b>One illustration in. A game character out.</b><br>
-A 2D sprite generator for Claude Code, isometric or side-scrolling: 8-direction walks, actions and pixel art<br>
-at your game's camera angle, a 3D shadow under every frame, the props to stand beside them -<br>
-and, with no 3D model of each, characters, monsters and townspeople drawn over SpriteCast's own 3D mannequin.</p>
+A Claude Code skill that makes 2D game sprites - isometric or side-scrolling, painted or pixel art -<br>
+that really walk, fight and cast, at your game's camera angle, each frame with its shadow, ready for your engine.</p>
 
 <p align="center"><a href="https://github.com/Sunghwan0112/spritecast/stargazers"><img src="https://img.shields.io/github/stars/Sunghwan0112/spritecast?style=social" alt="GitHub stars"></a> <a href="https://www.tripo3d.ai"><img src="https://img.shields.io/badge/thanks%20to-Tripo-111111?style=flat" alt="Thanks to Tripo - API credits for the mannequins"></a></p>
 
 <p align="center">
 <a href="#what-you-can-make">What you can make</a> ·
-<a href="docs/guide/characters.md#walking-characters">Characters</a> ·
-<a href="docs/guide/characters.md#mannequin-a-walk-on-spritecasts-3d-mannequin">Mannequin</a> ·
-<a href="docs/guide/characters.md#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d">Side-scrollers</a> ·
-<a href="docs/guide/pixel-art.md#pixel-art-arcade-size">Pixel art</a> ·
-<a href="docs/guide/props.md#props-and-scenery">Props</a> ·
+<a href="#the-tools">The tools</a> ·
+<a href="docs/guide/characters.md">Characters</a> ·
+<a href="docs/guide/pixel-art.md">Pixel art</a> ·
+<a href="docs/guide/props.md">Props</a> ·
+<a href="#cost">Cost</a> ·
 <a href="#install">Install</a> ·
-<a href="#faq">FAQ</a> ·
 <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a>
 </p>
 
@@ -34,96 +32,99 @@ Then just ask: *"Here's my character (hero.png). Make her walk in 8 directions."
 An image model (OpenAI's, with your own key) does the drawing. The body, the motion, the angle and the shadow come from 3D - so
 every frame is the same person, and she actually walks.
 
-<h2 align="center">🆕 Now drawn on a 3D mannequin</h2>
+## What you can make
 
-<p align="center"><img src="docs/fashion-show.gif" alt="The same woman walking down a red carpet toward the camera, seen from above, in four outfits one after another - a sky-blue summer dress, a beige trench coat, an oversized charcoal blazer, a black leather jacket - photographers flashing behind velvet ropes" width="100%"><br><i>One woman, four looks, down a red carpet: every outfit drawn on the same walk of the woman mannequin, seen from above and coming toward us. A design and an 8-frame walk per look, $0.12 each - change the clothes, keep the moves.</i></p>
+<p align="center"><img src="docs/fashion-show.gif" alt="The same woman walking down a red carpet toward the camera, seen from above, in four outfits one after another - a sky-blue summer dress, a beige trench coat, an oversized charcoal blazer, a black leather jacket - photographers flashing behind velvet ropes" width="100%"><br><b>Change the clothes, keep the moves.</b> No 3D model of her - every outfit drawn on SpriteCast's 3D mannequin. $0.12 a look.</p>
 
-<p align="center"><b>The big update (0.32).</b> Every move is drawn over SpriteCast's own posed 3D mannequin - no 3D model of your character to make.<br>
-The image model follows the mannequin's pose <b>and its proportions</b> - its height, the length of its limbs, its build - so the mannequin decides how your character is shaped and how it moves.<br>
-That is why the mannequin matters most, and each one is made with care.<br>
-A walk, any of the 86 free moves that come with the skill (attacks, a turn, a thumbs-up), a sword or a pistol in the hand, the poses between two moves, a swing's trail - out to Godot, Phaser, Unity and Aseprite.<br>
-<b>One set of guides, any number of looks:</b> Rain Girl levels up - new armour, a longer sword - and every move stays the same.</p>
+<p align="center"><img src="docs/mannequins.gif" alt="Twenty plain mannequins walking in place, side by side to scale on a height chart: a toddler, a chibi, a child, a dwarf, a girl, a boy, an old woman, a heavy woman, an idol woman, a woman, a curvy woman, an old man, a muscular woman, a heavy man, a man, an idol man, a tall woman, a muscular man, a tall man and a giant" width="100%"><br><b>20 body types.</b> Say <i>"a stout innkeeper"</i> or <i>"a dwarf blacksmith"</i> and the build carries into every frame.</p>
 
-<p align="center"><img src="docs/levelup.gif" alt="A plain 3D mannequin walking and swinging a magenta stick, beside Rain Girl drawn on it three times as she levels up - a raincoat and umbrella, a knight, a grander knight - every move the same" width="100%"></p>
-
-<p align="center"><b>Shoutout to <a href="https://quaternius.com">Quaternius</a></b>, whose free Universal Animation Library 1 and 2 (CC0) now come bundled in <code>skills/spritecast/motions</code> - walks, idles, combat, farming and more, ready to use. Thank you! If they help you, support Quaternius on <a href="https://www.patreon.com/quaternius">Patreon</a>.</p>
-
-<p align="center"><b>Not among the 86?</b> Find the move on <a href="https://www.mixamo.com">Mixamo</a> (free with an Adobe account), download it as FBX (30 fps, Without Skin) and hand it to SpriteCast - it is carried onto the mannequin like the rest. Keep Mixamo files out of public repositories.</p>
-
-<p align="center"><img src="docs/rain-girl-fight.gif" alt="Rain Girl in a ready stance, cutting, a lightning dash and a two-handed shot" width="72%"><br><i>Rain Girl fighting on free moves: a ready stance, Quaternius's sword attack baked with the stance by <code>compose.py</code> so the cut returns to it, a lightning dash (<code>dashfx.py</code>), then a shot with the bundled pistol (<code>props/pistol.glb</code>, made with Tripo) held in both hands. The cuts carry the lightning effect - a bolt along the blade, a ring round her on the sideways cut, an afterimage, her body lit up at the hit and a strike into the ground at the last one, each kind turned off or on frame by frame in <code>bodyedit.py</code> - and the shot the smooth muzzle flash and a copper bullet trailing an orange streak (its own small sprite, sent across by the game, with a burst for where it lands); the muzzle was marked on the drawn frames in <code>bodyedit.py</code>.</i></p>
-
-<p align="center"><b>Check it by eye, fix it without redrawing.</b> An image model can now and then give one odd frame in a move. <code>bodyedit.py</code> plays the whole sequence, move into move, and lets you take a frame out, copy it, put frames in another order, set proportions, and erase leftover white - and watch the result at once.<br>Most of the time nothing needs fixing; when something does, you see it and mend it here instead of paying for another drawing. The pipeline already evens the heads from move to move automatically, to a degree; if one is still off, or the legs or the body come out a different length from the sheet before, set them right here too - it is not much work, and as GPT Image gets new versions the proportions will likely hold better from sheet to sheet.<br><img src="docs/bodyedit.png" alt="bodyedit.py: the walk's frames, the play order with move, copy and take out, and every move played as they join" width="80%"></p>
-
-<p align="center"><img src="docs/mannequins.gif" alt="Twenty plain mannequins walking in place, side by side to scale on a height chart: a toddler, a chibi, a child, a dwarf, a girl, a boy, an old woman, a heavy woman, an idol woman, a woman, a curvy woman, an old man, a muscular woman, a heavy man, a man, an idol man, a tall woman, a muscular man, a tall man and a giant" width="100%"></p>
-
-<p align="center"><img src="docs/people-drawn.gif" alt="Fifteen modern characters in anime style walking in place to scale, one drawn on each new mannequin: a toddler in a yellow raincoat, a chibi schoolgirl, a dwarf mechanic, a grandmother, a café owner, a K-pop idol, a jazz singer in red, a grandfather, an athlete, a chef, a male idol, a model in a green gown, a personal trainer, a model in a long coat and a giant bouncer" width="100%"><br><i>One character drawn on each new mannequin - a design and an 8-frame walk, $0.12 each. The build comes from the mannequin: the chef's belly, the grandparents' stoop, the dwarf's short stride.</i></p>
-
-<p align="center"><img src="docs/wrong-mannequin.gif" alt="The same three designs - a dwarf mechanic, a stout chef, a chibi schoolgirl - each walked beside the mannequin it was drawn on: on the right one they keep their build; on the plain man or woman mannequin the dwarf grows long legs, the chef loses his belly and the chibi gets a small head and long legs" width="90%"><br><b>Why the right mannequin matters.</b> The same design, walked on two mannequins: the image model follows the mannequin's proportions over the design's - on the plain man the dwarf grows long legs and the chef loses his belly; on the woman the chibi gets a small head and long legs. Pick the build, or let the description pick it.</p>
-
-<p align="center"><b>20 person mannequins now (0.37).</b> A man and a woman in many builds - muscular, heavy, old, tall, idol-slim, curvy - a boy, a girl, a child, a toddler, a dwarf, a giant and a chibi, besides the four-legged animal and the lizard.<br>The image model draws your character in the mannequin's build, so a stout innkeeper stays stout in every move. Say it in the description - "a stout innkeeper", "an old witch", "a dwarf blacksmith", "a K-pop idol" - and the right one is chosen, or give <code>"mannequin": "heavy_man"</code>.</p>
-
-<p align="center"><b>Thanks to <a href="https://www.tripo3d.ai">Tripo</a></b> for the API credits it gave SpriteCast: the fifteen new mannequins were modelled and rigged with them. Thank you!</p>
-
-<p align="center"><img src="docs/chibi-pixel.gif" alt="Four chibi pixel-art characters walking toward the camera on an isometric floor, each with its shadow: a mage girl in a witch hat, a young knight with a red cape, a farmer boy in a straw hat, a merchant woman in an apron" width="100%"><br><b>Chibi, as most pixel games are.</b> Each was designed on the chibi mannequin, then made over its own 3D model (Tripo - pixel art always gets its own) and drawn in one facing, all at one body size (<code>--body 68</code>, so a hat does not shrink the one under it): about $0.37 and 75 Tripo credits each.</p>
-
-<p align="center"><img src="docs/chibi-attack.gif" alt="The chibi knight slashing with a short sword and the chibi mage casting a spell from her open hand, a bundled pixel slash smear and an arcane burst at her fingertips" width="70%"><br>Their attacks, on free moves that come with SpriteCast: Quaternius's sword attack for the knight (held: the bundled CC0 short sword); for the mage his spell enter, hold, shoot and exit joined into one cast (<code>compose.py</code>), cast from her open hand. The slash smear and the arcane burst are from the bundled pixel effects. About $0.22 a move.</p>
-
-**Everything at one angle.** What makes an isometric game look AI-made is rarely one bad sprite - it is things seen from different cameras side by side: a character drawn from above, standing on a square tile laid flat, beside a front-on heart and potion from an icon pack. Draw everything at the same iso view and in the same light - the character, the trees and the ground, and also the heart and the potion she picks up, each from its own 3D model with its shadow - and the game stops looking pasted together. (What sits on the screen, like her hearts at the top, can stay front-on - drawn from the same 3D heart.)
+| | |
+|---|---|
+| ![walking in 8 facings](docs/character-walk.gif) | ![running, jumping and slashing with an umbrella](docs/actions.gif) |
+| **Your art, walking in 8 directions** - one illustration, a shadow under every frame | **86 free moves built in** - run, jump, slash, cast, roll, climb, wave |
+| ![Rain Girl in a ready stance, cutting, a lightning dash and a two-handed shot](docs/rain-girl-fight.gif) | ![The chibi knight slashing with a short sword and the chibi mage casting a spell from her open hand](docs/chibi-attack.gif) |
+| **Swords, guns and lightning** - 8 weapons in hand, a bolt along the real swing, bullets your game fires | **Attacks and spells** - moves joined into one, 253 pixel effects ready |
+| ![Four chibi pixel-art characters walking toward the camera on an isometric floor, each with its shadow](docs/chibi-pixel.gif) | ![a ramen street cart as a 3D model from four sides, and the same four sides as pixel-art sprites](docs/pixel-props.png) |
+| **Pixel art** - clean sprites about 100 px tall, every character at one size | **Pixel props from any side**, at the character's scale |
+| ![a side-scrolling game: the rain girl at the castle gate with a guard and a herbalist, a stone wolf on the wall-walk](docs/side-game.png) | ![a stone wolf, a boar and a stag walking, each at its own step](docs/creature-walk.gif) |
+| **Side-scrollers** - one facing drawn, the other mirrored | **Monsters and townsfolk for $0.18**, no 3D model each |
+| ![an orange tabby in a yellow raincoat walking in 8 facings](docs/animal-walk.gif) | ![the rain girl seated on ten different seats](docs/seats.png) |
+| **Four-legged animals**, no bought rig | **Sitting** on your own chairs, the armrest in front of her |
+| ![a rattan peacock chair as pixel art under the sun, on a grey day, under a bare bulb, a lamp in front and behind it](docs/indoor-shadows.png) | ![a pixel-art tree from two sides swaying in the wind](docs/sway.gif) |
+| **Real shadows** - the sun, a grey day, or a lamp you drag | **Wind in the leaves**, bough by bough |
 
 ![the same scene: on the left the game before - a square grass tile and a front-on heart and potion from an icon pack; on the right now - a 3D meadow, and the heart and potion made from 3D models at the game's angle, with their shadows](docs/one-angle.png)
+<p align="center"><b>Everything from one camera</b> - the hero, the trees, the ground, the potion she picks up. That is what stops a game looking pasted together.</p>
 
-<a name="cost"></a>Free and MIT: you pay OpenAI and Tripo directly (1 Tripo credit = $0.01), nothing goes to the author, and every paid step shows its cost and waits for your OK. A walking character is about **$3** with its own 3D model - or about **$0.55** drawn over SpriteCast's own 3D mannequin - a prop a few cents, a side-scroller's monster about **$0.18** - and the 3D guides, the finishing, the ground (a meadow, a path, puddles), the 3D shadows, see-through things, creatures' poses, the wind, the export to Phaser and Godot and the try cost nothing.
+## The tools
+
+You just talk to Claude; these are what it runs for you. All run on your computer - only the drawing goes out to OpenAI.
+
+**Make**
+
+| | |
+|---|---|
+| `creature.py` | **A character from a sentence.** Drawn on one of 20 mannequins - no 3D model, $0.06 a picture. |
+| `charpipe.py` | **Your illustration, alive.** Turned into a rigged 3D model, then every frame drawn back in your style. |
+| `pixelart.py` | **Any move, as pixel art.** Clean outlines, your palette, every character at one body size. |
+| `isoprop.py` · `proppixel.py` | **Any prop from words.** At real size and your game's angle, so things made months apart stand on one floor. |
+| `ground.py` | **The ground under it all.** A meadow, a path, puddles - free, nothing to draw. |
+| `seat.py` | **Sit her down.** On any chair you made, with what stands in front of her worked out. |
+
+**Move**
+
+| | |
+|---|---|
+| `compose.py` | **Stitch moves into one.** Stance → cut → stance, wind-up → spell, with no pop between them. |
+| `addclip.py` · `motion.py` | **Bring any clip.** FBX, GLB or BVH onto your character; trim, speed up, hold the hit. |
+| `dashfx.py` | **A lightning dash.** A lunge carried across in an instant, a bolt left behind. |
+| `fxpack.py` | **253 pixel effects** (CC0) - fire, ice, lightning, holy - fitted to your sprites. |
+| `propanim.py` · `translucent.py` | **Props that move**, and see-through things: a flame's tips, a ghost's tail. |
+
+**Fix - free, no redrawing**
+
+| | |
+|---|---|
+| `bodyedit.py` | **Your animation desk.** Every move played into the next: cut, copy and reorder frames, fix a head, toggle each effect frame by frame. |
+| `pixeledit.py` | **A pixel editor over every frame.** Pick up a face from one frame, paste it on the next, nudge it, place it. |
+| `lightedit.py` | **Drag a lamp, watch the shadow follow.** Baked from the 3D model. |
+| `touchup.py` · `propedit.py` | **Paint the last touches**; click where a gun's muzzle is. |
+
+**Ship**
+
+| | |
+|---|---|
+| `export.py` | **Straight into Godot 4, Unity, Phaser 3 or Aseprite.** `play("walk", "south-east")` - and a shot fires its own bullet on the right frame. |
+| `manualdraw.py` | **No API key?** Every drawing becomes a copy-paste job for the ChatGPT app - free. |
+| `doctor.py` | **Set up in 10 seconds.** Its own venv; your Python left alone. |
+
+Step by step: the [characters](docs/guide/characters.md), [pixel art](docs/guide/pixel-art.md), [props](docs/guide/props.md) and [engines](docs/guide/engines.md) guides, and the [weapons](skills/spritecast/props/README.md).
+
+<a name="cost"></a>
+## What it costs
+
+Free and MIT: you pay OpenAI and Tripo directly, nothing goes to the author, and **every paid step shows its cost and waits for your OK**.
+A character on the mannequin walking in 8 directions is about **$0.55**; with its own 3D model about **$3**; a prop a few cents. The
+3D guides, the moves, the shadows, the ground, the editors and the export cost nothing.
 
 <details><summary>what each one costs</summary>
 
 | | you give | you get | about |
 |---|---|---|---|
+| **A walking character on a 3D mannequin** | a description and a picture from your game | a walk in 8 facings seen from above (or a side view) - no 3D model made of it | **$0.54** ($0.06 the design + $0.06 a facing) |
 | **A walking character** | one illustration | a walk in 8 facings, standing views, a shadow per frame | **$2.9** (drawing $2.1 + Tripo $0.75) |
-| **A walking character on a 3D mannequin** | a description and a picture from your game | a walk in 8 facings seen from above (or a side view), drawn over SpriteCast's own 3D mannequin - no 3D model made of it | **$0.54** ($0.06 the design + $0.06 a facing) |
-| **Another action** | a name (Tripo: quick), or one of the bundled free moves (more natural) | run, jump, slash, throw... in 8 facings | **$0.8-1.5** an action (drawing $0.7-1.4 + Tripo $0.10; a bundled move: free) |
+| **Another action** | a name, or one of the bundled free moves | run, jump, slash, throw... in 8 facings | **$0.8-1.5** an action (a bundled move: no Tripo) |
 | **Pixel art** | a character that walks | pixel sprites about 100 px tall | **$1.35** a walk in 8 facings ($0.075 a sheet) |
 | **An animal** | one illustration | a four-legged walk in 8 facings | **$2.8** (drawing $2.5 + Tripo $0.30) |
-| **A side-scroller's hero** | one illustration | a walk and standing seen from the side (one facing drawn, the other its mirror), her actions | **$1.1** (drawing $0.33 + Tripo $0.75), each action ~$0.3 |
-| **A side-scroller's monster or townsperson** | a description and a picture from your game | a design, a walk drawn on a mannequin's poses, a sheet of four moments (struck, falling apart) | **$0.18** ($0.06 a picture; no 3D model of it) |
+| **A side-scroller's hero** | one illustration | a walk and standing seen from the side, her actions | **$1.1** (drawing $0.33 + Tripo $0.75), each action ~$0.3 |
+| **A side-scroller's monster or townsperson** | a description and a picture from your game | a design, a walk on a mannequin, four moments (struck, falling apart) | **$0.18** |
 | **Sitting** | a character that walks | seated in 8 facings, placed on your props | **$0.22** (four facings: $0.11) |
 | **A prop, or a posed NPC** | a description | a sprite, its shadow, its anchor | **$0.08** (+ $0.09 a further facing) |
-| **A pixel-art prop** | a description | pixel sprites from every side, at the pixel character's scale | **$0.28** for one side (Tripo $0.20 + $0.08 a side) |
+| **A pixel-art prop** | a description | pixel sprites from every side, at the pixel character's scale | **$0.28** for one side |
 
-These are the figures each script prints before it spends; the bills have come in a little under (a prop's drawing: $0.068).
+These are the figures each script prints before it spends (1 Tripo credit = $0.01); the bills have come in a little under.
 
 </details>
-
-**No API key? Draw in the ChatGPT app by hand.** `pixelart.py CHAR.json --manual` (or `SPRITECAST_DRAW=manual` for any step) calls no API and costs nothing: each sheet becomes a job on a local page (127.0.0.1:8790) that shows what to send. In a new ChatGPT chat (the free plan works, within its limits) you send two messages: first the reference pictures, which it only answers "ready" to, then the guide with the prompt. Save the answer, and it is taken from your Downloads folder by itself. Tried on Rain Girl's walk: with the guide alone, the same character in all 8 frames; with the references sent first (3 frames), the coat's buttons came out too. Still a little plainer than through the API, and a frame or two may need drawing again.
-
-## What you can make
-
-![a castle guard walking in 8 facings seen from above, each beside the plain mannequin whose walk he was drawn on, each with its shadow](docs/mannequin-walk.gif)
-
-<p align="center"><b><a href="docs/guide/characters.md#mannequin-a-walk-on-spritecasts-3d-mannequin">Mannequin</a></b>: a walk in 8 facings drawn over SpriteCast's own 3D mannequin, from one design - about $0.55, with no 3D model made of the character.</p>
-
-| | |
-|---|---|
-| ![walking in 8 facings](docs/character-walk.gif) | ![running, jumping and slashing with an umbrella](docs/actions.gif) |
-| **[A walk in 8 facings](docs/guide/characters.md#walking-characters)** from one illustration, a shadow per frame | **[Actions](docs/guide/characters.md#more-actions-run-jump-slash)**: run, jump, slash - or any of the 86 bundled free moves |
-| ![pixel-art sprites throwing snowballs five ways on an isometric floor](docs/pixel-throw.gif) | ![an orange tabby in a yellow raincoat walking in 8 facings](docs/animal-walk.gif) |
-| **[Pixel art](docs/guide/pixel-art.md)**, about 100 px tall, with things that are held and thrown | **[Four-legged animals](docs/guide/characters.md#four-legged-animals)**, with no bought rig |
-| ![the rain girl seated on ten different seats](docs/seats.png) | ![a ramen street cart as a 3D model from four sides, and the same four sides as pixel-art sprites](docs/pixel-props.png) |
-| **[Sitting](docs/guide/characters.md#sitting)** on your props, the armrest in front of her worked out in 3D | **[Pixel-art props](docs/guide/pixel-art.md#pixel-art-props-any-object-any-side)** from any side, at the character's scale |
-| ![a rattan peacock chair as pixel art under the sun, on a grey day, under a bare bulb, a lamp in front and behind it, and a big light above](docs/indoor-shadows.png) | ![a pixel-art tree from two sides swaying in the wind, clumps of leaves moving a pixel at a time](docs/sway.gif) |
-| **[Shadows baked from the 3D model](docs/guide/pixel-art.md#light-shadow-wind)**: the sun, a grey day, or a lamp you place | **[Wind in the leaves](docs/guide/pixel-art.md#light-shadow-wind)**, bough by bough, from the same model |
-| ![a side-scrolling game: the rain girl at the castle gate with a guard and a herbalist, a stone wolf on the wall-walk, a storm cloud over a wooden ledge](docs/side-game.png) | ![a stone wolf, a boar and a stag walking, each at its own step](docs/creature-walk.gif) |
-| **[A side-scrolling game](docs/guide/characters.md#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d)**: one facing drawn, the other its mirror | **[Monsters and people drawn in 2D](docs/guide/characters.md#a-side-scrolling-game-one-facing-and-monsters-drawn-in-2d)** on a mannequin's walk, no 3D model each |
-
-## Things to ask for
-
-- *"Here's my character (hero.png). Make her walk in 8 directions."*
-- *"Add a run and a jump. And a throw - here's a clip (Throw.fbx); put a snowball in her hand."*
-- *"Our game is pixel art. Make her walk and throw as pixel sprites, about 96 px tall."*
-- *"Make her sit, and put her on this armchair."*
-- *"Make a shopkeeper NPC, an old man in a brown cardigan, in four directions."* (a posed figure: a description is enough)
-- *"Make an isometric bookshelf, 1.8 m tall, full of books, in the cozy style."*
-- *"We're making a side-scroller. Make her walk and attack seen from the side."*
-- *"Make a wolf, a boar and a town guard for it - no 3D model for each."*
 
 ## Why it works
 
@@ -176,13 +177,6 @@ Everything below the overview, step by step:
 - **[Props, scenery, posed figures, shadows and cameras](docs/guide/props.md)** - props and scenery, a session, examples, a Tripo model first, posed figures from words, shadows that match the drawing, cameras
 - **[Engines](docs/guide/engines.md)** - Godot, Phaser, Unity, Aseprite; how it works; troubleshooting; what it sends
 - **[Rain Girl](docs/guide/rain-girl.md)** - how the Rain Girl game was made
-
-## Putting it in your engine
-
-`export.py <name>/out` (free) writes ready-made files for **Godot 4, Unity, Phaser 3 and Aseprite**: the body, its shadow and a
-swing's effect, playing by name (`play("walk", "south-east")`). Props export to Phaser and Godot with their shadow, light, wind and
-collision. Or read the numbers yourself from `sprite.json` / `character.json`.
-**[docs/guide/engines.md](docs/guide/engines.md)** - also how it works step by step, fixes for common errors, and what is sent where.
 
 ## Install
 
@@ -260,7 +254,7 @@ What is planned next, roughly in this order (no dates - it moves with feedback):
 - **Turning objects**: a vehicle rotated through many angles, so it turns smoothly instead of snapping between 8 facings.
 - **Night versions**: a mask of what gives light (windows, bulbs, neon), for your engine to light after dark.
 - **Walk-through props, automatic**: the front piece worked out from the 3D guide (today it is painted on the touch-up page).
-- **More held things** (a sword, a staff) and effects with no held thing (a kick, a footstep's splash).
+- **More held things** (a staff, a bow) and effects with no held thing (a kick, a footstep's splash).
 - **Small sprites**: the small design made from the ordinary one in one step, and a face at 32 px that needs no hand.
 - **Engine exports for pixel sets.**
 
@@ -296,5 +290,11 @@ Feedback decides what comes next, and what changed because of it is marked in th
 - **Which engine?** Any that takes PNGs: you get the sprite, its shadow and the anchor in JSON, and ready-made files for Godot,
   Unity, Phaser and Aseprite ([engines](docs/guide/engines.md)).
 
+## Thanks
+
+- **[Tripo](https://www.tripo3d.ai)**, for the API credits it gave SpriteCast: the fifteen newest mannequins were modelled and rigged with them.
+- **[Quaternius](https://quaternius.com)**, whose free Universal Animation Library 1 and 2 and medieval weapons (CC0) come bundled. If they help you, support Quaternius on [Patreon](https://www.patreon.com/quaternius).
+- **[PVFX Foundry](https://nerijs.itch.io/pvfx-foundry)** and **[Kenney](https://kenney.nl)**, for the CC0 effects.
+
 ## License
-MIT - the code and the examples (pictures, strips and the rain girl's rigged model alike). three.js (bundled in `skills/spritecast/scripts/vendor/three`) is MIT, © three.js authors. The effects in `skills/spritecast/effects/pvfx` are PVFX Foundry by Pixel VFX Studio, CC0 1.0 (its LICENSE.txt there). The moves in `skills/spritecast/motions` are CC0 1.0: Quaternius's Universal Animation Library 1 and 2 (Standard) by Quaternius, and RobotExpressive by Tomás Laulhé (converted by Don McCurdy for three.js) - their license and readme files there. The smooth effects' pictures in `skills/spritecast/effects/smooth` are from Kenney's Particle Pack (kenney.nl), CC0 1.0 (License-Kenney.txt there); the slash bands there were made here. The pistol in `skills/spritecast/props` was made with Tripo from words and is MIT with the rest.
+MIT - the code and the examples (pictures, strips and the rain girl's rigged model alike). three.js (bundled in `skills/spritecast/scripts/vendor/three`) is MIT, © three.js authors. The effects in `skills/spritecast/effects/pvfx` are PVFX Foundry by Pixel VFX Studio, CC0 1.0 (its LICENSE.txt there). The moves in `skills/spritecast/motions` are CC0 1.0: Quaternius's Universal Animation Library 1 and 2 (Standard) by Quaternius, and RobotExpressive by Tomás Laulhé (converted by Don McCurdy for three.js) - their license and readme files there. The smooth effects' pictures in `skills/spritecast/effects/smooth` are from Kenney's Particle Pack (kenney.nl), CC0 1.0 (License-Kenney.txt there); the slash bands there were made here. The pistol in `skills/spritecast/props` was made with Tripo from words and is MIT with the rest; the other weapons there are Quaternius's Low Poly Medieval Weapons, CC0 1.0 (its README there).
