@@ -4,7 +4,7 @@
 
 ## Personagens que andam
 
-Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, uns $0.55 por 8
+Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, uns $0.75 por 8
 direções ([abaixo](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast)) - ou **com o próprio modelo 3D** feito no Tripo, uns $3: o que precisa uma personagem que vai segurar uma arma e
 atacar.
 
@@ -39,7 +39,8 @@ Mais opções (várias roupas, o vídeo de prévia, Meshy, a personagem de exemp
 O SpriteCast vem com manequins 3D lisos: um homem, uma mulher, uma criança e um cachorro, e desde a 0.37 muitos outros corpos ([as 20 pessoas](../../../README.pt-BR.md#o-que-você-pode-fazer)), carecas e cinza, com o braço direito (no cachorro, a pata
 dianteira direita) em vermelho e a perna direita em amarelo, o braço esquerdo em azul e a perna esquerda em verde. O `creature.py` renderiza andando, com a câmera do jogo, aquele que a sua descrição nomeia (grátis), e o
 modelo de imagem desenha a sua personagem sobre as poses dele: um design e depois uma imagem por direção. Sem fazer um modelo 3D da
-personagem: uma caminhada em 8 direções sai por uns $0.54.
+personagem: uma caminhada em 8 direções sai por uns $0.54. Uma pessoa vista de cima é desenhada primeiro como um turnaround - de frente, de lado e de costas
+sobre o manequim em pé - e cada direção a partir da vista mais próxima: uns $0.75 (dê a imagem dela de frente, se tiver).
 
 ```
 $PYTHON skills/spritecast/scripts/creature.py mannequin guard.json   # grátis: o manequim andando, um guia por direção; depois design e walk (primeiro uma direção: --only south-east)

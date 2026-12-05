@@ -4,7 +4,7 @@
 
 ## Walking characters
 
-Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.55 for 8 facings
+Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.75 for 8 facings
 ([below](#mannequin-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
 a weapon and attack needs.
 
@@ -38,7 +38,8 @@ More options (several outfits, the preview video, Meshy, the example character w
 SpriteCast comes with plain 3D mannequins - a man, a woman, a child and a dog, and since 0.37 many more builds ([all 20 people](../../README.md#what-you-can-make)): bald and grey, every limb its own colour: the right arm (a dog's right fore leg) red and the right leg yellow, the left arm blue and the left leg green.
 `creature.py` renders the one your description names walking, with the game's camera (free), and the image model draws your
 character over its poses: one design, then one picture a facing. No 3D model made of the character: a walk in 8 facings is
-about $0.54.
+about $0.54. A person seen from above is first drawn as a turnaround - front, side and back on the mannequin standing - and
+each facing from the view nearest it: about $0.75 (give its own picture from the front if you have one).
 
 ```
 $PYTHON skills/spritecast/scripts/creature.py mannequin guard.json   # free: the mannequin walking, a guide per facing; then design, and walk (one facing first: --only south-east)

@@ -107,7 +107,7 @@ animation is `creature.py` on the same mannequins (side view or from above), or 
 
 ## The main character: on a mannequin or on its own 3D model - ask
 Both make a game's main character. **Offer the mannequin first** and say what each costs:
-- **On a mannequin (`creature.py`, below)** - about $0.6 for the design and a walk in 8 facings (~$0.35 in 4), ~$0.07-0.09 a sheet after; no Tripo.
+- **On a mannequin (`creature.py`, below)** - about $0.6 for the design and a walk in 8 facings (~$0.35 in 4; ~$0.8 from above, with its turnaround), ~$0.07-0.09 a sheet after; no Tripo.
   From the side: the walk, actions with a thing in the hand, effects and a shot's bullet, a level-up in other clothes on the same moves
   (the README's Rain Girl). From above: the walk in 8 or 4 facings, every action drawn in each facing, and the seated views for `seat.py`.
 - **On its own 3D model (`charpipe.py`)** - about $2 and ~75 Tripo credits. Recommend it only for one of these, and say which:
@@ -193,7 +193,11 @@ For what a game needs many of, no 3D model of each is made. A spec with `"style"
   lizard - fitted to the design's leg length and body depth, walking in a trot with its body bending in an S.
 - **A person** (`"mannequin": "man" | "woman" | "boy" | "girl" | "child" | "toddler"`, a build of a man or a woman - `"muscular_man"`, `"heavy_woman"`, `"old_man"`, `"tall_woman"`, `"idol_man"`, `"curvy_woman"` ... - or `"dwarf"`, `"giant"`, `"chibi"`: creature.py PEOPLE, all 20 in docs/mannequins.gif; the builds wear plain fitted shorts of their own grey): `mannequin` FIRST (free: the bald figure walking, and standing in the view
   the design is drawn in) → `design` (PAID: the character drawn standing as the mannequin stands, of its build) → `walk` (PAID). No
-  fitting for people. Every mannequin has EYES - two black dots on a person's face, one on each side of an animal's head - and each action's prompt
+  fitting for people. **Seen from above, ask for their pictures**: `"front"` - the character standing, whole, from the front, in the look it
+  is to have (then no `"style"`, unless it must match another game's look) - and `"face"` (optional, close up). `design` then draws its
+  TURNAROUND on the mannequin (~$0.09: front, side, back from the game's camera - show the three before `walk`: every facing follows them, so the clothes must be the user's), and every facing is drawn with the view
+  nearest it (the south ones the front and the face, east and west the side, the north ones the back and the front) and the design's
+  facing, drawn first, beside it: about $0.75-0.8 for the turnaround and a walk in 8 facings. Words alone still work (`"style"` + `"what"`). Every mannequin has EYES - two black dots on a person's face, one on each side of an animal's head - and each action's prompt
   says, frame by frame from the 3D, where it turns its back or bows its head: on a bald round head the image model could not tell its back from
   its face (a recovery from a spinning cut, her back to the viewer, came back drawn face up). Left out, `"mannequin"` is chosen from `"what"` - a man, a woman, a boy or a girl (about twelve), a child (a little
   one), a toddler, a dwarf, a giant (an ogre, a troll), a chibi, an animal on four legs (the dog), an age moving it (60 and over: old), a build said of

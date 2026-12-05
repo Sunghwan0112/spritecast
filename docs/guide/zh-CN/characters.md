@@ -4,7 +4,7 @@
 
 ## 行走角色
 
-做走路有两种方式：**画在 SpriteCast 的 3D 人偶上** —— 不做角色的 3D 模型，8 个朝向约 $0.55（[见下](#人偶画在-spritecast-的-3d-人偶的走路上)）；
+做走路有两种方式：**画在 SpriteCast 的 3D 人偶上** —— 不做角色的 3D 模型，8 个朝向约 $0.75（[见下](#人偶画在-spritecast-的-3d-人偶的走路上)）；
 或者**用它自己的 3D 模型**，由 Tripo 制作，约 $3 —— 要拿武器攻击的角色需要这种。
 
 ![一张插画 → 3D → 绘制的帧 → 8 个朝向的行走](../../../docs/character.zh-CN.png)
@@ -37,7 +37,8 @@ $PYTHON skills/spritecast/scripts/charpipe.py turnaround hero.json --yes   # the
 
 SpriteCast 自带几个素色的 3D 人偶：男人、女人、孩子和狗，0.37 起还有多种体型（[全部 20 个人形](../../../README.zh-CN.md#能做什么)） —— 没有头发的灰色身体，每条肢体颜色各不相同：右臂（狗是右前腿）红色、右腿黄色，左臂蓝色、左腿绿色。`creature.py` 用游戏的相机渲染
 你的描述所对应的人偶走路（免费），图像模型在它的姿势上画出你的角色：先一张设计图，再每个朝向一张图。不做角色的 3D 模型：
-8 个朝向的走路约 $0.54。
+8 个朝向的走路约 $0.54。从上方看的人物先画三视图（站着的人偶上的正面、侧面、背面），
+每个朝向再照最接近的那一面画：约 $0.75（有正面全身图就一起给）。
 
 ```
 $PYTHON skills/spritecast/scripts/creature.py mannequin guard.json   # 免费：人偶走路，每个朝向一张引导图；然后 design，再 walk（先画一个朝向：--only south-east）

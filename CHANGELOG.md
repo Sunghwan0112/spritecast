@@ -3,6 +3,19 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.40.0 — 2026-12-05 — a person from above: the turnaround first
+
+- **creature.py: a turnaround for a person seen from above** *(feedback)*: `design` draws the character over the mannequin standing seen
+  from the front, its side and behind (~$0.09) → `design-front.png`, `design-side.png`, `design-back.png`, shown before `walk` (every
+  facing follows them, so the clothes must be the user's). New spec keys: `"front"` - the character's own picture from the front, in the
+  look it is to have (then no `"style"` needed) - and `"face"` (optional, close up).
+- **Each facing drawn from the view nearest it**: the south ones from the front (and the face), east and west from the side and the
+  front, the north ones from the back and the front; the design's facing (south-east) is drawn first and beside the others. Actions and
+  seated views take the same views. Each prompt says these pictures show WHO it is, not which way it faces. A set whose design was one
+  picture is drawn as before.
+- **Cost**: a person from above about $0.75-0.8 for the turnaround and a walk in 8 facings (was ~$0.6); README and guides in six
+  languages.
+
 ## 0.39.1 — 2026-12-05 — the mannequin's own shoulders
 
 - **creature.py: a mannequin's shoulders as modelled** *(feedback)*: it is rendered with `shoulder_up` 0 and `shoulder_wide` 1.0, not

@@ -104,7 +104,7 @@ Passo a passo: os guias de [personagens](docs/guide/pt-BR/characters.md), [pixel
 ## Quanto custa
 
 Grátis e MIT: você paga a OpenAI e a Tripo diretamente, nada vai para o autor, e **cada etapa paga mostra o custo e espera o seu OK**.
-Um personagem no manequim andando em 8 direções custa uns **$0.55**; com o próprio modelo 3D, uns **$3**; um prop, alguns centavos. Os
+Um personagem no manequim andando em 8 direções custa uns **$0.75**; com o próprio modelo 3D, uns **$3**; um prop, alguns centavos. Os
 guias 3D, os movimentos, as sombras, o chão, os editores e a exportação não custam nada.
 
 <details><summary>quanto custa cada coisa</summary>

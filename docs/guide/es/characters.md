@@ -4,7 +4,7 @@
 
 ## Personajes que caminan
 
-Hay dos formas de hacer un andar: **sobre el maniquí 3D de SpriteCast** - sin hacer un modelo 3D del personaje, unos $0.55 por 8
+Hay dos formas de hacer un andar: **sobre el maniquí 3D de SpriteCast** - sin hacer un modelo 3D del personaje, unos $0.75 por 8
 orientaciones ([abajo](#maniquí-un-andar-sobre-el-maniquí-3d-de-spritecast)) - o **con su propio modelo 3D** hecho con Tripo, unos $3: lo que necesita un personaje que va a llevar un
 arma y atacar.
 
@@ -39,7 +39,8 @@ Más opciones (varios atuendos, el vídeo de vista previa, Meshy, el personaje d
 SpriteCast trae maniquíes 3D lisos: un hombre, una mujer, un niño y un perro, y desde la 0.37 muchas más complexiones ([las 20 personas](../../../README.es.md#lo-que-puedes-hacer)), calvos y grises, con el brazo derecho (en el perro, la pata
 delantera derecha) en rojo y la pierna derecha en amarillo, el brazo izquierdo en azul y la pierna izquierda en verde. `creature.py` renderiza caminando, con la cámara del juego, el que nombra tu descripción (gratis), y el modelo de
 imagen dibuja tu personaje sobre sus poses: un diseño y luego una imagen por orientación. Sin hacer un modelo 3D del personaje: un andar
-en 8 orientaciones cuesta unos $0.54.
+en 8 orientaciones cuesta unos $0.54. Una persona vista desde arriba se dibuja primero como un turnaround - de frente, de lado y de espaldas
+sobre el maniquí de pie - y cada orientación desde la vista más cercana: unos $0.75 (da su propia imagen de frente si la tienes).
 
 ```
 $PYTHON skills/spritecast/scripts/creature.py mannequin guard.json   # gratis: el maniquí caminando, una guía por orientación; luego design y walk (primero una orientación: --only south-east)

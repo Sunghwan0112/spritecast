@@ -27,6 +27,7 @@ The same walk can be seen from above in 8 facings for an isometric or top-down g
 | `style` | a picture drawn in the look the creature is to have - a finished character of the same game is best. Only `design` reads it; everything after follows `design.png`. A person's may be the look in WORDS instead ("a modern Japanese anime illustration: clean thin lineart, soft cel shading ..."): a picture sets the line, the shading and how real it is, and words asking for another look lose to it *(an anime heroine drawn on the rain girl's anime-film picture came out half real - "more anime")* |
 | `style_words` | (optional) how that picture is drawn, in words, when the design drifts from it: "an anime film illustration with natural proportions: a thin fine dark line, smooth soft shading - not a cartoon mascot, no thick outline" took a first set of mascot-like monsters to the heroine's look |
 | `what` | the creature, part by part, and how it stands. A walker: "standing on its four legs" |
+| `front`, `face` | a person seen from above: the character's own picture standing whole from the front, in the look it is to have (it is then the style too - `style` only to bring it to another game's look), and its face close up (optional). `design` draws its turnaround on the mannequin from them - see Seen from above |
 | `height` | how tall the walk's FIRST frame is in the game, px (the heroine beside it: 144) - and a sheet's first frame, when the sheet gives none |
 | `frames` | the walk's frames, a step: 8 (default) - any from 4 to 32, from the side, from above and as pixel art (16 for a smoother step): more than a sheet holds are dealt round more sheets, the later ones drawn with the first as image 3 (~$0.08 each). A pixel-art walk laid out before keeps its sheets as they were. A four-legged walk in 4 frames is the same four leg shapes handed round the legs - it reads as flicker; use 8 or 16 |
 | `per_sheet` | 8 (default: two rows of four on a sheet - easier on the wallet) or 4 (one row, each figure twice as tall, ~1.8 times the pictures): **4 for steadier moves** - truer to the mannequin, the frames more alike, the joins between moves truer; recommended for a main character with many moves, above all one that turns (the README's anime woman - walk, stop, turn, hello, wave - is drawn at 4). Seen from above, 8 is usually fine - if a facing's frames turn about between the sheet's two rows (a guard's lower row came out more side-on than his upper one), take 4: two sheets a facing. Pixel art lays out its own sheets (as many frames as fit, 4 if they can). A set laid out before keeps what it was laid out with |
@@ -371,6 +372,18 @@ out as the side view's: 0.71 of a standing height a step with the 30° view's sh
 turn allowed for.
 An animal from above: the fitted dog renders in all eight facings with its step measured on its paws (the boar: legs x0.44, body
 x1.76, 110 px of the render a step); none has been drawn from above yet - draw one facing first and look.
+
+### A person from above: the turnaround first
+`design` for a person seen from above draws a TURNAROUND on the mannequin (~$0.09), as the 3D way's `turnaround`: the mannequin standing seen
+by the game's camera from the front, its right side and behind (`turn-guide.png`), the character drawn over the three with the
+mannequin's build - from `"front"` (and `"face"`) or from the words and `"style"` → `design-front.png`, `design-side.png`,
+`design-back.png` (`design.png` is the front). Look at the three and show them before `walk`: the same person, the back belonging to the front, and the clothes as the user's picture
+or words have them - every facing is drawn from these, so a garment changed here is changed in every one (`design --again` draws them anew). Then each facing is drawn
+from the view nearest it - south, south-east, south-west: the front (and the face); east, west: the side and the front; north,
+north-east, north-west: the back and the front (its clothes' colours and details) - and every facing after the design's (south-east,
+drawn first) has it beside them; each prompt says these show WHO, the pose and the way it faces come from the pose sheet alone (a
+seated sitter given another facing's picture turned his face that way). Actions take the nearest view and their facing's walk; seated
+views the three views (and the face). A set whose design was one picture (no `design-side.png`) is drawn as before.
 
 ### A main character from above: actions in every facing, and seated *(the user: "the protagonist on the mannequin too")*
 What a character over its own 3D model gets from above, on the mannequin - charpipe.py renders the mannequin's actions and its seated

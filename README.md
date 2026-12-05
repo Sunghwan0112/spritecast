@@ -104,7 +104,7 @@ Step by step: the [characters](docs/guide/characters.md), [pixel art](docs/guide
 ## What it costs
 
 Free and MIT: you pay OpenAI and Tripo directly, nothing goes to the author, and **every paid step shows its cost and waits for your OK**.
-A character on the mannequin walking in 8 directions is about **$0.55**; with its own 3D model about **$3**; a prop a few cents. The
+A character on the mannequin walking in 8 directions is about **$0.75**; with its own 3D model about **$3**; a prop a few cents. The
 3D guides, the moves, the shadows, the ground, the editors and the export cost nothing.
 
 <details><summary>what each one costs</summary>
