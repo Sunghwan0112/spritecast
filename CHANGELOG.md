@@ -3,6 +3,24 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.39.0 — 2026-12-05 — a main character on the mannequin, from above too
+
+- **The main character on a mannequin** *(feedback: "shouldn't the mannequin work for the main character too?")*: SKILL.md now offers the
+  mannequin first for a game's main character (about $0.6 for the design and a walk in 8 facings, no Tripo) and says what each way costs;
+  its own 3D model (about $2 and ~75 Tripo credits) is recommended only for pixel art, a big outline whose shadow must be sharp, a game
+  whose other outfits of the character are 3D models, or the renders as the frames. The line "the main character is still charpipe.py"
+  is gone.
+- **creature.py: actions seen from above** - `"actions"` with `"view": "above"`: `mannequin` renders each in every facing and lays out a
+  guide a facing; `action SPEC NAME` (~$0.07 a facing, `--only` for a sample) draws each with its walk from that side beside the design;
+  `cut` sizes them by the walk, evens the heads (not in a frame with a fist by the face) → `out/NAME-<facing>.png` and "actions" in
+  `character.json` with the mannequin's 3D shadow. No trail, still or bullet from above yet.
+- **creature.py: seated views** - `"sit": true` (a person seen from above): `mannequin` renders the mannequin sitting in every facing
+  (charpipe.py sit, now with the mannequin's colours and eyes); `sit SPEC` (~$0.08 a sheet of four facings) draws them, each head told
+  which way to look on the picture (the south-west and west sitters came back looking the other way) → `frames/sit-<facing>.png`,
+  `out/sit-<facing>.png`, "sit" in `character.json`, exported like a 3D-model character's.
+- **seat.py** reads a mannequin character's seated renders (`mannequin/render/`) and its height; scraps of the sitter left showing on the
+  chair - a cloak drawn past the 3D outline - are covered by the chair.
+
 ## 0.38.1 — 2026-12-03 — paste, move, set down in the pixel editor
 
 - **pixeledit.py: a pasted piece floats** *(the user: "I want to copy part of a face - select it, paste it into the next frame, move it, then
