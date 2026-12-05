@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![위: GPT만으로 vs SpriteCast. GPT의 걸음은 늘 같은 다리가 앞에, 그림자 없이 한 방향뿐이고, SpriteCast는 다리가 번갈아 나가고 3D 그림자가 있음. 아래: 노란 비옷 소녀를 설명하는 한 문장, 걷는 3D 마네킹, 그 위에 그린 소녀와 같은 걸음의 Lv 5·Lv 10 기사 모습, 칼·번개 돌진·권총으로 싸우는 모습, 그림자와 함께 8방향으로 걷는 모습, 치비 픽셀아트 캐릭터 넷, 그리고 Godot·Unity·Phaser·Aseprite로 내보내는 횡스크롤 게임 화면](docs/hero.ko.gif)
+![위: GPT만으로 vs SpriteCast. GPT의 걸음은 늘 같은 다리가 앞에, 그림자 없이 한 방향뿐이고, SpriteCast는 다리가 번갈아 나가고 3D 그림자가 있음. 아래: 노란 비옷 소녀를 설명하는 한 문장과 그 소녀의 앞·옆·뒤 턴어라운드, 걷는 3D 마네킹, 그 위에 그린 소녀와 같은 걸음의 Lv 5·Lv 10 기사 모습, 칼·번개 돌진·권총으로 싸우는 모습, 그림자와 함께 8방향으로 걷는 모습, 치비 픽셀아트 캐릭터 넷, 그리고 Godot·Unity·Phaser·Aseprite로 내보내는 횡스크롤 게임 화면](docs/hero.ko.gif)
 
 <p align="center"><i>왼쪽 위는 GPT에 걸음을 부탁해서 나온 그대로예요. 나머지는 전부 SpriteCast가 만든 결과물이에요.</i></p>
 

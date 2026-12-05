@@ -3,6 +3,16 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.40.2 — 2026-12-05 — no front sheet beside the other facings, on a character's own 3D model too
+
+- **charpipe.py: each facing from its renders and the turnaround alone** *(feedback)*: the front walk's first sheet is no longer given
+  to every other facing, action, standing and seated sheet - one drawn from another side can pull the head toward it, and the turnaround
+  already shows the character. The facings are drawn all at once (no front first), and actions or seated views no longer wait for the
+  front walk. An action's second sheet is still given its first. (pixelart.py already drew each sheet this way.) Tried on the rain
+  girl's north walk and slash: the back, hood and colours as before, the slash right the first time.
+- **The first picture in six languages**: step 1 shows the rain girl's turnaround - front, side and back, drawn on the mannequin by
+  `creature.py design` - instead of one picture.
+
 ## 0.40.1 — 2026-12-05 — each facing from the turnaround alone
 
 - **creature.py: no other facing's sheet beside a walk** *(feedback)*: with a turnaround, each facing is drawn from its pose sheet and

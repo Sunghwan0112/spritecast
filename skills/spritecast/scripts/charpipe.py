@@ -140,11 +140,6 @@ def load(path):
 IDLE_DIRS = None
 
 
-def front_words():
-    if SIDE: return 'walking to the right, seen from the side' + (', turned partly toward the viewer' if SIDE_TURN >= 20 else '')
-    return 'walking toward the viewer' if FRONT == 'south' else f'walking {FRONT.replace("-", " ")}, toward the viewer and to the right'
-
-
 def idle_groups():
     """the standing views, 4 to a sheet: the eight in two sheets, four (the diagonals or the cardinals) in one"""
     if IDLE_DIRS: return (list(IDLE_DIRS),)                # (a side view: the one drawn - west is flipped from it in `finish`)
@@ -811,13 +806,12 @@ def draw_walk(s, d, dr, again, only_groups=None, name='walk'):
     a = dict(s['actions'].get(name) or {'frames': s['frames'], 'words': 'walking', 'hold': s.get('hold')}, _facing=dr)
     paths = [d / f'render/{name}-{dr}-{i}.png' for i in range(a['frames'])]; bb = union(paths); cost = 0
     groups = [list(range(i, min(i + 4, len(paths)))) for i in range(0, len(paths), 4)]
-    front0 = d / f'draw/walk-{FRONT}-drawn-0.png'
     for g, idx in enumerate(groups):
         rs = d / f'draw/{name}-{dr}-renders-{g}.png'; sheet_of([paths[i] for i in idx], bb, rs); out = d / f'draw/{name}-{dr}-drawn-{g}.png'
         if only_groups is not None and g not in only_groups: continue
         if out.exists() and not again: continue
         who = 'animal' if s['kind'] == 'animal' else 'person'
-        extra = ([] if dr == FRONT and name == 'walk' else [(front0, f'the same character already drawn {front_words()}: exactly the same {who} - face, ' + ('markings, fur' if who == 'animal' else 'hair') + ', clothes, colours, lines and shading')])
+        extra = []
         extra += ([(d / f'draw/{name}-{dr}-drawn-0.png', 'the first half of this same animation, already drawn: continue it exactly - the same '
                     + who + ', but the legs and the stride of THIS sheet\'s renders (image 1), NOT the first half\'s poses')] if g else [])
         imgs, words = refs_and_words(s, d, extra)
@@ -965,8 +959,7 @@ def draw_idle(s, d, again):
         rs = d / f'draw/idle-renders-{g}.png'; sheet_of([d / f'render/idle-{x}.png' for x in ds], bb, rs); out = d / f'draw/idle-drawn-{g}.png'
         if out.exists() and not again: continue
         who = 'animal' if s['kind'] == 'animal' else 'person'
-        extra = [(d / f'draw/walk-{FRONT}-drawn-0.png', f'the same character already drawn {front_words()}: exactly the same {who}')]
-        extra += ([(d / 'draw/idle-drawn-0.png', "the same character's other standing views, already drawn: exactly the same")] if g else [])
+        extra = ([(d / 'draw/idle-drawn-0.png', "the same character's other standing views, already drawn: exactly the same")] if g else [])
         imgs, words = refs_and_words(s, d, extra)
         turns = '; '.join(f'cell {n + 1}: {head_words(x, who == "animal")}' for n, x in enumerate(ds)) if len(ds) > 1 else head_words(ds[0], who == 'animal')
         hold = s.get('hold'); held = held_words(hold, d, 'walk', ds[0], [held_where(d, stem_of('idle', x), n + 1) for n, x in enumerate(ds)] if hold else [])
@@ -1020,7 +1013,6 @@ def sit_draw(s, d, args):
     """PAID (~$0.22: two sheets of four; four facings: one sheet, ~$0.11): the seated renders drawn over like the standing views, then finished"""
     if SIDE: sys.exit('sit: a side view has no seated picture yet (the sheet is asked for as four figures seen from above) - draw it as a creature.py sheet, or sit in an isometric view')
     if not (d / f'render/sit-{FRONT}.png').exists(): sys.exit('sit: run `sit` first (the renders)')          # (the first facing: with the four diagonals there is no south)
-    if not (d / f'draw/walk-{FRONT}-drawn-0.png').exists(): sys.exit('sit: draw the walk first - the seated views follow its drawing')
     groups = idle_groups()
     todo = [g for g in range(len(groups)) if args.again or not (d / f'draw/sit-drawn-{g}.png').exists()]          # (eight facings: two sheets; four: one)
     if todo and not gate(args, f'sit: {len(todo)} sheets of 4 seated views, about ${len(todo) * 0.11:.2f} (OpenAI)'): return
@@ -1028,8 +1020,7 @@ def sit_draw(s, d, args):
     for g, ds in enumerate(groups):
         rs = d / f'draw/sit-renders-{g}.png'; sheet_of([d / f'render/sit-{x}.png' for x in ds], bb, rs); out = d / f'draw/sit-drawn-{g}.png'
         if g not in todo: continue
-        extra = [(d / f'draw/walk-{FRONT}-drawn-0.png', f'the same character already drawn {front_words()}: exactly the same person')]
-        extra += ([(d / 'draw/sit-drawn-0.png', "the same character's other seated views, already drawn: exactly the same")] if g else [])
+        extra = ([(d / 'draw/sit-drawn-0.png', "the same character's other seated views, already drawn: exactly the same")] if g else [])
         imgs, words = refs_and_words(s, d, extra)
         turns = '; '.join(f'cell {n + 1}: {head_words(x)}' for n, x in enumerate(ds))
         P = ("Image 1 is a SHEET of 4 separate figures side by side - every cell a 3D render of the same person SITTING, as on a chair or a "
@@ -1064,21 +1055,17 @@ def draw(s, d, args):
     if args.only and set(only) <= set(s['actions']): only = only + ['__actions_only__']     # (--only run: that action alone)
     walks = [] if '__actions_only__' in only else [x for x in DIRS if x in only and x not in s['mirrored']]     # a mirrored facing is flipped from its pair in `finish`
     if not (d / f'render/walk-{FRONT}-0.png').exists(): sys.exit('draw: run `render` first')
-    if walks and FRONT not in walks and not (d / f'draw/walk-{FRONT}-drawn-0.png').exists(): walks = [FRONT] + walks
-    if s['actions'] and not walks and not (d / f'draw/walk-{FRONT}-drawn-0.png').exists(): walks = [FRONT]   # (the actions follow its drawing)
     todo = lambda f: args.again or not (d / f'draw/{f}').exists()     # sheets already drawn are kept (and not paid for again)
     n = sum(todo(f'walk-{x}-drawn-{k}.png') for x in walks for k in range(-(-s['frames'] // 4))) + (sum(todo(f'idle-drawn-{k}.png') for k in range(len(idle_groups()))) if 'idle' in only else 0)
     n += sum(todo(f'{nm}-{x}-drawn-{k}.png') for nm, a in s['actions'].items() if (nm in only or not args.only) and (d / f'render/{nm}-{FRONT}-0.png').exists()
              for x in action_dirs(s) for k in range(-(-a['frames'] // 4)))
     if n and not gate(args, f'draw: {n} sheets of 4 frames, about ${n * 0.11:.2f} (OpenAI)'): return
     cost = 0
-    if FRONT in walks: cost += draw_walk(s, d, FRONT, args.again); walks.remove(FRONT)   # the front first: the rest follow it
-    with ThreadPoolExecutor(6) as ex: cost += sum(ex.map(lambda x: draw_walk(s, d, x, args.again), walks))
+    with ThreadPoolExecutor(6) as ex: cost += sum(ex.map(lambda x: draw_walk(s, d, x, args.again), walks))          # (each facing from its renders and the turnaround alone - no other facing's sheet: a sheet drawn from another side pulls the head toward it)
     if 'idle' in only and '__actions_only__' not in only: cost += draw_idle(s, d, args.again)
-    for name in [n for n in s['actions'] if n in only or not args.only]:             # the actions after the walk they follow
+    for name in [n for n in s['actions'] if n in only or not args.only]:
         if not (d / f'render/{name}-{FRONT}-0.png').exists(): print(f'draw: {name} has no renders - `render` (or `rig --again` for its clip) first'); continue
-        dirs = action_dirs(s); cost += draw_walk(s, d, FRONT, args.again, name=name) if FRONT in dirs else 0
-        with ThreadPoolExecutor(6) as ex: cost += sum(ex.map(lambda x: draw_walk(s, d, x, args.again, name=name), [x for x in dirs if x != FRONT]))
+        with ThreadPoolExecutor(6) as ex: cost += sum(ex.map(lambda x: draw_walk(s, d, x, args.again, name=name), action_dirs(s)))
     print(f'draw: done (${cost:.2f})')
     if all_drawn(s, d): finish(s, d); preview(s, d)        # the rest is free: straight on to the strips and the preview
     else: print('draw: some facings are not drawn yet - draw them, then `finish`')

@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上方：只用 GPT 对比 SpriteCast。GPT 画的走路总是同一条腿在前，没有影子，只有一个方向；SpriteCast 双腿交替，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
+![上方：只用 GPT 对比 SpriteCast。GPT 画的走路总是同一条腿在前，没有影子，只有一个方向；SpriteCast 双腿交替，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话和她的正面、侧面、背面三视图；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
 
 <p align="center"><i>左上是让 GPT 画走路、原样输出的结果。其余每一张都是 SpriteCast 自己生成的。</i></p>
 

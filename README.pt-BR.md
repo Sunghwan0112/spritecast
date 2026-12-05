@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![Em cima, só o GPT contra o SpriteCast: a caminhada do GPT mantém sempre a mesma perna na frente, sem sombra, numa direção; a do SpriteCast alterna as pernas, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
+![Em cima, só o GPT contra o SpriteCast: a caminhada do GPT mantém sempre a mesma perna na frente, sem sombra, numa direção; a do SpriteCast alterna as pernas, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela, com o turnaround dela - de frente, de lado e de costas; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
 
 <p align="center"><i>No alto à esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. Todo o resto é saída do próprio SpriteCast.</i></p>
 
