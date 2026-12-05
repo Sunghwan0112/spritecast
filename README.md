@@ -1,8 +1,8 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![GPT alone: one direction, the same leg always in front, no shadow. SpriteCast: the same character walking in eight directions on the game's floor, each with its shadow; on the 3D mannequin, a lightning dash and a shot; as pixel art; and for a side-scroller, a stone wolf, a stag, a guard, a herbalist, the heroine each walking beside the mannequin it was drawn on, and the heroine at Lv 10 as a knight](docs/hero.gif)
+![On top, GPT alone against SpriteCast: GPT's walk keeps the same leg in front, no shadow, one direction; SpriteCast's legs alternate, with a 3D shadow. Below, how SpriteCast works: a sentence describing a girl in a yellow raincoat; a 3D mannequin walking; the girl drawn over it, then as a knight at Lv 5 and Lv 10 with the same walk; her fighting with a sword, a lightning dash and a pistol; walking in 8 directions with shadows; four chibi pixel-art characters; and the girl in a side-scrolling game, ready for Godot, Unity, Phaser and Aseprite](docs/hero.gif)
 
-<p align="center"><i>The same image model, the same character sheet. Left: GPT asked for a walk, as it came out. Right: with SpriteCast.</i></p>
+<p align="center"><i>Top left: GPT asked for a walk, as it came out. Everything else: SpriteCast's own output.</i></p>
 
 <p align="center"><b>One illustration in. A game character out.</b><br>
 A Claude Code skill that makes 2D game sprites - isometric or side-scrolling, painted or pixel art -<br>
@@ -36,7 +36,7 @@ every frame is the same person, and she actually walks.
 
 <p align="center"><img src="docs/fashion-show.gif" alt="The same woman walking down a red carpet toward the camera, seen from above, in four outfits one after another - a sky-blue summer dress, a beige trench coat, an oversized charcoal blazer, a black leather jacket - photographers flashing behind velvet ropes" width="100%"><br><b>Change the clothes, keep the moves.</b> No 3D model of her - every outfit drawn on SpriteCast's 3D mannequin. $0.12 a look.</p>
 
-<p align="center"><img src="docs/mannequins.gif" alt="Twenty plain mannequins walking in place, side by side to scale on a height chart: a toddler, a chibi, a child, a dwarf, a girl, a boy, an old woman, a heavy woman, an idol woman, a woman, a curvy woman, an old man, a muscular woman, a heavy man, a man, an idol man, a tall woman, a muscular man, a tall man and a giant" width="100%"><br><b>20 body types.</b> Say <i>"a stout innkeeper"</i> or <i>"a dwarf blacksmith"</i> and the build carries into every frame.</p>
+<p align="center"><img src="docs/body-types.gif" alt="Fifteen mannequins of different builds, each walking beside the character drawn over it, to scale: a toddler, a chibi schoolgirl, a dwarf mechanic, a grandmother, a café owner, a K-pop idol, a jazz singer, a grandfather, an athlete, a chef, a male idol, a model in a gown, a personal trainer, a model in a long coat and a giant bouncer" width="100%"><br><b>20 body types.</b> Each character is drawn over its own mannequin's walk - say <i>"a stout innkeeper"</i> or <i>"a dwarf blacksmith"</i> and the build carries into every frame.</p>
 
 | | |
 |---|---|

@@ -1,8 +1,8 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![Só o GPT: uma direção, sempre a mesma perna na frente, sem sombra. SpriteCast: o mesmo personagem andando em oito direções no chão do jogo, cada uma com sua sombra; no manequim 3D, uma investida de raio e um tiro; em pixel art; e, para um jogo de rolagem lateral, um lobo de pedra, um cervo, um guarda, uma herborista, a heroína, cada um andando ao lado do manequim sobre o qual foi desenhado, e a heroína no nível 10 como cavaleira](docs/hero.pt-BR.gif)
+![Em cima, só o GPT contra o SpriteCast: a caminhada do GPT mantém sempre a mesma perna na frente, sem sombra, numa direção; a do SpriteCast alterna as pernas, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
 
-<p align="center"><i>O mesmo modelo de imagem, a mesma folha de personagem. À esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. À direita: com o SpriteCast.</i></p>
+<p align="center"><i>No alto à esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. Todo o resto é saída do próprio SpriteCast.</i></p>
 
 <p align="center"><b>Entra uma ilustração. Sai um personagem de jogo.</b><br>
 Uma skill do Claude Code que faz sprites 2D de jogo - isométricos ou de rolagem lateral, pintados ou em pixel art -<br>
@@ -36,7 +36,7 @@ todo frame é a mesma pessoa, e ela anda de verdade.
 
 <p align="center"><img src="docs/fashion-show.gif" alt="A mesma mulher andando por um tapete vermelho em direção à câmera, vista de cima, com quatro looks um após o outro - um vestido azul-claro, um trench coat bege, um blazer grafite oversized, uma jaqueta de couro preta - com fotógrafos disparando flashes atrás de cordões de veludo" width="100%"><br><b>Troque a roupa, os movimentos ficam.</b> Nenhum modelo 3D dela - cada look desenhado sobre o manequim 3D do SpriteCast. $0.12 por look.</p>
 
-<p align="center"><img src="docs/mannequins.gif" alt="Vinte manequins lisos andando no lugar, lado a lado em escala diante de uma régua de alturas: um bebê, um chibi, uma criança, um anão, uma menina, um menino, uma senhora, uma mulher robusta, uma mulher idol, uma mulher, uma mulher curvilínea, um senhor, uma mulher musculosa, um homem robusto, um homem, um homem idol, uma mulher alta, um homem musculoso, um homem alto e um gigante" width="100%"><br><b>20 tipos de corpo.</b> Diga <i>"a stout innkeeper"</i> ou <i>"a dwarf blacksmith"</i> e o corpo vai junto para cada frame.</p>
+<p align="center"><img src="docs/body-types.gif" alt="Quinze manequins de corpos diferentes, cada um andando ao lado do personagem desenhado por cima, em escala: uma criança pequena, uma colegial chibi, um mecânico anão, uma avó, a dona de um café, uma idol de K-pop, uma cantora de jazz, um avô, uma atleta, um chef, um idol, uma modelo de vestido, um personal trainer, um modelo de casaco longo e um segurança gigante" width="100%"><br><b>20 tipos de corpo.</b> Cada personagem é desenhado sobre a caminhada do seu manequim. Diga <i>"a stout innkeeper"</i> ou <i>"a dwarf blacksmith"</i> e o corpo vai junto para cada frame.</p>
 
 | | |
 |---|---|

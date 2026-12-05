@@ -1,8 +1,8 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![只用 GPT：只有一个方向，总是同一条腿在前，没有阴影。SpriteCast：同一个角色在游戏地面上朝八个方向行走，每个方向都有阴影；3D 人体模型上的闪电突进和射击；像素画版本；以及横版卷轴游戏用的石狼、鹿、卫兵、草药商、主角，各自走在画它所依据的人偶旁边，还有 Lv 10 成为骑士的主角](docs/hero.zh-CN.gif)
+![上方：只用 GPT 对比 SpriteCast。GPT 画的走路总是同一条腿在前，没有影子，只有一个方向；SpriteCast 双腿交替，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
 
-<p align="center"><i>同一个图像模型，同一张角色设定图。左：让 GPT 画行走，原样输出的结果。右：用了 SpriteCast。</i></p>
+<p align="center"><i>左上是让 GPT 画走路、原样输出的结果。其余每一张都是 SpriteCast 自己生成的。</i></p>
 
 <p align="center"><b>放进一张插画，得到一个游戏角色。</b><br>
 一个 Claude Code 技能，专做 2D 游戏精灵图——等距或横版卷轴，手绘风或像素画——<br>
@@ -36,7 +36,7 @@ claude plugin install spritecast@spritecast
 
 <p align="center"><img src="docs/fashion-show.gif" alt="同一位女性在俯视的红毯上朝镜头走来，服装接连变换——天蓝色连衣裙、米色风衣、炭灰色宽松西装外套、黑色皮夹克——天鹅绒围绳后的摄影师闪光灯不断" width="100%"><br><b>换衣服，动作不变。</b> 不用给她做 3D 模型——每套衣服都画在 SpriteCast 的 3D 人偶上。每套造型 $0.12。</p>
 
-<p align="center"><img src="docs/mannequins.gif" alt="二十个素色人偶按真实比例并排站在身高刻度前原地行走：幼儿、Q 版、儿童、矮人、少女、少年、老奶奶、丰满的女人、偶像身材的女人、女人、性感身材的女人、老爷爷、肌肉女人、胖男人、男人、偶像身材的男人、高个女人、肌肉男人、高个男人、巨人" width="100%"><br><b>20 种体型。</b> 说一句 <i>"a stout innkeeper"</i> 或 <i>"a dwarf blacksmith"</i>，这副身材就会延续到每一帧。</p>
+<p align="center"><img src="docs/body-types.gif" alt="十五个不同体型的人偶，各自和画在它上面的角色并排按真实比例行走：幼儿、Q 版女学生、矮人技师、奶奶、咖啡店老板、K-pop 偶像、爵士歌手、爷爷、运动员、厨师、男偶像、穿礼服的模特、私人教练、穿长大衣的模特、巨人保镖" width="100%"><br><b>20 种体型。</b> 每个角色都画在自己人偶的走路动作上。说一句 <i>"a stout innkeeper"</i> 或 <i>"a dwarf blacksmith"</i>，这副身材就会延续到每一帧。</p>
 
 | | |
 |---|---|
