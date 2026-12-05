@@ -3,6 +3,12 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.40.1 — 2026-12-05 — each facing from the turnaround alone
+
+- **creature.py: no other facing's sheet beside a walk** *(feedback)*: with a turnaround, each facing is drawn from its pose sheet and
+  the turnaround's nearest views only - the south-east sheet, drawn first, is no longer given to the others (a south walk given it came
+  back turned toward it). A facing's walk costs ~$0.02 less; a person from above about $0.75 for the turnaround and 8 facings.
+
 ## 0.40.0 — 2026-12-05 — a person from above: the turnaround first
 
 - **creature.py: a turnaround for a person seen from above** *(feedback)*: `design` draws the character over the mannequin standing seen

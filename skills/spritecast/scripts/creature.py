@@ -322,11 +322,6 @@ def turn_like(refs):
     return any(Path(p).name.startswith('design-') for p, _ in refs)
 
 
-def chain_words(k):
-    return (f"Image {k} is this same character already drawn walking, seen from ANOTHER direction: the same face, hair, clothes, colours, drawing style and size - it "
-            "shows WHO only, NOT which way it faces here (that is image 1's). ")
-
-
 def between_sheet(k):
     return BETWEEN_SHEET.replace(' Image 3 ', f' Image {k} ').replace("image 3's", f"image {k}'s").replace("pose in the same cell of image 3", f"pose in the same cell of image {k}")
 
@@ -1247,17 +1242,16 @@ def walk_grid(s, d, root, args):
     jobs = [(x, g) for x in only for g in range(sheets_of(info, x)) if args.again or not drawn_path(s, d, x, g).exists()]
     if not jobs: print('walk: every facing asked for is drawn (--again to draw anew); cut'); cut_grid(s, d); return game_json(s, d)
     T = turn_views(d) if not s['pixel'] else None
-    if T: print('walk: each facing drawn with the turnaround\'s nearest view' + (f', and {front} - drawn first - beside the others' if len(only) > 1 or front not in only else ''))
-    extra = lambda x, g: (len(refs_for(s, d, x)) - 1 + (x != front)) if T else 0
+    if T: print('walk: each facing drawn with the turnaround\'s nearest view')
+    extra = lambda x, g: (len(refs_for(s, d, x)) - 1) if T else 0
     if not CP.gate(args, f'walk: {len(jobs)} OpenAI picture{"s" if len(jobs) > 1 else ""}, about ${sum(0.07 + 0.02 * (g > 0) + 0.02 * extra(x, g) for x, g in jobs):.2f} - '
                          + ', '.join(f'{x}' + (f' sheet {g + 1}' if sheets_of(info, x) > 1 else '') for x, g in jobs)): return
     spent = 0.0
     if s['pixel'] and (design_facing(s), 0) in jobs: (d / 'pixel-state.json').unlink(missing_ok=True)      # (the first sheet cut - the design's facing's - drawn anew: the size every sheet is brought to is its, again)
     for x, g in jobs:
         out = drawn_path(s, d, x, g)
-        if T:          # (a turnaround: the view nearest this facing, then the design's facing as drawn, then this facing's first sheet)
-            refs = refs_for(s, d, x); ch_ = drawn_path(s, d, front, 0) if x != front and drawn_path(s, d, front, 0).exists() else None
-            imgs = [guide_path(s, d, x, g)] + [f for f, _ in refs] + ([ch_] if ch_ else []); words = refs_words(refs) + (chain_words(len(imgs)) if ch_ else '')
+        if T:          # (a turnaround: the views nearest this facing, then this facing's first sheet - no other facing's sheet: a south walk given the south-east one came back turned toward it)
+            refs = refs_for(s, d, x); imgs = [guide_path(s, d, x, g)] + [f for f, _ in refs]; words = refs_words(refs)
             if g: imgs.append(drawn_path(s, d, x, 0))
             P = above_prompt(s, x, (info.get('sheets') or [None])[g], words) + (between_sheet(len(imgs)) if g else '')
         else:

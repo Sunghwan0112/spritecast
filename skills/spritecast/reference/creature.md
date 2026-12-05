@@ -380,8 +380,8 @@ mannequin's build - from `"front"` (and `"face"`) or from the words and `"style"
 `design-back.png` (`design.png` is the front). Look at the three and show them before `walk`: the same person, the back belonging to the front, and the clothes as the user's picture
 or words have them - every facing is drawn from these, so a garment changed here is changed in every one (`design --again` draws them anew). Then each facing is drawn
 from the view nearest it - south, south-east, south-west: the front (and the face); east, west: the side and the front; north,
-north-east, north-west: the back and the front (its clothes' colours and details) - and every facing after the design's (south-east,
-drawn first) has it beside them; each prompt says these show WHO, the pose and the way it faces come from the pose sheet alone (a
+north-east, north-west: the back and the front (its clothes' colours and details) - and no other facing's sheet (a south walk given the
+south-east sheet, drawn first, came back turned toward it); each prompt says these show WHO, the pose and the way it faces come from the pose sheet alone (a
 seated sitter given another facing's picture turned his face that way). Actions take the nearest view and their facing's walk; seated
 views the three views (and the face). A set whose design was one picture (no `design-side.png`) is drawn as before.
 
