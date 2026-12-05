@@ -553,7 +553,11 @@ def mannequin(s, d, root, args):
                          **({'clear': False} if s['sword'].get('clear') is False else {}), **({'stand_grip': s['sword']['stand_grip']} if s['sword'].get('stand_grip') else {})},
                 'height_m': HEIGHT_M[s['mannequin']]} if s['sword'] else {}
         # ("clear": false - the "grip" given kept as it is: a 1 m sword turned out of the leg by the search came to point at the viewer or across the body)
-        held.update(mannequin_actions(s, d, rig)); held.update(SHAPE.get(s['mannequin'], {}))
+        held.update(mannequin_actions(s, d, rig))
+        # The mannequins are modelled with square shoulders: charpipe.py's defaults (shoulder_up 15, shoulder_wide 1.05) square the slope of
+        # a Tripo rig, and on a mannequin they made the shoulders too broad. Its own shoulders as modelled, then its build's SHAPE, then the spec's.
+        held.update({'shoulder_up': 0, 'shoulder_wide': 1.0}); held.update(SHAPE.get(s['mannequin'], {}))
+        held.update({k: float(s[k]) for k in ('shoulder_up', 'shoulder_wide', 'hip_wide') if s.get(k) is not None})
         out = render_once(spec, json.dumps({**base, **({} if s['above'] else {'turn': s['turn']}), 'rig_glb': str(rig), 'design': blank(d).name, **held, **({'sit': s['sit']} if isinstance(s['sit'], dict) else {})}, indent=1), copied)
         print('\n'.join(l for l in out.splitlines() if 'the sword' in l or 'held stick turned' in l))          # (how clear of the body the sword is kept)
         for n_ in s['actions']: (lay_out_action_above if s['above'] else lay_out_action_pixel if s['pixel'] else lay_out_action)(s, d, n_)

@@ -281,6 +281,9 @@ SpriteCast에 들어 있는 민무늬 **마네킹**(회색 개, 머리카락 없
 $PYTHON skills/spritecast/scripts/charpipe.py sit <name>.json            # 무료: 앉은 렌더
 $PYTHON skills/spritecast/scripts/charpipe.py sit <name>.json --draw     # 약 $0.22: 그리고 마무리
 $PYTHON skills/spritecast/scripts/seat.py <prop>.json <name>.json --height 1.3   # 무료: 소품에 앉히고 앞 조각 계산
+# 마네킹 위에 그린 캐릭터(creature.py, 위에서 보는 시점): spec에 "sit": true를 넣고
+$PYTHON skills/spritecast/scripts/creature.py mannequin <name>.json      # 무료: 앉은 마네킹도 렌더
+$PYTHON skills/spritecast/scripts/creature.py sit <name>.json --yes      # 약 $0.16: 그리고 자르고 character.json에
 ```
 
 ## 손으로 다듬기

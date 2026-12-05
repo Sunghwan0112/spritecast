@@ -64,7 +64,7 @@ Tú solo hablas con Claude; esto es lo que ejecuta por ti. Todo corre en tu orde
 
 | | |
 |---|---|
-| `creature.py` | **Un personaje a partir de una frase.** Dibujado sobre uno de los 20 maniquíes: sin modelo 3D, $0.06 por imagen. |
+| `creature.py` | **Un personaje a partir de una frase.** Dibujado sobre uno de los 20 maniquíes: sin modelo 3D, $0.06 por imagen. Monstruos o tu protagonista: caminatas, acciones y sentarse, de lado o desde arriba. |
 | `charpipe.py` | **Tu ilustración, con vida.** Convertida en un modelo 3D con rig, y cada fotograma redibujado con tu estilo. |
 | `pixelart.py` | **Cualquier movimiento, en pixel art.** Contornos limpios, tu paleta, todos los personajes con el mismo tamaño de cuerpo. |
 | `isoprop.py` · `proppixel.py` | **Cualquier prop a partir de palabras.** A tamaño real y con el ángulo de tu juego, para que cosas hechas con meses de diferencia pisen el mismo suelo. |
@@ -118,7 +118,7 @@ Las guías 3D, los movimientos, las sombras, el suelo, los editores y la exporta
 | **Un animal** | una ilustración | un paseo a cuatro patas en 8 direcciones | **$2.8** (dibujo $2.5 + Tripo $0.30) |
 | **El protagonista de un juego de scroll lateral** | una ilustración | un andar y la vista de pie vistos de lado, sus acciones | **$1.1** (dibujo $0.33 + Tripo $0.75), cada acción ~$0.3 |
 | **Un monstruo o alguien del pueblo de un juego de scroll lateral** | una descripción y una imagen de tu juego | un diseño, un andar sobre un maniquí, cuatro momentos (recibir un golpe, deshacerse) | **$0.18** |
-| **Sentarse** | un personaje que camina | sentado en 8 direcciones, sobre tus objetos | **$0.22** (cuatro direcciones: $0.11) |
+| **Sentarse** | un personaje que camina | sentado en 8 direcciones, sobre tus objetos | **$0.22** (cuatro direcciones: $0.11); sobre el maniquí **$0.16** |
 | **Un objeto o un NPC en pose** | una descripción | un sprite, su sombra, su ancla | **$0.08** (+ $0.09 por dirección extra) |
 | **Un objeto en pixel art** | una descripción | sprites desde cada lado, a la escala del personaje pixel | **$0.28** por un lado |
 

@@ -300,6 +300,9 @@ Os detalhes: [reference/sitting.md](../../../skills/spritecast/reference/sitting
 $PYTHON skills/spritecast/scripts/charpipe.py sit <name>.json            # free: the seated renders
 $PYTHON skills/spritecast/scripts/charpipe.py sit <name>.json --draw     # ~$0.22: drawn and finished
 $PYTHON skills/spritecast/scripts/seat.py <prop>.json <name>.json --height 1.3   # free: on a prop, its front piece worked out
+# on a mannequin (creature.py, seen from above): "sit": true in its spec, then
+$PYTHON skills/spritecast/scripts/creature.py mannequin <name>.json      # free: the mannequin seated too
+$PYTHON skills/spritecast/scripts/creature.py sit <name>.json --yes      # ~$0.16: drawn, cut, into character.json
 ```
 
 ## Corrigindo à mão

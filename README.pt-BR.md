@@ -64,7 +64,7 @@ Você só conversa com o Claude; isto é o que ele roda para você. Tudo roda no
 
 | | |
 |---|---|
-| `creature.py` | **Um personagem a partir de uma frase.** Desenhado sobre um dos 20 manequins - sem modelo 3D, $0.06 por imagem. |
+| `creature.py` | **Um personagem a partir de uma frase.** Desenhado sobre um dos 20 manequins - sem modelo 3D, $0.06 por imagem. Monstros ou o seu protagonista: caminhadas, ações e sentar, de lado ou de cima. |
 | `charpipe.py` | **Sua ilustração, viva.** Vira um modelo 3D com rig, e cada frame é redesenhado no seu estilo. |
 | `pixelart.py` | **Qualquer movimento, em pixel art.** Contornos limpos, a sua paleta, todo personagem com o mesmo tamanho de corpo. |
 | `isoprop.py` · `proppixel.py` | **Qualquer prop a partir de palavras.** Em tamanho real e no ângulo do seu jogo, para que coisas feitas com meses de diferença fiquem no mesmo chão. |
@@ -118,7 +118,7 @@ guias 3D, os movimentos, as sombras, o chão, os editores e a exportação não 
 | **Um animal** | uma ilustração | caminhada de quatro patas em 8 direções | **$2.8** (desenho $2.5 + Tripo $0.30) |
 | **A protagonista de um jogo de rolagem lateral** | uma ilustração | um andar e a pose parada vistos de lado, as ações dela | **$1.1** (desenho $0.33 + Tripo $0.75), cada ação ~$0.3 |
 | **Um monstro ou morador da vila de um jogo de rolagem lateral** | uma descrição e uma imagem do seu jogo | um design, um andar sobre um manequim, quatro momentos (levar um golpe, se desfazer) | **$0.18** |
-| **Sentar** | uma personagem que anda | sentada em 8 direções, sobre os seus objetos | **$0.22** (quatro direções: $0.11) |
+| **Sentar** | uma personagem que anda | sentada em 8 direções, sobre os seus objetos | **$0.22** (quatro direções: $0.11); no manequim **$0.16** |
 | **Um objeto ou um NPC posado** | uma descrição | um sprite, sua sombra, sua âncora | **$0.08** (+ $0.09 por direção extra) |
 | **Um objeto em pixel art** | uma descrição | sprites de todos os lados, na escala da personagem pixel | **$0.28** por um lado |
 

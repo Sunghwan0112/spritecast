@@ -108,6 +108,8 @@ character standing as the mannequin stands and of its build. There is no fitting
 so the body must be the nearest to the character (a child for a child: on an adult's legs a child's design would get them). Left out,
 `"mannequin"` is chosen from `what` (*the user: a man on the man, a woman on the woman, a child, a boy or a girl on the child, an animal on
 four legs on the dog*) - the first word in it that says which; check the line `mannequin` prints.
+The shoulders are rendered as the mannequin is modelled (`shoulder_up` 0, `shoulder_wide` 1.0). `"shoulder_up"`, `"shoulder_wide"` and
+`"hip_wide"` in the spec are handed to the mannequin's render (over the girl's own 0.88 / 1.12); a change renders the mannequin again (free).
 
 Measured on two characters (a guard: cloak, buckled jerkin, pouch and keys, boots; a herbalist: braid, bodice, skirt, satchel):
 every frame took the mannequin's pose - leg crossing, arm swing - and kept its details through all 8 frames; cloak and skirt swayed.

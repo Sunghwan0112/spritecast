@@ -3,6 +3,14 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.39.1 — 2026-12-05 — the mannequin's own shoulders
+
+- **creature.py: a mannequin's shoulders as modelled** *(feedback)*: it is rendered with `shoulder_up` 0 and `shoulder_wide` 1.0, not
+  charpipe.py's 15 and 1.05; `"shoulder_up"`, `"shoulder_wide"` and `"hip_wide"` in a creature spec go to its render. A set rendered
+  before is rendered again by the next `mannequin` (free).
+- **README and guides in six languages**: `creature.py` makes monsters or a main character - walks, actions and sitting, from the side or
+  from above; sitting on the mannequin ~$0.16; the mannequin's sitting commands in the guide.
+
 ## 0.39.0 — 2026-12-05 — a main character on the mannequin, from above too
 
 - **The main character on a mannequin** *(feedback: "shouldn't the mannequin work for the main character too?")*: SKILL.md now offers the

@@ -64,7 +64,7 @@ You just talk to Claude; these are what it runs for you. All run on your compute
 
 | | |
 |---|---|
-| `creature.py` | **A character from a sentence.** Drawn on one of 20 mannequins - no 3D model, $0.06 a picture. |
+| `creature.py` | **A character from a sentence.** Drawn on one of 20 mannequins - no 3D model, $0.06 a picture. Monsters or your main character: walks, actions and sitting, from the side or from above. |
 | `charpipe.py` | **Your illustration, alive.** Turned into a rigged 3D model, then every frame drawn back in your style. |
 | `pixelart.py` | **Any move, as pixel art.** Clean outlines, your palette, every character at one body size. |
 | `isoprop.py` · `proppixel.py` | **Any prop from words.** At real size and your game's angle, so things made months apart stand on one floor. |
@@ -118,7 +118,7 @@ A character on the mannequin walking in 8 directions is about **$0.55**; with it
 | **An animal** | one illustration | a four-legged walk in 8 facings | **$2.8** (drawing $2.5 + Tripo $0.30) |
 | **A side-scroller's hero** | one illustration | a walk and standing seen from the side, her actions | **$1.1** (drawing $0.33 + Tripo $0.75), each action ~$0.3 |
 | **A side-scroller's monster or townsperson** | a description and a picture from your game | a design, a walk on a mannequin, four moments (struck, falling apart) | **$0.18** |
-| **Sitting** | a character that walks | seated in 8 facings, placed on your props | **$0.22** (four facings: $0.11) |
+| **Sitting** | a character that walks | seated in 8 facings, placed on your props | **$0.22** (four facings: $0.11); on the mannequin **$0.16** |
 | **A prop, or a posed NPC** | a description | a sprite, its shadow, its anchor | **$0.08** (+ $0.09 a further facing) |
 | **A pixel-art prop** | a description | pixel sprites from every side, at the pixel character's scale | **$0.28** for one side |
 
