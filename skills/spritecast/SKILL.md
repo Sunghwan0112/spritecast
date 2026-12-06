@@ -110,10 +110,14 @@ Both make a game's main character. **Offer the mannequin first** and say what ea
 - **On a mannequin (`creature.py`, below)** - about $0.6 for the design and a walk in 8 facings (~$0.35 in 4; ~$0.75 from above, with its turnaround), ~$0.07-0.09 a sheet after; no Tripo.
   From the side: the walk, actions with a thing in the hand, effects and a shot's bullet, a level-up in other clothes on the same moves
   (the README's Rain Girl). From above: the walk in 8 or 4 facings, every action drawn in each facing, and the seated views for `seat.py`.
-- **On its own 3D model (`charpipe.py`)** - about $2 and ~75 Tripo credits. Recommend it only for one of these, and say which:
+- **On its own 3D model (`charpipe.py`)** - about $2 and ~75 Tripo credits. Recommend it for one of these, and say which:
   pixel art (always its own model - the user's call); a shadow that must follow a big outline sharply (a long skirt, a cloak, big hair:
   the mannequin's shadow is soft); a game whose other outfits of this character are already 3D models (keep one way - its seats, rides
-  and secondary motion read that model); `"draw": false` (the renders as the frames).
+  and secondary motion read that model); `"draw": false` (the renders as the frames). **And whenever the user wants it photoreal, more
+  accurate or more immersive** *(the user)*: on the mannequin the image model imagines the character's body anew in every frame - legs a
+  frame shorter, a facing taller, the head a size off - and a photoreal look shows each of those; over the character's own model one body
+  holds the build, the proportions and the clothes the same in every facing and frame, and its moves join without the height or the face
+  jumping. Keep the mannequin for light work: townspeople, monsters, pixel drafts, a quick look.
 
 ## A walking character (`charpipe.py`) - [reference/character.md](reference/character.md)
 **Ask first:**
@@ -213,7 +217,8 @@ For what a game needs many of, no 3D model of each is made. A spec with `"style"
   `"face": "away"`, `"hold": "back"`, `"trail": "water"`. `cut` writes `out/character.json`: `export.py <name>/out` packs it for the engines.
 - **Seen from above** (`"view": "above"`, an isometric or top-down game): the walk in 8 facings (`"facings"`: 4, `"cardinal"`), ONE
   PAID picture a facing (~$0.06 each; `walk --only south-east` first, show it, then the rest), the design may be the side view's.
-  `out/walk-<facing>.png`, `out/stand-<facing>.png`, an `anchor` (the ground under the figure) and a `[across, down]` step each.
+  `out/walk-<facing>.png`, `out/pause-<facing>.png`, an `anchor` (the ground under the figure) and a `[across, down]` step each; a
+  `"stand"` action (`between` idle and idle) makes the standing idle (creature.md).
 - **Pixel art - from the side or from above: the character's own 3D model** (Tripo: `charpipe.py` + `pixelart.py`, as the Rain Girl game
   was made), not the mannequin - the user's call: the mannequin is for painted sprites. Several characters for one game: the same
   `pixelart.py --body N` for each (sized by the neck bone - a hat does not shrink the body as it does by `--px`). Shrunk to sprite pixels it leaves the image model

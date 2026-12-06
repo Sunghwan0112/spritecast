@@ -3,6 +3,35 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.41.0 — 2026-12-05 — a person's head scaled about its chin, short-legged frames, a standing idle
+
+From a photoreal Christmas outfit drawn on the mannequin from above (bunny ears on a headband) and put in a game.
+- **The neck under the chin** *(feedback)*: `charlib.rescale_head` scaled a head about a neck measured down from the crown, and bunny ears
+  or a hat push the crown up: in a profile the line crossed the nose - the face above it grown, the jaw under it only widened (the user:
+  "did it turn into a Chad?"). The neck is now under the chin, found by face landmarks (MediaPipe, as facecheck.py; optional - without
+  it, as before, with a NOTE); a frame whose face is not seen - a back - takes the chin's height off the soles from the other facings of
+  the same move. New: `rescale_head(..., neck_y=, chin=)`, `chin_row`, `neck_row`, `chin_shares`. charpipe.py's heads use it too.
+- **Facings brought to one height from the crown**: creature.py measured each facing's height to the top of what it wears - a side view,
+  both bunny ears in a row, came out shrunk; and the heads over the facings are measured from the crown.
+- **Walk frames drawn short-legged or off the ground** *(feedback)*: the image model drew a frame or two of a facing - mostly its first -
+  5-9 % shorter, the head as big, and two of an east walk 45 px up (she floated as she walked: "why do the legs suddenly get short?").
+  `cut` stretches the legs under the skirt's hem back to the median height of the facing and its mirror and puts the frame down on the
+  ground, and prints which (legs_to_height).
+- **A standing idle from above** *(feedback)*: the idle was the walk paused mid-step, a foot up ("the standing pose is not used when she
+  stands"). An action `"stand"` (`between` idle and idle, 3 frames, ~$0.07 a facing; `"idle_from"` names another) makes it: its middle
+  frame laid on the walk's cell → `out/idle-<facing>.png`, made again on every export - so a bodyedit.py save no longer drops it. The
+  paused walk frame is `out/pause-<facing>.png` (it was `stand-<facing>.png`, the name the "stand" action's strips also took). `load`
+  says when a person from above has no such action; a side view refuses an action named "stand" (its standing picture is out/stand.png).
+- **White on the figure's edge kept** *(feedback)*: the white key took a white plush ear or a fur neckline against the paper for paper
+  (cut see-through). What the AI cut-out sees as the figure, joined to it, comes back.
+- **`"sole"` in character.json**: the soles' row (the standing picture's lowest painted row + 3 px). `"anchor"` is the 3D ground under the
+  mannequin's middle, a few px above the soles: a face or a height measured to the anchor came out ~10 % off.
+- **bodyedit.py**: lists each facing's standing picture (`idle-<facing>`) as a move of its own; a change of shape made on a facing's walk
+  for every frame is laid on its standing picture too (`"idle": false` on the change keeps it off).
+- **SKILL.md: its own 3D model for photoreal, accuracy, immersion** *(the user)*: recommend `charpipe.py` over the character's own Tripo
+  model whenever the user wants it photoreal, more accurate or more immersive - one body holds the proportions and the clothes in every
+  facing and frame; the mannequin for light work.
+
 ## 0.40.2 — 2026-12-05 — no front sheet beside the other facings, on a character's own 3D model too
 
 - **charpipe.py: each facing from its renders and the turnaround alone** *(feedback)*: the front walk's first sheet is no longer given

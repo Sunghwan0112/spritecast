@@ -356,9 +356,22 @@ view - it shows WHO, not the view; a person's `design` is drawn to the mannequin
   each picture at a size of its own: `cut` prints it when a facing is more than 3 % off), and makes the south-east facing's first frame
   `"height"` px tall.
 - `out/walk-<facing>.png` - every facing on one cell size, with `"anchor"` in `creature.json`: the point of the cell that is the
-  ground under the figure (where the game puts its position) - and `out/stand-<facing>.png`, the walk's frame in which the feet pass
-  each other (the narrowest, measured on the mannequin): what stands still between walks. `"mirror": true` flips west, north-west
-  and south-west from their pairs instead of drawing them.
+  ground under the figure (where the game puts its position: the 3D ground under the mannequin's middle, a few px ABOVE the soles -
+  `"sole"` in character.json is the soles' row, measure a height or a face to it) - and `out/pause-<facing>.png` (it was
+  `stand-<facing>.png`), the walk's frame in which the feet pass each other: a foot is up in it. For a real standing pose add the
+  action `"stand": {"between": ["idle", "idle"], "frames": 3, "words": "standing still, relaxed, both feet on the ground, arms at the
+  sides"}` (~$0.07 a facing; `"idle_from"` names another): its middle frame, laid on the walk's cell by the anchors, is the idle -
+  `out/idle-<facing>.png` - made again on every export (bodyedit.py lists each, and lays a walk's every-frame change of shape on it too).
+  `"mirror": true` flips west, north-west and south-west from their pairs instead of drawing them.
+- What `cut` evens out on a person's walk, and prints: frames drawn SHORT-LEGGED or off the ground (the image model draws a frame or two
+  of a facing - mostly its first - 5-9 % shorter, the head as big; or its soles well above the others': she floats as she walks) have
+  the legs under the skirt's hem stretched back to the median height of the facing and its mirror, and are put down on the ground;
+  each facing is brought to the mannequin's height measured from the CROWN (bunny ears or a hat left out - measured to their tips a side
+  view, both ears in a row, came out shrunk); and the heads are scaled about a neck UNDER THE CHIN (face landmarks - `pip install
+  mediapipe` - 1.3 or newer, Python 3.13 too; a facing whose face is not seen takes the chin's height from the others). Without mediapipe the neck is
+  measured from the crown as before, and a tall hat can put it in the face: the face over it grown, the jaw under it only widened.
+- White on the figure's edge - white fur, lace, a white collar against the paper - is kept: what the AI cut-out sees as the figure, joined
+  to it, comes back where the white key took it for paper.
 - `step` is `[across, down]` px of a whole step on the picture: measured on the east facing as a side view's is, and turned for each
   facing on the ground seen 30° from above (south-east `[86.9, 43.4]`: 2:1, as an isometric ground). `preview` walks every facing over
   dotted ground.

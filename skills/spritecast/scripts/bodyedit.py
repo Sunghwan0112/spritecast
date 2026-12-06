@@ -3,12 +3,14 @@ leaned (a parallelogram); a polygon made smaller or bigger about its middle; red
 head); and, apart from the shape, white left over erased - a magic click on it, or a polygon. The rest is left as it is and joined to it: a box made shorter brings everything over it down with it, the feet staying where they
 stood; a box narrowed eases back to the rest's width at its edges; a polygon's change fades out round it.
 
-    python bodyedit.py MON.json [--port 8798] [--no-open]      a page on 127.0.0.1: each action's frames (creature.py's out/<name>.png),
+    python bodyedit.py MON.json [--port 8798] [--no-open]      a page on 127.0.0.1: each action's frames (creature.py's out/<name>.png;
+                                                                 seen from above each facing's walk and its standing picture, idle-<facing>),
                                                                  every change shown at once; beside the frame, any move's frame on the same
                                                                  ground; the two moves played one into the other, close up; every move as
                                                                  they join; how far each carries the character across (out/moves.json)
 
-Nothing drawn is lost: the cut strip is kept (out/<name>-cut.png) and the changes are a list (out/<name>-edits.json), laid on it again each time -
+A change of shape made on a facing's walk for every frame is laid on that facing's standing picture too (creature.py's export, which a save
+runs; "idle": false on the change keeps it off). Nothing drawn is lost: the cut strip is kept (out/<name>-cut.png) and the changes are a list (out/<name>-edits.json), laid on it again each time -
 `creature.py cut` lays them on its new cut too. Undo takes the last one off.
 
 The page is on THIS machine (127.0.0.1): from another computer, forward the port (ssh -L 8798:127.0.0.1:8798 ...)."""

@@ -172,6 +172,12 @@ def load(path):
             if a_.get('hold', True) not in (True, False, 'back') and not (isinstance(a_.get('hold'), dict) and a_['hold'].get('kind') in ('pistol', 'watergun', 'sword', 'umbrella')): sys.exit(f'spec: action "{n_}" - "hold" is "back" (the sword slung across the back, both hands free: '
                                                                             'a ladder) or false (nothing held); left out, the sword is in the hand')
     s['actions'] = acts
+    if not s.get('above') and 'stand' in acts:          # (a side view's standing picture is out/stand.png - an action of that name would write over it)
+        sys.exit('spec: action "stand" - seen from the side the standing picture is already the design cut out (out/stand.png); name the action otherwise')
+    s['idle_from'] = s.get('idle_from', 'stand')
+    if s.get('above') and s.get('person') and s['idle_from'] not in acts:
+        print(f'NOTE: no "{s["idle_from"]}" action - the idle will be the walk paused mid-step (a foot up). For a standing pose (~$0.07 a facing): '
+              '"actions": {"stand": {"between": ["idle", "idle"], "frames": 3, "words": "standing still, relaxed, both feet on the ground, arms at the sides"}}')
     # SEATED (a person seen from above: "sit": true, or charpipe.py's seat options {...}) - the mannequin bent into sitting in every facing (charpipe.py sit,
     # free), drawn over (`sit`, PAID) and put on a prop's seat by seat.py, as a character made over its own 3D model is
     if s.get('sit'):
@@ -806,8 +812,8 @@ def key(im, ai=None):
     """what of a picture is the figure. The paper's white joined to the picture's edge is not (so a spray of drops, a wisp of mist, a scattering of leaves all
     stay - an AI cut-out alone drops such loose pieces); and the paper SHUT IN between its limbs is not either - told from white clothes and pale coats by the AI
     cut-out (BiRefNet, as for a character's frames): paper is the white where IT sees no figure. A herbalist stood with a white panel between her legs, a stag walked
-    with one between its forelegs, while this was the white key alone. `ai`: () → the AI cut-out of `im` (kept from an earlier `cut`: ai_mask), asked for
-    whenever any near-white is shut in. SPRITECAST_KEY=white: only white as pure as the paper is taken
+    with one between its forelegs, while this was the white key alone. And the AI's figure joined to it is kept: white fur or lace on the figure's edge,
+    which the white key took for paper. `ai`: () → the AI cut-out of `im` (kept from an earlier `cut`: ai_mask). SPRITECAST_KEY=white: only white as pure as the paper is taken
     for paper. With no onnxruntime it stops (CL.NO_ORT), as a character's frames do: it fell back on the white key by itself and nobody knew."""
     m = CL.white_key(im); x = np.asarray(im.convert('RGB')).astype(int)
     if os.environ.get('SPRITECAST_KEY') == 'white':
@@ -815,8 +821,18 @@ def key(im, ai=None):
         return m & ~big[hl]
     if not CL._have_ort(): sys.exit(CL.NO_ORT.format(py=sys.executable))
     paper = (x.min(2) > 232) & (x.max(2) - x.min(2) < 18); hl, hn = ndimage.label(m & paper)                  # (paper is white_key's own near-white: m & paper is
-    if not hn: return m                                                                                       # exactly the white shut in)
-    A = ai() if ai else CL.ai_key(im)
+    A = ai() if ai else CL.ai_key(im)                                                                         # exactly the white shut in)
+    if hn: m = _paper_off(m, x, paper, A)
+    # WHITE ON THE FIGURE'S EDGE (fur, lace, a white collar - the user: "white ears and the chest's fur cut, see-through"): the white key takes near-white
+    # joined to the picture's edge for paper, and a white plush ear or a fur neckline drawn against the paper IS joined to it. What the AI sees as the figure
+    # (its 1 px soft rim left to the white key) comes back - only where it joins the figure the white key found, so a loose speck the AI imagines does not
+    A2 = ndimage.binary_fill_holes(A) & ~ndimage.binary_dilation(~A, iterations=1); lab, n = ndimage.label(m | A2)
+    if n: keep = ndimage.maximum(m, lab, np.arange(1, n + 1)) > 0; A2 = A2 & np.concatenate([[False], keep])[lab]
+    return m | A2
+
+
+def _paper_off(m, x, paper, A):
+    """key()'s paper shut in between the limbs taken off: the white where the AI cut-out `A` sees no figure, and what is left of it at a gap's edge"""
     hl, hn = ndimage.label(m & paper & ~ndimage.binary_dilation(A, iterations=3)); big = np.bincount(hl.ravel()) >= 12; big[0] = False; m = m & ~big[hl]
     # WHAT IS LEFT OF THE PAPER AT A GAP'S EDGE (the user: "white pixels left on the new guard and the woman" - 14 and 37 of them, between the legs and by an
     # arm): the patches under 12 px, and the rim the 3 px of grace round the AI's figure kept. Near-white that the AI sees no figure in and that touches what is
@@ -1278,7 +1294,7 @@ def head_dy(gm, m, P):
 
 
 def cut_grid(s, d):
-    """FREE: every facing drawn cut again -> out/walk-<facing>.png (a side view's pixel art: out/walk.png), out/stand-<facing>.png, out/creature.json"""
+    """FREE: every facing drawn cut again -> out/walk-<facing>.png (a side view's pixel art: out/walk.png), out/pause-<facing>.png, out/creature.json"""
     info = json.loads((d / 'walk-guide.json').read_text()); check_guide(s, info, 'the guides', drawing=False)
     got = [x for x in s['drawn'] if all(drawn_path(s, d, x, g).exists() for g in range(sheets_of(info, x)))]
     if not got: return print('cut: no facing drawn yet - `walk`')
@@ -1289,10 +1305,13 @@ def cut_grid(s, d):
     if low: print(f'cut: {", ".join(low)} - a frame under {s["redo_below"]} overlap with the mannequin: LOOK at them; `walk --only {",".join(low)} --again` (PAID) draws them anew')
 
 
-NECK = 0.16                                   # (charpipe.py's "neck": the share of the figure's height its head and neck take - CL.rescale_head scales the head about it)
+NECK = 0.16                                   # (charpipe.py's "neck": the share of the figure's height its head and neck take - CL.rescale_head scales the head about it
+#  when no chin is found)
+CHIN = {}                                     # {facing: soles-to-chin over crown-to-soles} of the walk just cut (CL.chin_shares): the neck under the chin in a frame
+#                                               whose face is not seen - a back, a profile (cut_above sets it; empty without mediapipe)
 
 
-def even_heads(frames, k=None):
+def even_heads(frames, k=None, chin=None):
     """A PERSON'S HEADS TO ONE SIZE over a walk (CL.steady, as charpipe.py's `finish` evens a drawn character's): the image model draws each frame's head
     a little bigger or smaller (the guard from above: his head 8 % apart between frames - the user: "the head changes size too"). `k`: each frame's
     scale still to come (a row brought to the facing's size) - the heads are measured as they will be, the correction laid on the frames as they are.
@@ -1300,9 +1319,16 @@ def even_heads(frames, k=None):
     px, CL.PX = CL.PX, 1.0
     try:
         tmp = [f.resize((round(f.width * c), round(f.height * c)), Image.LANCZOS) if c != 1.0 else f for f, c in zip(frames, k or [1.0] * len(frames))]
-        _, hk = CL.steady(tmp, NECK)
-        return [CL.rescale_head(f, c, NECK) if abs(c - 1) >= 0.004 else f for f, c in zip(frames, hk)], hk
+        _, hk = CL.steady(tmp, NECK, chin)
+        return [CL.rescale_head(f, c, NECK, chin=chin) if abs(c - 1) >= 0.004 else f for f, c in zip(frames, hk)], hk
     finally: CL.PX = px
+
+
+def crown_height(m):
+    """a figure's height from its CROWN to its soles (CL._figure: what stands up off the head - bunny ears, a hat - left out). Each facing is brought to
+    the mannequin's height by it: measured to the ears' tips, a facing whose ears stood taller (a side view: both ears in a row) came out shrunk - the
+    facings 8 % apart in height (the user: "the head looks bigger from the side")"""
+    t, H = CL._figure(np.dstack([np.zeros(m.shape + (3,)), m * 255.0])); return H
 
 
 def cut_above(s, d, info, got):
@@ -1321,7 +1347,7 @@ def cut_above(s, d, info, got):
             w = Image.new('RGBA', (cw + 2 * P, ch + 2 * P), (0, 0, 0, 0)); w.paste(cut_out(c, m), (P + dx, P + dy)); fs[j] = w
             m2 = np.asarray(w)[P:P + ch, P:P + cw, 3] > 128; iou[j] = round(float((m2 & gm).sum() / max(1, (m2 | gm).sum())), 2); gms[j] = gm
             if s['sword']: hc.append(held_cover(np.asarray(guide.crop((cx, cy, cx + cw, cy + ch))), m2, max(2, round(0.012 * np.ptp(np.nonzero(gm.any(1))[0])))))
-            hs[j] = np.ptp(np.nonzero(m.any(1))[0]); gh[j] = np.ptp(np.nonzero(gm.any(1))[0])
+            hs[j] = crown_height(m); gh[j] = np.ptp(np.nonzero(gm.any(1))[0])
         ratio[x] = float(np.median(hs) / np.median(gh)); out[x] = [(f, (gx + P, gy + P)) for f in fs]; OVER[x] = iou
         # EACH ROW OF THE SHEET BROUGHT TO THE FACING'S SIZE: the image model draws one row a little larger than the other - the guard's second row 7 %
         # taller, his head jumping 10 px up mid-walk while his feet kept to the mannequin's (the user: "the legs go lower and higher")
@@ -1330,14 +1356,18 @@ def cut_above(s, d, info, got):
         #  four it rescaled a whole facing for nothing: a review, 2026-11-29)
         rall = float(np.median([hs[i] / gh[i] for i in range(n)]))
         rowk[x] = [rall / rr[row[i]] if len(rr) > 1 and abs(rall / rr[row[i]] - 1) > 0.02 else 1.0 for i in range(n)]
-        if s['person']:
-            fs, hk = even_heads(fs, rowk[x]); out[x] = [(f, (gx + P, gy + P)) for f in fs]
-            if max(hk) - min(hk) > 0.02: print(f'  {x}: heads evened - each made {[round(float(c), 2) for c in hk]} times as big')
         print(f'  {x}: moved {mv} px (across: the head over the mannequin\'s; down: the nearer foot on its); {ratio[x]:.2f}x the mannequin\'s height'
               + (f'; rows drawn {", ".join(f"{v / rall:.2f}" for _, v in sorted(rr.items()))}x that - each brought to it' if any(k != 1.0 for k in rowk[x]) else ''))
         low_overlap(s, x, iou, f'`walk --only {x} --again`')
         if hc: say_held(x, hc, f'`walk --only {x} --again`')
         GMS[x] = gms
+    if s['person']:
+        # THE NECK UNDER THE CHIN in every facing (CL.chin_shares - one whose face is not seen takes the chin's height from the others), then each walk's heads to one size
+        CHIN.clear(); CHIN.update(CL.chin_shares({x: [f for f, _ in fl] for x, fl in out.items()}))
+        if CHIN: print('  the neck under the chin: soles-to-chin ' + ', '.join(f'{x} {v:.3f}' for x, v in CHIN.items()) + ' of the height')
+        for x in out:
+            fs, hk = even_heads([f for f, _ in out[x]], rowk[x], CHIN.get(x)); out[x] = [(f, (gx + P, gy + P)) for f in fs]
+            if max(hk) - min(hk) > 0.02: print(f'  {x}: heads evened - each made {[round(float(c), 2) for c in hk]} times as big')
     if s['person'] and len(out) > 1: heads_over_facings(s, d, info, out, GMS)
     R = float(np.median(list(ratio.values()))); h0 = (lambda b: b[3] - b[1])(out[got[0]][0][0].getbbox()) * R / ratio[got[0]] * rowk[got[0]][0]; G = s['height'] / h0          # (its row's size in too: the first frame IS `height`)
     drift = {x: round(R / r, 3) for x, r in ratio.items() if abs(R / r - 1) > 0.03}
@@ -1458,9 +1488,42 @@ def cut_pixel(s, d, info, got, name='walk'):
     return res | {'_scale': info['q'] * ref}
 
 
+LEG_HEM = 0.58          # legs_to_height: from the figure's top (ears and all) down this share it is moved whole; under it, it is stretched
+LEG_SHORT = 0.024       # a frame this share of the facing's height short has its legs stretched (~10 px of 420)
+LEG_FLOAT = 0.06        # a frame whose soles are this share above the facing's usual ground is put down on it (~25 px of 420)
+
+
+def legs_to_height(s, L):
+    """WALK FRAMES DRAWN SHORT-LEGGED (the user: "why do the legs suddenly get short walking sideways" - "the diagonal left has long legs, the right
+    short"): the image model drew a frame or two of a facing - mostly its first - 5-9 % shorter, the head as big, only the legs short, and sometimes
+    off the ground (two of a Santa girl's east frames 45 px up: she floated as she walked). Each frame against the median height of its facing and
+    its mirror facing: one LEG_SHORT shorter has its legs - under LEG_HEM of it, the skirt's hem - stretched back to it, the head and body as drawn;
+    one whose soles are LEG_FLOAT above the facing's usual ground is put down on it first. `L`: {facing: [(figure cut to its box, anchor x, y)]}, changed in place"""
+    pair = dict(CP.PAIR) if s['above'] else {}; said = []
+    def rows(c):          # (the figure's own top and soles: a faint speck far off - alpha under 40 - is not its height)
+        ys = np.nonzero((np.asarray(c)[..., 3] > 40).any(1))[0]; return (int(ys[0]), int(ys[-1])) if len(ys) else (0, c.height - 1)
+    R = {x: [rows(c) for c, _, _ in fl] for x, fl in L.items()}
+    for x, fl in L.items():
+        hs = [b - t for t, b in R[x]]; pool = float(np.median(hs + [b - t for t, b in R.get(pair.get(x), [])]))
+        lows = [b - ay for (_, b), (_, _, ay) in zip(R[x], fl)]; ground = float(np.median(lows)); log = []
+        for i, ((c, ax, ay), (t, b)) in enumerate(zip(fl, R[x])):
+            h = b - t; low = b - ay; g = ground if low < ground - LEG_FLOAT * pool else low; T = max(h, pool)
+            if T - h < LEG_SHORT * pool and g == low: continue
+            T = int(round(T)); hem = t + LEG_HEM * h; b2 = t + T; H2 = c.height + (T - h)
+            a = np.asarray(c).astype(float); pre = a.copy(); pre[..., :3] *= pre[..., 3:4] / 255; y = np.arange(H2, dtype=float)
+            src = np.where(y < hem, y, np.where(y <= b2, hem + (y - hem) * (b - hem) / max(1.0, b2 - hem), b + (y - b2)))
+            yy, xx = np.meshgrid(src, np.arange(c.width, dtype=float), indexing='ij')
+            out = np.stack([ndimage.map_coordinates(pre[..., k], [yy, xx], order=1, mode='constant') for k in range(4)], -1)
+            al = out[..., 3:4]; out[..., :3] = np.where(al > 0, out[..., :3] * 255 / np.maximum(al, 1e-6), 0)
+            fl[i] = (Image.fromarray(out.clip(0, 255).astype(np.uint8)), ax, b2 - g)
+            log.append(f'{i + 1}: {h}->{T} px' + (f', put down {round(g - low)} px' if g != low else ''))
+        if log: said.append(f'{x} ({"; ".join(log)})')
+    if said: print('  legs drawn short or off the ground, stretched to the facing\'s height under the hem: ' + ', '.join(said))
+
+
 def assemble(s, d, info, fr):
     """the cut frames of every facing on ONE cell size, the ground under the figure at one point of it ("anchor"): out/walk-<facing>.png (the side view's pixel art:
-    out/walk.png), a facing flipped from its pair where the spec says "mirror"; the frame the walk stands still in, out/stand-<facing>.png (stand.png); each
+    out/walk.png), a facing flipped from its pair where the spec says "mirror"; the frame the walk stands still in, out/pause-<facing>.png (stand.png); each
     facing's step - how far ONE whole step carries it on the picture, across and down - in out/creature.json"""
     n = s['frames']; scale = fr.pop('_scale'); R_ = fr.pop('_ratio', None); L = {}
     # (what an action or the seated views drawn from above are sized by: game px a px of the mannequin's renders, and how much bigger than the bald
@@ -1471,6 +1534,7 @@ def assemble(s, d, info, fr):
         for img, (ax, ay), t in fl:
             if t != 1.0: img = img.resize((max(1, round(img.width * t)), max(1, round(img.height * t))), Image.LANCZOS); ax, ay = ax * t, ay * t
             b = img.getbbox(); L[x].append((img.crop(b), ax - b[0], ay - b[1]))
+    if s['person']: legs_to_height(s, L)
     half = max(max(ax, c.width - ax) for v in L.values() for c, ax, _ in v); up = max(ay for v in L.values() for _, _, ay in v)
     dn = max(c.height - ay for v in L.values() for c, _, ay in v); cw, ch = int(np.ceil(2 * half)) + 4, int(np.ceil(up + dn)) + 4; A = (cw / 2, up + 2)
     tag = (lambda x: f'-{x}') if s['above'] else (lambda x: '')
@@ -1486,7 +1550,10 @@ def assemble(s, d, info, fr):
         note(d, f'walk{tag(x)}', {'cell': [cw, ch], 'n': n, 'align': 'anchor', 'anchor': [round(A[0], 1), round(A[1], 1)], 'step': st if s['above'] else st[0], 'overlap': OVER.get(src, []),
                                  **({'flipped_from': src} if src != x else {}), **({'pixel': s['pixel']} if s['pixel'] else {}), 'render_scale': rs})
         c, ax, ay = fl[info['stand']]; one = Image.new('RGBA', (cw, ch), (0, 0, 0, 0)); one.alpha_composite(c, (round(A[0] - ax), round(A[1] - ay)))
-        one.save(d / f'out/stand{tag(x)}.png', optimize=True); note(d, f'stand{tag(x)}', {'size': [cw, ch], 'align': 'anchor', 'anchor': [round(A[0], 1), round(A[1], 1)],
+        # (seen from above: out/pause-<facing>.png - the walk paused, a foot up; it was stand-<facing>.png, and an action named "stand" - the
+        #  standing still drawn, which game_json makes the idle from - wrote its strips under that same name)
+        pz = f'pause-{x}' if s['above'] else 'stand'
+        one.save(d / f'out/{pz}.png', optimize=True); note(d, pz, {'size': [cw, ch], 'align': 'anchor', 'anchor': [round(A[0], 1), round(A[1], 1)],
                                                                                         'render_scale': rs[info['stand']], 'from_frame': info['stand']})
         print(f'cut: {d / f"out/walk{tag(x)}.png"}  cell {cw}x{ch}, {n} frames, one whole step carries it {st} px' + (f' (flipped from {src})' if src != x else ''))
 
@@ -2633,7 +2700,7 @@ def action_above(s, d, root, args, name):
     print(f'action: ${spent:.2f} spent'); cut_action_above(s, d, name); game_json(s, d)
 
 
-def even_heads_move(frames, arms, gms, k):
+def even_heads_move(frames, arms, gms, k, chin=None):
     """even_heads for a move, only where the head can be measured: a frame whose mannequin holds an arm up by its head (a guard's stance, a punch, a
     fist by the face - the guide's red or blue in the top fifth of the figure) keeps its head as drawn - measured there, the fist was taken for more
     head and the head made 0.9 times as big; with the arms taken out instead, the head lost its sides and came out 1.25. At most 8 % either way"""
@@ -2641,9 +2708,9 @@ def even_heads_move(frames, arms, gms, k):
     for am, gm in zip(arms, gms):
         ys = np.nonzero(gm.any(1))[0]; P = (am.shape[0] - gm.shape[0]) // 2; top = P + ys[0]; band = am[max(0, top - 4):top + round(0.2 * np.ptp(ys))]
         near.append(bool(band.any()))
-    fs, hk = even_heads(frames, k)
+    fs, hk = even_heads(frames, k, chin)
     hk = [1.0 if nr else float(np.clip(c, 0.92, 1.08)) for c, nr in zip(hk, near)]
-    return [CL.rescale_head(f, c, NECK) if abs(c - 1) >= 0.004 else f for f, c in zip(frames, hk)], hk
+    return [CL.rescale_head(f, c, NECK, chin=chin) if abs(c - 1) >= 0.004 else f for f, c in zip(frames, hk)], hk
 
 
 def cut_action_above(s, d, name):
@@ -2656,7 +2723,7 @@ def cut_action_above(s, d, name):
     got = [x for x in s['drawn'] if all(act_drawn(d, name, x, g).exists() for g in range(len(SH)))]
     if not got: return print(f'cut: action "{name}" - no facing drawn yet (`action {name}`)')
     front = design_facing(s) if design_facing(s) in got else got[0]; got = [front] + [x for x in got if x != front]
-    out, T, OV, gms_ = {}, {}, {}, {}
+    out, T, OV, gms_, ARMS = {}, {}, {}, {}, {}
     for x in got:
         fs, t, ov, gms, hc, arms = [None] * n, [None] * n, [None] * n, [None] * n, [], [None] * n
         for gi, idx in enumerate(SH):
@@ -2674,12 +2741,15 @@ def cut_action_above(s, d, name):
                 rr.append(np.ptp(mys) / max(1, np.ptp(gys)))
             r = float(np.median(rr))          # (this picture's own size against the mannequin in it - each sheet its own)
             for j in idx: t[j] = M * R / (r * ka)
-        if s['person']:
-            fs, hk = even_heads_move(fs, arms, gms, [v / t[0] for v in t])
-            if max(hk) - min(hk) > 0.02: print(f'  {name} {x}: heads evened - each made {[round(float(c), 2) for c in hk]} times as big')
-        out[x] = [(f, (gx + P, gy + P)) for f in fs]; T[x] = t; OV[x] = ov; gms_[x] = gms
+        out[x] = [(f, (gx + P, gy + P)) for f in fs]; T[x] = t; OV[x] = ov; gms_[x] = gms; ARMS[x] = arms
         low_overlap(s, f'{name} {x}', ov, f'`action {name} --only {x} --again`')
         if hc: say_held(f'{name} {x}', hc, f'`action {name} --only {x} --again`')
+    if s['person']:
+        # the neck under the chin, the chin's height measured on THIS move's frames (a walk's soles are lower mid-stride than a standing pose's)
+        CHIN.clear(); CHIN.update(CL.chin_shares({x: [f for f, _ in fl] for x, fl in out.items()}))
+        for x in out:
+            fs, hk = even_heads_move([f for f, _ in out[x]], ARMS[x], gms_[x], [v / T[x][0] for v in T[x]], CHIN.get(x)); out[x] = [(f, (gx + P, gy + P)) for f in fs]
+            if max(hk) - min(hk) > 0.02: print(f'  {name} {x}: heads evened - each made {[round(float(c), 2) for c in hk]} times as big')
     if s['person'] and len(out) > 1: heads_over_facings(s, d, info, out, gms_)
     tk = a_.get('take')          # ("take": [k, ...] - only those of the drawn frames kept, in that order)
     keep = [int(i) for i in tk if 0 <= int(i) < n] if tk else list(range(n))
@@ -2938,8 +3008,8 @@ def heads_over_facings(s, d, info, out_frames, guides):
     """A PERSON'S HEAD ONE SIZE IN EVERY FACING (charpipe.py's even_heads, on the mannequin): each facing's head against the mannequin's in the same
     frames (the square root of the area in the band under the crown, heights matched - hair makes it more than the bald mannequin's in every facing
     alike), brought to the facings' middle, at most 10 %. -> {facing: factor} applied"""
-    def area(m):
-        ys = np.nonzero(m.any(1))[0]; t, H = ys[0], ys[-1] - ys[0]; return m[t:t + int(0.13 * H)].sum(), H
+    def area(m):          # (from the crown - CL._figure leaves out what stands up off the head: bunny ears, a hat's crown - as the bald mannequin has none)
+        t, H = CL._figure(np.dstack([np.zeros(m.shape + (3,)), m * 255.0])); return m[t:t + int(0.13 * H)].sum(), H
     r = {}
     for x, fl in out_frames.items():
         v = []
@@ -2948,9 +3018,35 @@ def heads_over_facings(s, d, info, out_frames, guides):
         r[x] = float(np.median(v))
     if len(r) < 2: return {}
     mid = float(np.median(list(r.values()))); fix = {x: float(np.clip(mid / v, 0.9, 1.1)) for x, v in r.items() if abs(mid / v - 1) > 0.02}
-    for x, c in fix.items(): out_frames[x] = [(CL.rescale_head(f, c, NECK), a_) for f, a_ in out_frames[x]]
+    for x, c in fix.items(): out_frames[x] = [(CL.rescale_head(f, c, NECK, chin=CHIN.get(x)), a_) for f, a_ in out_frames[x]]
     if fix: print('  heads to one size over the facings: ' + ', '.join(f'{x} x{c:.2f}' for x, c in fix.items()))
     return fix
+
+
+def idle_from_action(s, o, meta):
+    """THE STANDING STILL, DRAWN (seen from above): the walk's paused frame has a foot up - the user: "the standing pose is not used when she stands".
+    With an action named as the spec's "idle_from" (default "stand": both feet down, arms at the sides - `"actions": {"stand": {"between": ["idle",
+    "idle"], "frames": 3, "words": "standing still, relaxed, both feet on the ground, arms at the sides"}}`), its middle frame is laid on the walk's
+    cell by the anchors -> out/idle-<facing>.png, the idle (and its shadow) in character.json. Made again on every export, so bodyedit.py's save (which
+    runs this) no longer drops it. bodyedit.py lists each as a move of its own ("idle-<facing>", its changes in out/idle-<facing>-edits.json); and a
+    change of shape made on the facing's walk for every frame (a box, a polygon, the whole size - not an erasing, which is a frame's own) is laid on
+    its standing picture too, unless the change says "idle": false"""
+    import bodyedit as BE
+    name = s.get('idle_from', 'stand'); a = (meta.get('actions') or {}).get(name)
+    if not a or 'frame' not in meta: return
+    W, H = meta['frame']; ax, ay = meta['anchor']; w, h = a['frame']; sx, sy = a['anchor']; mid = a['frames'] // 2
+    dx, dy = round(ax * W - sx * w), round(ay * H - sy * h); done = []
+    for x, f in a['strips'].items():
+        c = Image.open(o / f).convert('RGBA').crop((mid * w, 0, (mid + 1) * w, h)); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); im.paste(c, (dx, dy), c)
+        if (o / f'walk-{x}-edits.json').exists():
+            for op in BE.load_ops(o.parent, f'walk-{x}'):
+                if op.get('frame', 'all') == 'all' and not op.get('erase') and op.get('idle', True): im = BE.apply_op(im, op, ay * H, None, ax * W)
+        im.save(o / f'idle-{x}.png', optimize=True); note(o.parent, f'idle-{x}', {'cell': [W, H], 'n': 1, 'align': 'anchor', 'anchor': [round(ax * W, 1), round(ay * H, 1)]})
+        (o / f'idle-{x}-cut.png').unlink(missing_ok=True); BE.apply_edits(o.parent, f'idle-{x}')
+        meta.setdefault('idle', {})[x] = f'idle-{x}.png'; done.append(x)
+        sh = (a.get('shadows') or {}).get(x)
+        if sh: e = dict(sh[min(mid, len(sh) - 1)]); e['offset'] = [e['offset'][0] + dx, e['offset'][1] + dy]; meta['shadows'].setdefault('idle', {})[x] = e
+    if done: print(f'  idle: the "{name}" action\'s frame {mid + 1} in {len(done)} facings (out/idle-<facing>.png) - standing, both feet down')
 
 
 def game_json(s, d):
@@ -2979,7 +3075,7 @@ def game_json(s, d):
     if s['above']:
         fits = {}
         for x in s['dirs']:
-            w, st = j.get(f'walk-{x}'), j.get(f'stand-{x}')
+            w, st = j.get(f'walk-{x}'), j.get(f'pause-{x}')
             if not (w and (o / f'walk-{x}.png').exists()): continue
             src = w.get('flipped_from'); fit = fits.setdefault(src or x, shadow_fit(d, src or x))          # (the light is the world's: a facing flipped from its
             # pair casts its flipped drawing the same way on the picture as its pair does)
@@ -2988,9 +3084,9 @@ def game_json(s, d):
             # own 3D shadow it gets the same big-sun shadow as its pair, where the cast one was a different kind - a review, 2026-11-29)
             sh = shadows(Image.open(o / f'walk-{x}.png').convert('RGBA'), w['cell'], w['anchor'], w['n'], fit, f'walk-{x}', rr)
             if sh: meta['shadows']['walk'][x] = sh
-            if st and (o / f'stand-{x}.png').exists():
+            if st and (o / f'pause-{x}.png').exists():
                 ri = None if st.get('render_scale') is None else rens(x, [st.get('from_frame', 0)], [st['render_scale']])
-                meta['idle'] = {**meta.get('idle', {}), x: f'stand-{x}.png'}; sh = shadows(Image.open(o / f'stand-{x}.png').convert('RGBA'), st['size'], st['anchor'], 1, fit, f'idle-{x}', ri)
+                meta['idle'] = {**meta.get('idle', {}), x: f'pause-{x}.png'}; sh = shadows(Image.open(o / f'pause-{x}.png').convert('RGBA'), st['size'], st['anchor'], 1, fit, f'idle-{x}', ri)
                 if sh: meta['shadows']['idle'][x] = sh[0]
         # EACH ACTION IN EVERY FACING (cut_action_above), on a cell of its own, the mannequin's 3D shadow under each frame as under the walk's
         for name in s['actions']:
@@ -3012,6 +3108,7 @@ def game_json(s, d):
                 sh = shadows(im, a['cell'], a['anchor'], len(pl_), fit, f'{name}-{x}', rr)
                 if sh: v['shadows'][x] = sh
             if v['strips']: meta.setdefault('actions', {})[name] = v
+        idle_from_action(s, o, meta)
         # THE SEATED VIEWS (cut_sit): one frame a facing at the walk's scale, in a box of their own, the seat's point on each - put that on the chair's seat
         # (charpipe.py's "sit", so export.py packs it); under each the seated mannequin's 3D shadow
         sits = [x for x in s['dirs'] if (d / f'frames/sit-{x}.png').exists()]
@@ -3095,6 +3192,12 @@ def game_json(s, d):
                                             fire=[{'frame': k_, 'at': [round(fr[0] - p[0] - pl, 1), round(p[1] + pt, 1)]} for k_, p in fire])}
             meta.setdefault('actions', {})[name] = v
     if 'walk' not in meta and not meta.get('actions'): return
+    # "SOLE": the row of the soles, a share of the frame's height (the standing picture's lowest painted row + 3 px, from the front if there is one). "anchor"
+    # is the 3D ground under the mannequin's middle - a few px ABOVE the soles; a face or a height measured to the anchor came out ~10 % off
+    idle = meta.get('idle') or {}; f_ = idle.get('south') or next(iter(idle.values()), None)
+    if f_ and 'frame' in meta and (o / f_).exists():
+        ys = np.nonzero((np.asarray(Image.open(o / f_).convert('RGBA'))[..., 3] > 100).any(1))[0]
+        if len(ys): meta['sole'] = round(min(ys[-1] + 3, meta['frame'][1]) / meta['frame'][1], 4)
     for f in (o / 'shadows').glob('*.png'):
         if f'shadows/{f.name}' not in shp: f.unlink()          # (the shadows of an earlier cut that this one has no frame for)
     (o / 'character.json').write_text(json.dumps(meta, indent=1))
