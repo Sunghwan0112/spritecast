@@ -10,7 +10,7 @@ a weapon and attack needs. It is also the way for a photoreal character, or when
 
 ![an illustration → 3D → drawn frames → an 8-facing walk](../../docs/character.png)
 
-![The same student both ways: on the mannequin (top) the skirt and her build drift a little between facings; over her Tripo model (bottom) every facing follows one body](../../docs/mannequin-vs-tripo.gif)
+![The same student both ways: in an iso view the mannequin (top) is richer but less even - the skirt and her build shift between facings and the figure can jitter frame to frame; over her Tripo model (bottom) every facing and frame follows one body](../../docs/mannequin-vs-tripo.gif)
 
 Give it one illustration of a character (facing front, standing straight, no pose) and you get a walk in 8 facings (8 frames each) and 8 standing views, in that
 illustration's look. The motion comes from 3D ([why](../../README.md#why-it-works)):

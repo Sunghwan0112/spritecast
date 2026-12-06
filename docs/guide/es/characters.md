@@ -10,7 +10,7 @@ arma y atacar. También es el camino para un personaje fotorrealista, o cuando i
 
 ![una ilustración → 3D → fotogramas dibujados → una caminata en 8 orientaciones](../../../docs/character.es.png)
 
-![La misma estudiante de las dos maneras: sobre el maniquí (arriba) la falda y la complexión varían un poco entre orientaciones; sobre su modelo de Tripo (abajo) todas siguen un mismo cuerpo](../../../docs/mannequin-vs-tripo.gif)
+![La misma estudiante de las dos maneras: en vista isométrica el maniquí (arriba) es más vistoso pero menos uniforme: la falda y la complexión cambian entre orientaciones y la figura puede dar saltitos entre fotogramas; sobre su modelo de Tripo (abajo) todas las orientaciones y fotogramas siguen un mismo cuerpo](../../../docs/mannequin-vs-tripo.gif)
 
 Dale una ilustración de un personaje (de frente, erguido, sin pose) y obtienes una caminata en 8 orientaciones (8 fotogramas cada una) y 8 vistas en reposo, con el aspecto de esa
 ilustración. El movimiento sale del 3D ([por qué](../../../README.es.md#por-qué-funciona)):

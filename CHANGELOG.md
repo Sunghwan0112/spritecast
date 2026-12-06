@@ -14,9 +14,9 @@ Changes made because of a report or a request are marked *(feedback)*.
   is taken from the walk as it is now, so a change on that frame - a head, a box - shows standing too.
 - **`bodyedit.py`**: lists a head change ("head (headedit.py)"); keep its page closed while headedit's is open - a save there writes the list
   it loaded.
-- **README and the guide**: the same university student made both ways - on the mannequin (about $0.75: the skirt and her build drift a
-  little from facing to facing) and over her own Tripo 3D model (about $3: one body in every facing and frame), and the Tripo path in four
-  pictures.
+- **README and the guide**: the same university student made both ways in an iso view - on the mannequin (about $0.75: richer, but less
+  even - the skirt and her build shift between facings, the figure can jitter frame to frame) and over her own Tripo 3D model (about $3: one
+  body in every facing and frame), and the Tripo path in four pictures.
 
 ## 0.42.2 — 2026-12-06 — no hole by a profile's eye; heads evened to the 3D model by at most 5 %
 

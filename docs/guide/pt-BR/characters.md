@@ -10,7 +10,7 @@ atacar. Também é o caminho para uma personagem fotorrealista, ou quando precis
 
 ![uma ilustração → 3D → frames desenhados → uma caminhada em 8 direções](../../../docs/character.pt-BR.png)
 
-![A mesma estudante dos dois jeitos: no manequim (em cima) a saia e o corpo variam um pouco entre direções; sobre o modelo do Tripo (embaixo) todas seguem um só corpo](../../../docs/mannequin-vs-tripo.gif)
+![A mesma estudante dos dois jeitos: em vista isométrica o manequim (em cima) é mais vistoso mas menos uniforme: a saia e o corpo mudam entre direções e a figura pode dar trancos entre frames; sobre o modelo do Tripo (embaixo) todas as direções e frames seguem um só corpo](../../../docs/mannequin-vs-tripo.gif)
 
 Dê a ele uma ilustração de um personagem (de frente, em pé e reto, sem pose) e você recebe uma caminhada em 8 direções (8 frames cada) e 8 poses paradas, no visual
 dessa ilustração. O movimento vem do 3D ([por quê](../../../README.pt-BR.md#por-que-funciona)):
