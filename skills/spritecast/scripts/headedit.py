@@ -13,7 +13,9 @@ Save writes "head_fit" ({facing: {"walk": c, "idle": c}}) and "neck_offsets" ({f
 "band": k}}, px at the frames' own size) into the spec and runs `charpipe.py headfit` (free): the prefit frames with them laid on, packed
 into out/. A facing flipped or mixed from its pair (`mirror`, `mix`) takes the whole `finish` instead.
 
-creature.py's characters are not read here: their heads are evened inside `cut` (a box over the head in bodyedit.py makes one bigger).
+A character drawn on the mannequin (creature.py, seen from above) is read too: its walks as they are now, the heads saved as changes of
+bodyedit.py's (out/walk-<facing>-edits.json - creature.py's `cut` lays them on again), the strip and the export made again; its standing picture is
+one of the walk's frames and takes that frame's head (the standing slider has nothing to set there).
 The page is on THIS machine (127.0.0.1): from another computer, forward the port (ssh -L 8797:127.0.0.1:8797 ...)."""
 import argparse, base64, io, json, subprocess, sys, webbrowser, http.server
 from pathlib import Path
@@ -106,6 +108,92 @@ class Character:
         return {'ok': r.returncode == 0, 'log': log[-12:], 'head_fit': s.get('head_fit', {}), 'neck_offsets': s.get('neck_offsets', {})}
 
 
+class CreatureCharacter(Character):
+    """A CHARACTER DRAWN ON THE MANNEQUIN (creature.py, seen from above): each facing's walk as it is now (out/walk-<facing>.png with what
+    bodyedit.py changed laid on, this page's own heads left off), the neck line under the chin found in each frame (else at its facing's
+    soles-to-chin share, CL.chin_shares). Save writes the heads as changes of bodyedit.py's ("head": c, "neck_y": the row), a frame each, into
+    out/walk-<facing>-edits.json - so creature.py's next `cut` lays them on again as it lays the rest - and makes the strip and the export again.
+    The standing picture is one of the walk's frames (out/pause-<facing>.png, `from_frame`): it takes that frame's head"""
+    NECK = 0.16
+
+    def __init__(self, spec):
+        import bodyedit as BE
+        self.BE = BE; self.spec = spec; self.s = json.loads(spec.read_text()); self.d = spec.parent / self.s['name']; self.o = self.d / 'out'
+        self.meta = json.loads((self.o / 'creature.json').read_text()); self.cache = {}; self.raw = {}
+        self.n = int(next((v['n'] for k, v in self.meta.items() if k.startswith('walk-') and isinstance(v, dict) and 'n' in v), 8)); self._share = None
+
+    def facings(self):
+        return [x for x in DIRS if isinstance(self.meta.get(f'walk-{x}'), dict) and (self.o / f'walk-{x}.png').exists()]
+
+    def ops(self, x):
+        return self.BE.load_ops(self.d, f'walk-{x}')
+
+    def frames(self, x):
+        """the facing's walk frames, every change but this page's heads laid on"""
+        m = self.meta[f'walk-{x}']; w, h = m['cell']; st = self.BE.strip_of(self.d, f'walk-{x}', [op for op in self.ops(x) if not op.get('head')])
+        return [st.crop((k * w, 0, (k + 1) * w, h)) for k in range(m['n'])]
+
+    def share(self):
+        if self._share is None: self._share = CL.chin_shares({x: self.frames(x) for x in self.facings()})
+        return self._share
+
+    def facing(self, x):
+        if x in self.cache: return self.cache[x]
+        ims = {f'walk-{x}-{k}': f for k, f in enumerate(self.frames(x))}
+        boxes = [im.getbbox() for im in ims.values() if im.getbbox()]
+        x0, y0, x1, y1 = min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
+        Hf = y1 - y0; pad = int(0.22 * Hf); side = int(0.12 * Hf); W0, H0 = next(iter(ims.values())).size
+        box = (max(0, x0 - side), max(0, y0 - pad), min(W0, x1 + side), min(H0, y1 + int(0.03 * Hf)))
+        q = VIEW / (box[3] - box[1]); out = []; found = []
+        for k, im in ims.items():
+            t, H = figure(im); yn = float(CL.neck_row(im, self.NECK, self.share().get(x))); found.append(yn)
+            c0, c1, xc = head_cols(im, t, H, yn)
+            c = im.crop(box); c = c.resize((max(1, round(c.width * q)), VIEW), Image.LANCZOS); bx, by = box[0], box[1]
+            out.append({'key': k, 'kind': 'walk', 'frame': int(k.rsplit('-', 1)[1]), 'img': png64(c), 'w': c.width, 'h': c.height, 't': (t - by) * q, 'H': H * q,
+                        'yn': (yn - by) * q, 'c0': (c0 - bx) * q, 'c1': (c1 - bx) * q, 'xc': (xc - bx) * q, 'sole': ((im.getbbox() or box)[3] - by) * q})
+        self.raw[x] = found; r = {'facing': x, 'q': q, 'frames': out}; self.cache[x] = r; return r
+
+    def saved(self):
+        """what this page saved before, read back from the changes: ({facing: {"walk": c, "idle": c}}, {facing: neck offsets})"""
+        fit, no = {}, {}
+        for x in self.facings():
+            hs = [op for op in self.ops(x) if op.get('head')]
+            if not hs: continue
+            fit[x] = {'walk': float(hs[0]['head']), 'idle': float(hs[0]['head'])}; w = [0.0] * self.n
+            for op in hs:
+                if isinstance(op.get('frame'), int) and op['frame'] < self.n: w[op['frame']] = float(op.get('dy', 0))
+            no[x] = {'all': float(hs[0].get('all', 0)), 'walk': w, 'idle': 0, 'band': float(hs[0].get('band', 1))}
+        return fit, no
+
+    def save(self, fit, offsets):
+        import shutil
+        log = []
+        for x in self.facings():
+            f = fit.get(x) or {}; c = float(f.get('walk', 1) if isinstance(f, dict) else f); o = offsets.get(x) or {}
+            ops = [op for op in self.ops(x) if not op.get('head')]
+            if abs(c - 1) >= 0.004:
+                if x not in self.raw: self.facing(x)
+                a = float(o.get('all', 0)); band = float(o.get('band', 1)); wl = list(o.get('walk') or [])
+                for k, yn in enumerate(self.raw[x]):
+                    dy = float(wl[k]) if k < len(wl) and wl[k] is not None else 0.0
+                    ops.append({'frame': k, 'head': round(c, 3), 'neck_y': round(yn + a + dy, 1), 'found': round(yn, 1), 'all': a, 'dy': dy, 'band': band})
+            name = f'walk-{x}'
+            if ops == self.ops(x): continue
+            cut = self.o / f'{name}-cut.png'
+            if not cut.exists(): shutil.copy(self.o / f'{name}.png', cut)          # (the cut kept, once, before anything is laid on it - as bodyedit.py's save)
+            if ops or (self.o / f'{name}-edits.json').exists(): self.BE.save_ops(self.d, name, ops)
+            self.BE.strip_of(self.d, name, ops).save(self.o / f'{name}.png', optimize=True); log.append(f'headfit: {name} ' + (f'head x{c:.2f}' if abs(c - 1) >= 0.004 else 'head as drawn'))
+        try:          # (the export made again: the standing pictures from their walk frames, character.json, the shadows)
+            import contextlib, io as io_, creature as CR
+            with contextlib.redirect_stdout(io_.StringIO()):
+                S, D, _ = CR.load(str(self.spec)); CR.game_json(S, D)
+            log.append(f'headfit: {self.o} - the export (character.json) made again')
+        except BaseException as e:
+            return {'ok': False, 'log': log + [f'Error: the export NOT made again ({e}) - run creature.py cut'], **dict(zip(('head_fit', 'neck_offsets'), self.saved()))}
+        self.cache.clear(); self._share = None
+        hf, no = self.saved(); return {'ok': True, 'log': log or ['headfit: nothing changed'], 'head_fit': hf, 'neck_offsets': no}
+
+
 def reference(out):
     """another character's finished set: each facing's standing picture and walk frames, cut to their figures (the page sets them at our height)"""
     j = json.loads((out / 'character.json').read_text()); W, H = j['frame']; r = {}
@@ -132,9 +220,10 @@ def serve(ch, ref, port, open_):
             p = self.path.split('?')[0]
             if p in ('/', '/index.html'): return self.send(PAGE.read_bytes(), 'text/html; charset=utf-8')
             if p == '/api/state':
-                s = json.loads(ch.spec.read_text())
-                return self.send(json.dumps({'name': ch.s['name'], 'facings': ch.facings(), 'frames': ch.n, 'head_fit': s.get('head_fit', {}),
-                                             'neck_offsets': s.get('neck_offsets', {}), 'band': 0.06, 'ref': bool(refd), 'fps': 8}))
+                if isinstance(ch, CreatureCharacter): hf, no = ch.saved()
+                else: s = json.loads(ch.spec.read_text()); hf, no = s.get('head_fit', {}), s.get('neck_offsets', {})
+                return self.send(json.dumps({'name': ch.s['name'], 'facings': ch.facings(), 'frames': ch.n, 'head_fit': hf, 'creature': isinstance(ch, CreatureCharacter),
+                                             'neck_offsets': no, 'band': 0.06, 'ref': bool(refd), 'fps': 8}))
             if p == '/api/facing':
                 x = self.path.split('f=', 1)[-1]
                 if x not in DIRS: return self.send(json.dumps({'error': 'no such facing'}))
@@ -160,6 +249,11 @@ if __name__ == '__main__':
         dd = sp.parent if sp.name == 'out' else sp; cands = [f for f in dd.parent.glob('*.json') if json.loads(f.read_text()).get('name') == dd.name]
         if not cands: sys.exit(f'headedit: no spec for {dd} in {dd.parent}')
         sp = cands[0]
-    if 'design' not in json.loads(sp.read_text()) and not (sp.parent / json.loads(sp.read_text())['name'] / 'frames/prefit').exists():
-        sys.exit('headedit: this reads charpipe.py characters (creature.py evens its heads inside `cut`; bodyedit.py makes one bigger by hand)')
-    serve(Character(sp), Path(a.ref).resolve() if a.ref else None, a.port, not a.no_open)
+    sj = json.loads(sp.read_text()); dd = sp.parent / sj['name']
+    if (dd / 'out/creature.json').exists() and not (dd / 'frames/prefit').exists():          # drawn on the mannequin (creature.py)
+        if sj.get('view') != 'above':
+            sys.exit('headedit: a mannequin character seen from the side - its heads are set in bodyedit.py (a box over the head); this page reads facings seen from above')
+        ch = CreatureCharacter(sp)
+    elif 'design' in sj or (dd / 'frames/prefit').exists(): ch = Character(sp)
+    else: sys.exit('headedit: no frames yet - `charpipe.py finish` (over a 3D model) or `creature.py cut` (on the mannequin) first')
+    serve(ch, Path(a.ref).resolve() if a.ref else None, a.port, not a.no_open)

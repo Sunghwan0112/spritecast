@@ -10,6 +10,8 @@ a weapon and attack needs. It is also the way for a photoreal character, or when
 
 ![an illustration → 3D → drawn frames → an 8-facing walk](../../docs/character.png)
 
+![The same student both ways: on the mannequin (top) the skirt and her build drift a little between facings; over her Tripo model (bottom) every facing follows one body](../../docs/mannequin-vs-tripo.gif)
+
 Give it one illustration of a character (facing front, standing straight, no pose) and you get a walk in 8 facings (8 frames each) and 8 standing views, in that
 illustration's look. The motion comes from 3D ([why](../../README.md#why-it-works)):
 1. A turnaround is drawn from the illustration.
@@ -331,4 +333,4 @@ again by itself; a picture drawn again since it was painted keeps its painting a
 
 **Pixel sprites** have an editor of their own, pixel by pixel - see [Pixel art](pixel-art.md#pixel-art-arcade-size).
 
-**The head's size, facing by facing** (a character with its own 3D model): the head is sized automatically, but bunny ears, a hat, a headband or long hair can be taken for head - a head too big or too small, or the neck line in the face. Then use `$PYTHON skills/spritecast/scripts/headedit.py <spec>.json [--ref other/out]` opens a page with each facing's standing view and its 8 walk frames, each with its neck line - under the chin the face check finds, or at the facing's chin height where no face shows. Set the walk's and the standing head's size, move the neck line for the whole facing or drag one frame's, and watch the walk play beside a reference character. Saving writes `head_fit` and `neck_offsets` into the spec and packs the strips again (free). `"even_heads": false` leaves the heads as drawn instead of sizing them to the 3D model's first.
+**The head's size, facing by facing** (a character with its own 3D model): the head is sized automatically, but bunny ears, a hat, a headband or long hair can be taken for head - a head too big or too small, or the neck line in the face. Then use `$PYTHON skills/spritecast/scripts/headedit.py <spec>.json [--ref other/out]` opens a page with each facing's standing view and its 8 walk frames, each with its neck line - under the chin the face check finds, or at the facing's chin height where no face shows. Set the walk's and the standing head's size, move the neck line for the whole facing or drag one frame's, and watch the walk play beside a reference character. Saving writes `head_fit` and `neck_offsets` into the spec and packs the strips again (free). A person drawn on the mannequin seen from above (`creature.py`) opens in the same page: its walk frames as they are now, the heads saved as `bodyedit.py` changes so the next `cut` keeps them; the standing picture is one of the walk's frames and takes its head. Close `bodyedit.py`'s page first. `"even_heads": false` leaves the heads as drawn instead of sizing them to the 3D model's first.

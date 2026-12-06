@@ -91,7 +91,17 @@ def apply_scale(fr, op, ax, ay):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def apply_head(fr, op):
+    """THE HEAD made `head` times as big about its neck line `neck_y` (a row of the frame), tapering to 1 over `band` x 0.06 of the figure's
+    height under it - charlib.rescale_head, as charpipe.py's head_fit; written by headedit.py for a character drawn on the mannequin"""
+    import charlib as CL
+    c = float(op.get('head', 1))
+    if abs(c - 1) < 1e-3: return fr
+    return CL.rescale_head(fr, c, 0.16, band=0.06 * float(op.get('band', 1)), neck_y=float(op['neck_y']) if op.get('neck_y') is not None else None)
+
+
 def apply_op(fr, op, ay, arms=None, ax=None):
+    if op.get('head'): return apply_head(fr, op)
     if op.get('scale'): return apply_scale(fr, op, fr.width / 2 if ax is None else ax, ay)
     if op.get('erase'): return apply_erase(fr, op)
     if op.get('poly'): return apply_poly(fr, op)
@@ -243,8 +253,8 @@ def shift_op(op, dy, dx=0):
     """a change moved down by dy px - every y it has: a box's rows, a polygon's corners, an eraser's stroke, a magic click, protect boxes
     (an erasing change has no rows of its own: reading them stopped the page loading)"""
     o = dict(op)
-    for k in ('y0', 'y1', 'y'):
-        if k in o: o[k] = o[k] + dy
+    for k in ('y0', 'y1', 'y', 'neck_y', 'found'):
+        if k in o and o[k] is not None: o[k] = o[k] + dy
     for k in ('x0', 'x1', 'x'):          # (and right by dx: more room at the sides)
         if k in o: o[k] = o[k] + dx
     for k in ('poly', 'pts'):
@@ -261,7 +271,7 @@ def save_ops(d, name, ops):
 def scaled_op(op, k):
     """an edit's points and lengths, in px of a strip `k` times as big (out/<move>-hi.png)"""
     q = dict(op)
-    for key in ('y0', 'y1', 'x0', 'x1', 'x', 'y', 'r', 'feather'):
+    for key in ('y0', 'y1', 'x0', 'x1', 'x', 'y', 'r', 'feather', 'neck_y', 'found', 'all', 'dy'):
         if q.get(key) is not None and not isinstance(q[key], str): q[key] = q[key] * k
     for key in ('poly', 'pts'):
         if q.get(key): q[key] = [[x_ * k, y_ * k] for x_, y_ in q[key]]

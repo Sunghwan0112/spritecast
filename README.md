@@ -38,6 +38,10 @@ every frame is the same person, and she actually walks.
 
 <p align="center"><img src="docs/body-types.gif" alt="Fifteen mannequins of different builds, each walking beside the character drawn over it, to scale: a toddler, a chibi schoolgirl, a dwarf mechanic, a grandmother, a café owner, a K-pop idol, a jazz singer, a grandfather, an athlete, a chef, a male idol, a model in a gown, a personal trainer, a model in a long coat and a giant bouncer" width="100%"><br><b>20 body types.</b> Each character is drawn over its own mannequin's walk - say <i>"a stout innkeeper"</i> or <i>"a dwarf blacksmith"</i> and the build carries into every frame.</p>
 
+<p align="center"><img src="docs/mannequin-vs-tripo.gif" alt="A cute university student walking seen from above in four diagonal facings, twice: on top drawn on the mannequin, below drawn over a Tripo 3D model of her" width="100%"><br><b>On the mannequin, or with Tripo.</b> Both walk in 8 facings seen from above. On the mannequin (top, about $0.75) each facing is drawn on its own, so the skirt's length and her build drift a little from facing to facing; over a Tripo 3D model of her (bottom, about $3) every facing and frame follows one body. For a main character, take the Tripo path.</p>
+
+<p align="center"><img src="docs/tripo-process.png" alt="The Tripo path in four steps: her design, her Tripo 3D model, its walk rendered at the game's camera, and the frame drawn over it" width="80%"><br>With Tripo: the design → her 3D model → its walk at the game's camera → drawn over it.</p>
+
 | | |
 |---|---|
 | ![walking in 8 facings](docs/character-walk.gif) | ![running, jumping and slashing with an umbrella](docs/actions.gif) |
@@ -86,7 +90,7 @@ You just talk to Claude; these are what it runs for you. All run on your compute
 | | |
 |---|---|
 | `bodyedit.py` | **Your animation desk.** Every move played into the next: cut, copy and reorder frames, fix a head, toggle each effect frame by frame. |
-| `headedit.py` | **Size the head by eye.** Bunny ears, a hat, a headband or long hair taken for head - a head too big or too small, the neck in the face? Fix it here. Facing by facing, walk and standing apart: each frame's neck line under its chin, dragged where it is off; the walk plays beside another character. |
+| `headedit.py` | **Size the head by eye.** Bunny ears, a hat, a headband or long hair taken for head - a head too big or too small, the neck in the face? Fix it here. Facing by facing, walk and standing apart: each frame's neck line under its chin, dragged where it is off; the walk plays beside another character. Works on a mannequin-drawn character seen from above too. |
 | `pixeledit.py` | **A pixel editor over every frame.** Pick up a face from one frame, paste it on the next, nudge it, place it. |
 | `lightedit.py` | **Drag a lamp, watch the shadow follow.** Baked from the 3D model. |
 | `touchup.py` · `propedit.py` | **Paint the last touches**; click where a gun's muzzle is. |

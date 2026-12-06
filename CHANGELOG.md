@@ -3,6 +3,21 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.43.0 — 2026-12-06 — headedit.py on a character drawn on the mannequin; the mannequin and Tripo side by side
+
+- **`headedit.py`** *(feedback)*: a person drawn on the mannequin seen from above (`creature.py`) opens in the same page - its walks as they
+  are now, the neck line under the chin found in each frame, the walk beside another character (`--ref`, a Tripo-made one's `out/`). The heads
+  are saved as `bodyedit.py` changes, one a frame (`{"frame": k, "head": c, "neck_y": row, "band": k}` in `out/walk-<facing>-edits.json`), so
+  the next `cut` keeps them; the strip and the export are made again. A mannequin student's side views came out with heads ~13 % bigger than the rest.
+- **`creature.py`**: seen from above, a re-cut walk had the changes made by hand in `bodyedit.py` left off (the side view and the actions
+  had them laid on again) - now laid on as everywhere else. And the standing picture (`out/pause-<facing>.png`, one of the walk's frames)
+  is taken from the walk as it is now, so a change on that frame - a head, a box - shows standing too.
+- **`bodyedit.py`**: lists a head change ("head (headedit.py)"); keep its page closed while headedit's is open - a save there writes the list
+  it loaded.
+- **README and the guide**: the same university student made both ways - on the mannequin (about $0.75: the skirt and her build drift a
+  little from facing to facing) and over her own Tripo 3D model (about $3: one body in every facing and frame), and the Tripo path in four
+  pictures.
+
 ## 0.42.2 — 2026-12-06 — no hole by a profile's eye; heads evened to the 3D model by at most 5 %
 
 - **`charlib.defringe`** *(feedback)*: at 1024 px the halo band is 6 px, and pale skin by the bridge of the nose with a dark eyelash just

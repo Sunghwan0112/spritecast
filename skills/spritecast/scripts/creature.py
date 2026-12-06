@@ -1549,6 +1549,8 @@ def assemble(s, d, info, fr):
         rs = [round(float((info['k'] if not s['pixel'] and 'k' in info else scale) * t_), 6) for _, _, t_ in fr[src]]          # (strip px a render px, frame by frame)
         note(d, f'walk{tag(x)}', {'cell': [cw, ch], 'n': n, 'align': 'anchor', 'anchor': [round(A[0], 1), round(A[1], 1)], 'step': st if s['above'] else st[0], 'overlap': OVER.get(src, []),
                                  **({'flipped_from': src} if src != x else {}), **({'pixel': s['pixel']} if s['pixel'] else {}), 'render_scale': rs})
+        import bodyedit as BE          # (the changes made by hand - bodyedit.py, headedit.py's heads - laid on the new cut again, as on every other move)
+        if BE.apply_edits(d, f'walk{tag(x)}'): print(f'  walk{tag(x)}: the changes made by hand (out/walk{tag(x)}-edits.json) laid on it again - out/walk{tag(x)}-cut.png is the cut without them')
         c, ax, ay = fl[info['stand']]; one = Image.new('RGBA', (cw, ch), (0, 0, 0, 0)); one.alpha_composite(c, (round(A[0] - ax), round(A[1] - ay)))
         # (seen from above: out/pause-<facing>.png - the walk paused, a foot up; it was stand-<facing>.png, and an action named "stand" - the
         #  standing still drawn, which game_json makes the idle from - wrote its strips under that same name)
@@ -3084,6 +3086,11 @@ def game_json(s, d):
             # own 3D shadow it gets the same big-sun shadow as its pair, where the cast one was a different kind - a review, 2026-11-29)
             sh = shadows(Image.open(o / f'walk-{x}.png').convert('RGBA'), w['cell'], w['anchor'], w['n'], fit, f'walk-{x}', rr)
             if sh: meta['shadows']['walk'][x] = sh
+            if st and st.get('from_frame') is not None and st.get('size') == w['cell'] and st.get('anchor') == w['anchor']:
+                # (the walk paused IS one of its frames: taken from the strip as it is now, so what was changed on that frame by hand - bodyedit.py,
+                #  headedit.py's head - shows standing too; cut from the frames before the changes, the standing head stayed the old size)
+                k_ = int(st['from_frame']); cw_, ch_ = w['cell']
+                Image.open(o / f'walk-{x}.png').convert('RGBA').crop((k_ * cw_, 0, (k_ + 1) * cw_, ch_)).save(o / f'pause-{x}.png', optimize=True)
             if st and (o / f'pause-{x}.png').exists():
                 ri = None if st.get('render_scale') is None else rens(x, [st.get('from_frame', 0)], [st['render_scale']])
                 meta['idle'] = {**meta.get('idle', {}), x: f'pause-{x}.png'}; sh = shadows(Image.open(o / f'pause-{x}.png').convert('RGBA'), st['size'], st['anchor'], 1, fit, f'idle-{x}', ri)

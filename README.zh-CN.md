@@ -38,6 +38,10 @@ claude plugin install spritecast@spritecast
 
 <p align="center"><img src="docs/body-types.gif" alt="十五个不同体型的人偶，各自和画在它上面的角色并排按真实比例行走：幼儿、Q 版女学生、矮人技师、奶奶、咖啡店老板、K-pop 偶像、爵士歌手、爷爷、运动员、厨师、男偶像、穿礼服的模特、私人教练、穿长大衣的模特、巨人保镖" width="100%"><br><b>20 种体型。</b> 每个角色都画在自己人偶的走路动作上。说一句 <i>"a stout innkeeper"</i> 或 <i>"a dwarf blacksmith"</i>，这副身材就会延续到每一帧。</p>
 
+<p align="center"><img src="docs/mannequin-vs-tripo.gif" alt="一个可爱的女大学生从上方看、朝四个斜向行走，两行：上面画在人体模型上，下面画在她的 Tripo 3D 模型上" width="100%"><br><b>用人体模型，或用 Tripo。</b>两种都能从上方看、朝 8 个方向行走。人体模型（上，约 $0.75）每个朝向分开画，裙子长度和体型在各朝向之间会有些差别；画在角色自己的 Tripo 3D 模型上（下，约 $3），所有朝向和帧都跟着同一个身体。主角这样常出现的角色，建议用 Tripo。</p>
+
+<p align="center"><img src="docs/tripo-process.png" alt="用 Tripo 的四步：设计图、Tripo 3D 模型、按游戏镜头渲染的行走、在上面画出的帧" width="80%"><br>用 Tripo 时：设计图 → 3D 模型 → 游戏镜头下的行走 → 在上面重画。</p>
+
 | | |
 |---|---|
 | ![8 个朝向的行走](docs/character-walk.gif) | ![拿着雨伞跑、跳和挥砍](docs/actions.gif) |
@@ -86,7 +90,7 @@ claude plugin install spritecast@spritecast
 | | |
 |---|---|
 | `bodyedit.py` | **你的动画台。** 所有动作连起来播放：剪切、复制、调整帧序，修头部，每种特效逐帧开关。 |
-| `headedit.py` | **用眼睛调头部大小。** 兔耳、帽子、发箍或长发被当成了头，头太大或太小、颈线落在脸上？在这里修。按朝向分别调行走和站立：每帧下巴下方显示颈线，偏了的帧直接拖动；在另一个角色旁边播放行走来对比。 |
+| `headedit.py` | **用眼睛调头部大小。** 兔耳、帽子、发箍或长发被当成了头，头太大或太小、颈线落在脸上？在这里修。按朝向分别调行走和站立：每帧下巴下方显示颈线，偏了的帧直接拖动；在另一个角色旁边播放行走来对比。用人体模型画的俯视角色也可以。 |
 | `pixeledit.py` | **覆盖每一帧的像素编辑器。** 从一帧拿起一张脸，贴到下一帧，微调，放好。 |
 | `lightedit.py` | **拖动灯，看阴影跟着走。** 由 3D 模型烘焙。 |
 | `touchup.py` · `propedit.py` | **画上最后几笔**；点一下枪口的位置。 |

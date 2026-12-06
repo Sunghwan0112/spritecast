@@ -38,6 +38,10 @@ cada fotograma es la misma persona, y de verdad camina.
 
 <p align="center"><img src="docs/body-types.gif" alt="Quince maniquíes de complexiones distintas, cada uno caminando junto al personaje dibujado encima, a escala: un niño pequeño, una colegiala chibi, un mecánico enano, una abuela, la dueña de un café, una idol de K-pop, una cantante de jazz, un abuelo, una atleta, un chef, un idol masculino, una modelo con vestido, un entrenador personal, un modelo con abrigo largo y un portero gigante" width="100%"><br><b>20 complexiones.</b> Cada personaje se dibuja sobre la caminata de su maniquí. Di <i>"a stout innkeeper"</i> o <i>"a dwarf blacksmith"</i> y la complexión se mantiene en cada fotograma.</p>
 
+<p align="center"><img src="docs/mannequin-vs-tripo.gif" alt="Una estudiante universitaria adorable caminando vista desde arriba en cuatro orientaciones diagonales, dos veces: arriba dibujada sobre el maniquí, abajo sobre un modelo 3D suyo hecho con Tripo" width="100%"><br><b>Sobre el maniquí, o con Tripo.</b> Las dos caminan en 8 orientaciones vistas desde arriba. Sobre el maniquí (arriba, unos $0.75) cada orientación se dibuja aparte, así que el largo de la falda y la complexión varían un poco de una a otra; sobre un modelo 3D suyo hecho con Tripo (abajo, unos $3) todas las orientaciones y fotogramas siguen un mismo cuerpo. Para un personaje principal, usa Tripo.</p>
+
+<p align="center"><img src="docs/tripo-process.png" alt="El camino con Tripo en cuatro pasos: su diseño, su modelo 3D de Tripo, el andar renderizado con la cámara del juego y el fotograma dibujado encima" width="80%"><br>Con Tripo: el diseño → su modelo 3D → el andar con la cámara del juego → dibujado encima.</p>
+
 | | |
 |---|---|
 | ![caminando en 8 orientaciones](docs/character-walk.gif) | ![corriendo, saltando y dando tajos con un paraguas](docs/actions.gif) |
@@ -86,7 +90,7 @@ Tú solo hablas con Claude; esto es lo que ejecuta por ti. Todo corre en tu orde
 | | |
 |---|---|
 | `bodyedit.py` | **Tu mesa de animación.** Cada movimiento enlazado con el siguiente: corta, copia y reordena fotogramas, arregla una cabeza, activa cada efecto fotograma a fotograma. |
-| `headedit.py` | **Ajusta la cabeza a ojo.** ¿Orejas de conejo, un sombrero, una diadema o el pelo largo tomados por cabeza, y la cabeza sale grande o pequeña, o el cuello en la cara? Arréglalo aquí. Orientación por orientación, caminar y de pie por separado: la línea del cuello bajo la barbilla en cada fotograma, arrastrada donde se desvía; el andar se reproduce junto a otro personaje. |
+| `headedit.py` | **Ajusta la cabeza a ojo.** ¿Orejas de conejo, un sombrero, una diadema o el pelo largo tomados por cabeza, y la cabeza sale grande o pequeña, o el cuello en la cara? Arréglalo aquí. Orientación por orientación, caminar y de pie por separado: la línea del cuello bajo la barbilla en cada fotograma, arrastrada donde se desvía; el andar se reproduce junto a otro personaje. También sirve para un personaje dibujado sobre el maniquí visto desde arriba. |
 | `pixeledit.py` | **Un editor de píxeles sobre cada fotograma.** Toma una cara de un fotograma, pégala en el siguiente, muévela, colócala. |
 | `lightedit.py` | **Arrastra una lámpara y la sombra la sigue.** Horneada desde el modelo 3D. |
 | `touchup.py` · `propedit.py` | **Pinta los últimos retoques**; haz clic donde está la boca del cañón de una pistola. |

@@ -617,5 +617,10 @@ Another build that also stands on straight legs does not need another mannequin 
 the creature's spec. In a character spec, `"mannequin": true` renders an animal as the grey figure with coloured legs and no tail,
 and `"fit": {"leg": .., "body": .., "nose_up": .., "nose_out": ..}` stretches it; `creature.py mannequin` writes both.
 
-`headedit.py` (a head's size and neck line per facing, frame by frame) reads charpipe.py's 3D-guided people only; here a box over the head
-in `bodyedit.py` makes one bigger or smaller.
+`headedit.py SPEC.json [--ref OTHER/out]` (a head's size and neck line per facing, frame by frame) reads a person drawn on the mannequin seen
+from above too: each facing's walk as it is now (bodyedit.py's changes laid on), the neck line under the chin found in each frame (else at the
+facing's soles-to-chin height), the walk playing beside another character - a Tripo-made one's out/ - at the same height. Save writes the heads as
+bodyedit.py changes, one a frame (`{"frame": k, "head": c, "neck_y": row, "band": k}` in out/walk-<facing>-edits.json, so `cut` lays them on again with
+the rest), makes the strip and the export again; out/pause-<facing>.png is the walk's own frame (`from_frame`), so it takes that frame's head.
+Close bodyedit.py's page while headedit.py's is open: a save there writes the list it loaded, without the heads set since. A side view: a box over
+the head in `bodyedit.py` makes one bigger or smaller.

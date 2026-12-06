@@ -51,7 +51,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     <div class="row"><button id="resetN" type="button">Necks as found</button><button id="reset" type="button">Facing as drawn</button></div>
     <label><input id="play" type="checkbox" checked> play the walk</label>
     <label><input id="lines" type="checkbox" checked> show neck lines</label>
-    <p class="hint">px are the frames' own (the size `finish` works at). Save writes "head_fit" and "neck_offsets" into the spec and runs `charpipe.py headfit` (free).</p>
+    <p class="hint" id="saveHint">px are the frames' own (the size `finish` works at). Save writes "head_fit" and "neck_offsets" into the spec and runs `charpipe.py headfit` (free).</p>
     <div id="msg" role="status"></div>
   </aside>
 </main>
@@ -178,6 +178,8 @@ new ResizeObserver(drawStage).observe($('stage'));
 setInterval(() => { if (F && $('play').checked) { tick++; drawStage(); } }, 1000 / 8);
 (async () => {
   ST = await (await fetch('/api/state')).json(); $('name').textContent = ST.name;
+  if (ST.creature) { $('s').disabled = true; $('s').title = 'the standing picture is a walk frame here'; }
+  if (ST.creature) $('saveHint').textContent = 'Drawn on the mannequin: px are the strip\'s own. Save writes the heads as bodyedit.py changes (out/walk-<facing>-edits.json - creature.py cut lays them on again) and makes the strip and the export again. The standing picture is one of the walk\'s frames: it takes that frame\'s head.';
   for (const [x, v] of Object.entries(ST.head_fit || {})) fit[x] = typeof v === 'number' ? { walk: v, idle: v } : { walk: v.walk ?? 1, idle: v.idle ?? 1 };
   for (const [x, v] of Object.entries(ST.neck_offsets || {})) off[x] = { all: v.all || 0, walk: Array.isArray(v.walk) ? v.walk.slice() : Array(ST.frames).fill(v.walk || 0), idle: v.idle || 0, band: v.band || 1 };
   if (ST.ref) REF = await (await fetch('/api/ref')).json();
