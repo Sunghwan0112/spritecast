@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![On top, GPT alone against SpriteCast: GPT's walk keeps the same leg in front, no shadow, one direction; SpriteCast's legs alternate, with a 3D shadow. Below, how SpriteCast works: a sentence describing a girl in a yellow raincoat, with her turnaround - front, side and back; a 3D mannequin walking; the girl drawn over it, then as a knight at Lv 5 and Lv 10 with the same walk; her fighting with a sword, a lightning dash and a pistol; walking in 8 directions with shadows; four chibi pixel-art characters; and the girl in a side-scrolling game, ready for Godot, Unity, Phaser and Aseprite](docs/hero.gif)
+![On top, GPT alone against SpriteCast: GPT's walk keeps the same leg in front, no shadow, one direction; SpriteCast's legs alternate, with a 3D shadow. Below, how SpriteCast works: a sentence describing a girl in a yellow raincoat, with her turnaround - front, side and back; a 3D mannequin walking; the girl drawn over it, then as a knight at Lv 5 and Lv 10 with the same walk; her fighting with a sword, a lightning dash and a pistol; a university student walking in 8 directions with shadows; four chibi pixel-art characters; and the girl in a side-scrolling game, ready for Godot, Unity, Phaser and Aseprite](docs/hero.gif)
 
 <p align="center"><i>Top left: GPT asked for a walk, as it came out. Everything else: SpriteCast's own output.</i></p>
 

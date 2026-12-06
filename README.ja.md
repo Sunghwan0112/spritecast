@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上: GPT だけ と SpriteCast の比較。GPT の歩きはいつも同じ足が前で、影なし、1方向だけ。SpriteCast は足が交互に出て、3Dの影がある。下: 黄色いレインコートの女の子を説明する一文とその前・横・後ろのターンアラウンド、歩く3Dマネキン、その上に描いた女の子と、同じ歩きのまま Lv 5・Lv 10 の騎士になった姿、剣・稲妻の突進・拳銃で戦う姿、影つきで8方向に歩く姿、ちびキャラのピクセルアート4人、そして Godot・Unity・Phaser・Aseprite に書き出せる横スクロールゲームの画面](docs/hero.ja.gif)
+![上: GPT だけ と SpriteCast の比較。GPT の歩きはいつも同じ足が前で、影なし、1方向だけ。SpriteCast は足が交互に出て、3Dの影がある。下: 黄色いレインコートの女の子を説明する一文とその前・横・後ろのターンアラウンド、歩く3Dマネキン、その上に描いた女の子と、同じ歩きのまま Lv 5・Lv 10 の騎士になった姿、剣・稲妻の突進・拳銃で戦う姿、影つきで8方向に歩く女子大生、ちびキャラのピクセルアート4人、そして Godot・Unity・Phaser・Aseprite に書き出せる横スクロールゲームの画面](docs/hero.ja.gif)
 
 <p align="center"><i>左上は GPT に歩きを頼んで出てきたそのまま。ほかはすべて SpriteCast が作ったものです。</i></p>
 
