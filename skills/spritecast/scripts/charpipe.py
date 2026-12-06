@@ -91,7 +91,10 @@ def load(path):
     if SIDE: s.setdefault('pitch', 0); s.setdefault('head_up', 0); s['facings'] = 'side'
     s.setdefault('floor', SIDE)          # "floor": a pose whose feet the clip sinks under the ground is lifted onto it (a side view shows the ground as one line)
     s.setdefault('white_shoes', False); os.environ['SPRITECAST_WHITE_SHOES'] = '1' if s.get('white_shoes') else '0'; s.setdefault('head_up', 24); s.setdefault('shoulder_up', 15); s.setdefault('shoulder_wide', 1.05); s.setdefault('pitch', 30); s.setdefault('frames', 8); s.setdefault('neck', 0.16)
-    s.setdefault('even_heads', True)          # false: the drawn heads are not evened to the 3D model's in `finish` (headedit.py sets them by hand)
+    s.setdefault('even_heads', True)          # false: the drawn heads are not evened to the 3D model's in `finish` (headedit.py sets them by hand);
+    # true: by at most EVEN_MAX; a number: by at most that share (0.15 - the old limit)
+    if s['even_heads'] is not True and s['even_heads'] is not False and not (isinstance(s['even_heads'], (int, float)) and 0 < s['even_heads'] <= 0.3):
+        sys.exit('spec: "even_heads" is true (each facing\'s head sized to the 3D model\'s by at most 5 %), false (left as drawn) or the most it may change, 0.01-0.3')
     global DIRS, FRONT
     s.setdefault('facings', 8)
     fc = {4: 'diagonal', '4': 'diagonal', 'diagonal': 'diagonal', 'diagonals': 'diagonal', 'cardinal': 'cardinal', 'cardinals': 'cardinal', 8: 8, '8': 8, 'side': 'side'}.get(s['facings'])
@@ -1452,11 +1455,16 @@ def finish_3d(s, d):
     pack(s, d, {'draw': False})
 
 
+EVEN_MAX = 0.05     # `even_heads`: a facing's head changed by at most 5 %. At 15 % a Tripo-guided woman's side views came out 13-15 % bigger
+                    # (the silhouette under the crown takes long hair and a headband for head) and looked too big - the user: "머리가 왜 크게 나오지?"
+
+
 def even_heads(s, d, report, what):
     """every facing's head the size of the 3D model's (steady evens them within a facing only): the facings are drawn one by one and
     came out up to ~10 % apart. Evening them to the front's was tried first - but the front was the big one (a face check said so).
     The drawn head against the 3D one by the silhouette under the crown (`head_vs_render`, ~ the square root of the head's size: hence
-    the square, measured again after each try), the head and the hair round it rescaled about the neck, at most 15 %"""
+    the square, measured again after each try), the head and the hair round it rescaled about the neck, at most EVEN_MAX (or the spec's number)"""
+    lim = EVEN_MAX if s['even_heads'] is True else float(s['even_heads'])
     n = s['frames'] if what == 'walk' else 1
     path = (lambda x, k, kind: d / f'{kind}/walk-{x}-{k}.png') if what == 'walk' else (lambda x, k, kind: d / f'{kind}/idle-{x}.png')
     dirs = [x for x in DIRS if x not in s['mirrored'] or (what == 'idle' and not SIDE)]          # (a side view's mirrored standing view: its pair's, flipped after)
@@ -1466,7 +1474,7 @@ def even_heads(s, d, report, what):
         frames = [Image.open(path(x, k, 'frames')).convert('RGBA') for k in range(n)]; c = 1.0
         for _ in range(3):
             now = float(np.median([CL.head_vs_render(CL.rescale_head(f, c, s['neck'], order=1) if c != 1 else f, path(x, k, 'render')) for k, f in enumerate(frames)]))
-            c = min(1.15, max(0.85, c / now ** 2))
+            c = min(1 + lim, max(1 - lim, c / now ** 2))
         if abs(c - 1) < 0.015: continue
         for k, f in enumerate(frames): CL.rescale_head(f, c, s['neck']).save(path(x, k, 'frames'))
         fix[x] = round(c, 3)

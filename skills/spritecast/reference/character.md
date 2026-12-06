@@ -79,7 +79,7 @@ Three OKs: `turnaround`, `3d` (= `model` + `rig` + `render`), `draw` (then `fini
 | `redo_below` | the overlap under which `finish` names a sheet for `redraw` (0.75). For people 0.8 was tried and was too high: of four outfits the frames that were really wrong scored 0.57-0.74, and the many at 0.75-0.79 looked fine walking - what the score can't see (a head growing and shrinking, ears the wrong way round) shows in `walk-all.mp4` |
 | `head_fit` | `{facing: factor}` or `{facing: {"walk": factor, "idle": factor}}`: the head rescaled about the neck by that much in `finish`, after the heads are sized to the 3D - written by `facecheck --apply` to match another character, by `headedit.py`, or by hand |
 | `neck_offsets` | `{facing: {"all": px, "walk": [px a frame] or px, "idle": px, "band": k}}`: the neck line `head_fit` scales about moved down (+) or up (-) from the one found under the chin, in px of the frames' own size; `band` times the taper under it (0.06 of the height). Written by `headedit.py` |
-| `even_heads` | `true` (default): `finish` sizes each facing's head to the 3D model's (within ±15 %) before `head_fit`; `false` leaves the heads as drawn and steadied |
+| `even_heads` | `true` (default): `finish` sizes each facing's head to the 3D model's (within ±5 %) before `head_fit`; a number is its own limit (0.15 the old one); `false` leaves the heads as drawn and steadied |
 
 ## Output (`<name>/out/`)
 `walk-<facing>.png` (a strip of `frames`), `idle-<facing>.png`, `shadows/walk-<facing>-<i>.png` and `shadows/idle-<facing>.png`
@@ -150,7 +150,8 @@ north-east, north, north-west, west, south-west.
 - **Heads sized to the 3D model in every facing** (`even_heads`): the facings are drawn one by one and came out up to ~15 % apart (an
   alien's side views). Sizing them to the front's was tried first - and the front was the big one (a face check showed it). Each
   facing's drawn head against its renders by the silhouette under the crown (`head_vs_render`, ~ the square root of the head's size, so
-  the correction is squared and measured again), rescaled about the neck, at most 15 %.
+  the correction is squared and measured again), rescaled about the neck, at most 5 % (it was 15 %: a woman's long hair and headband
+  read as head and her side views came out 13-15 % too big).
 - **Comparing two characters** (`facecheck`): hair fools any silhouette measure - one outfit's full waves read as a big head, and
   matching others to it made their fronts 12 % too big. Face landmarks (MediaPipe's Face Landmarker: forehead 10 to chin 152, over
   chin to the soles) don't see hair. Only fronts and three-quarters have a face to find; the backs and profiles are given the same

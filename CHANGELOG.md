@@ -3,6 +3,16 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.42.2 — 2026-12-06 — no hole by a profile's eye; heads evened to the 3D model by at most 5 %
+
+- **`charlib.defringe`** *(feedback)*: at 1024 px the halo band is 6 px, and pale skin by the bridge of the nose with a dark eyelash just
+  inside was unmixed as if it were the white halo round hair - a hole by the eye in a side view ("was the eye cut too?"). Where unmixing
+  would open a hole inside the figure in a warm colour (skin), that hole and the 2 px round it now stay as drawn; paper showing between
+  strands of hair is greyer and is still cut.
+- **`even_heads`** *(feedback)*: a facing's head is sized to the 3D model's by at most 5 % (was 15 %). The silhouette under the crown takes
+  long hair and a headband for head, and a Tripo-guided woman's side views came out 13-15 % bigger ("why does the head come out big?").
+  A number is its own limit (`"even_heads": 0.15` the old one); `false` still leaves the heads as drawn.
+
 ## 0.42.1 — 2026-12-05 — white plush on a coloured part kept at the cut-out
 
 - **`charlib.defringe`** *(feedback)*: the white plush rim of a red bunny ear (3-6 px at the frame's size) was made see-through as if it

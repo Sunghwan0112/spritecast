@@ -685,7 +685,7 @@ def clear_white(im, ren=None, min_area=None):
 
 
 def defringe(im, band=None, inner=None):
-    """the white halo round dark outlines (hair): edge pixels unmixed against the colour a few px inside - only where that colour is a dark grey or black"""
+    """the white halo round dark outlines (hair): edge pixels unmixed against the colour a few px inside - only where that colour is a dark grey or black, and never so as to open a hole inside the figure"""
     band, inner = band or round(3 * PX), inner or round(4 * PX)
     a = np.array(im.convert('RGBA')).astype(float); al = a[..., 3]; solid = al > 127
     d = ndimage.distance_transform_edt(solid); _, (iy, ix) = ndimage.distance_transform_edt(~(d >= inner), return_indices=True)
@@ -696,6 +696,15 @@ def defringe(im, band=None, inner=None):
     # plush rim, 3-6 px at the frame's size) mixed with that colour looked like the halo and was made see-through - the user: "토끼귀는 아직 좀 잘려있네"
     grey = (F.max(2) - F.min(2)) < 60
     use = solid & (d <= band) & (Lf < 150) & grey & (Lp > Lf + 6) & (resid < 16)
+    # a halo is on the outline: pale skin a few px in from it next to a dark eyelash (a profile's eye by the bridge of the nose, at 1024 px
+    # the band is 6 px) was taken for one and cut a hole by the eye - the user: "눈 근처도 잘라낸건가?". Where unmixing would open a hole
+    # inside the figure in a warm colour (skin: red over blue by 22 or more on average - paper showing between strands of hair is greyer, and
+    # stays cut), that hole and the 2 px round it stay as drawn
+    G = solid & ~(use & (al * k <= 127)); hole = ndimage.binary_fill_holes(G) & solid & ~G
+    if hole.any():
+        lab, n = ndimage.label(hole); warm = ndimage.mean(a[..., 0] - a[..., 2], lab, range(1, n + 1))
+        keep = np.isin(lab, 1 + np.nonzero(np.asarray(warm) >= 22)[0])
+        if keep.any(): use &= ~ndimage.binary_dilation(keep, np.ones((3, 3), bool), iterations=2)
     a[..., 3] = np.where(use, al * k, al); a[..., :3] = np.where(use[..., None], F, a[..., :3])
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
