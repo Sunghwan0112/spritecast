@@ -6,7 +6,7 @@
 
 Hay dos formas de hacer un andar: **sobre el maniquí 3D de SpriteCast** - sin hacer un modelo 3D del personaje, unos $0.75 por 8
 orientaciones ([abajo](#maniquí-un-andar-sobre-el-maniquí-3d-de-spritecast)) - o **con su propio modelo 3D** hecho con Tripo, unos $3: lo que necesita un personaje que va a llevar un
-arma y atacar. También es el camino para un personaje fotorrealista, o cuando importan la precisión y la inmersión: el mismo cuerpo, proporciones y ropa en cada orientación y fotograma, sin que la altura o la cara bailen entre fotogramas.
+arma y atacar. También es el camino para un personaje fotorrealista, o cuando importan la precisión y la inmersión: el mismo cuerpo, proporciones y ropa en cada orientación y fotograma, sin que la altura o la cara bailen entre fotogramas. Vista de lado, el maniquí rara vez tiene estos problemas, y hasta un personaje principal probablemente quedará bien; para una vista isométrica, usa Tripo.
 
 ![una ilustración → 3D → fotogramas dibujados → una caminata en 8 orientaciones](../../../docs/character.es.png)
 

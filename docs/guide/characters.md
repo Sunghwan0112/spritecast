@@ -6,7 +6,7 @@
 
 Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.75 for 8 facings
 ([below](#mannequin-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
-a weapon and attack needs. It is also the way for a photoreal character, or whenever accuracy and immersion matter: the same body, proportions and clothes in every facing and frame, and no height or face wobble between frames.
+a weapon and attack needs. It is also the way for a photoreal character, or whenever accuracy and immersion matter: the same body, proportions and clothes in every facing and frame, and no height or face wobble between frames. Seen from the side the mannequin rarely has these problems, and even a main character will most likely be fine on it; for an iso view, use Tripo.
 
 ![an illustration → 3D → drawn frames → an 8-facing walk](../../docs/character.png)
 

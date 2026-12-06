@@ -6,7 +6,7 @@
 
 Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, uns $0.75 por 8
 direções ([abaixo](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast)) - ou **com o próprio modelo 3D** feito no Tripo, uns $3: o que precisa uma personagem que vai segurar uma arma e
-atacar. Também é o caminho para uma personagem fotorrealista, ou quando precisão e imersão importam: o mesmo corpo, proporções e roupas em toda direção e frame, sem altura ou rosto oscilando entre frames.
+atacar. Também é o caminho para uma personagem fotorrealista, ou quando precisão e imersão importam: o mesmo corpo, proporções e roupas em toda direção e frame, sem altura ou rosto oscilando entre frames. Visto de lado, o manequim raramente tem esses problemas, e até um personagem principal provavelmente fica bem; para uma vista isométrica, use o Tripo.
 
 ![uma ilustração → 3D → frames desenhados → uma caminhada em 8 direções](../../../docs/character.pt-BR.png)
 

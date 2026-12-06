@@ -106,7 +106,8 @@ cannot see a body turned the wrong way inside a right outline (a back view with 
 animation is `creature.py` on the same mannequins (side view or from above), or `charpipe.py` over the character's own 3D model.
 
 ## The main character: on a mannequin or on its own 3D model - ask
-Both make a game's main character. **Offer the mannequin first** and say what each costs:
+Both make a game's main character. **From the side, offer the mannequin first; from above (an iso view), recommend its own 3D model** *(the user:
+"마네킹은 사이드 뷰에서 문제되는경우는 적다 … 아이소뷰는 TRIPO")* - and say what each costs:
 - **On a mannequin (`creature.py`, below)** - about $0.6 for the design and a walk in 8 facings (~$0.35 in 4; ~$0.75 from above, with its turnaround), ~$0.07-0.09 a sheet after; no Tripo.
   From the side: the walk, actions with a thing in the hand, effects and a shot's bullet, a level-up in other clothes on the same moves
   (the README's Rain Girl). From above: the walk in 8 or 4 facings, every action drawn in each facing, and the seated views for `seat.py`.
@@ -117,7 +118,9 @@ Both make a game's main character. **Offer the mannequin first** and say what ea
   accurate or more immersive** *(the user)*: on the mannequin the image model imagines the character's body anew in every frame - legs a
   frame shorter, a facing taller, the head a size off - and a photoreal look shows each of those; over the character's own model one body
   holds the build, the proportions and the clothes the same in every facing and frame, and its moves join without the height or the face
-  jumping. Keep the mannequin for light work: townspeople, monsters, pixel drafts, a quick look.
+  jumping. Those drifts show mostly from above, where each facing is drawn on its own: from the side the mannequin rarely has them, and a
+  main character is most likely fine on it. From above, the mannequin is for light work: townspeople, monsters, pixel drafts, a quick look
+  (and `headedit.py` evens its heads).
 
 ## A walking character (`charpipe.py`) - [reference/character.md](reference/character.md)
 **Ask first:**
