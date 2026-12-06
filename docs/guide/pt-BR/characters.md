@@ -6,7 +6,7 @@
 
 Há dois jeitos de fazer uma caminhada: **sobre o manequim 3D do SpriteCast** - sem fazer um modelo 3D da personagem, uns $0.75 por 8
 direções ([abaixo](#manequim-um-andar-sobre-o-manequim-3d-do-spritecast)) - ou **com o próprio modelo 3D** feito no Tripo, uns $3: o que precisa uma personagem que vai segurar uma arma e
-atacar.
+atacar. Também é o caminho para uma personagem fotorrealista, ou quando precisão e imersão importam: o mesmo corpo, proporções e roupas em toda direção e frame, sem altura ou rosto oscilando entre frames.
 
 ![uma ilustração → 3D → frames desenhados → uma caminhada em 8 direções](../../../docs/character.pt-BR.png)
 
@@ -330,3 +330,5 @@ Depois `touchup.py <spec>.json --apply` (as strips de um personagem são empacot
 de novo sozinho; uma imagem desenhada de novo depois de pintada guarda a pintura à parte em vez de aplicá-la num desenho diferente.
 
 **Sprites em pixel** têm um editor próprio, pixel a pixel - veja [Pixel art](pixel-art.md#pixel-art-tamanho-de-fliperama).
+
+**O tamanho da cabeça, direção por direção** (uma personagem com o próprio modelo 3D): `$PYTHON skills/spritecast/scripts/headedit.py <spec>.json [--ref outro/out]` abre uma página com a vista parada e os 8 frames da caminhada de cada direção, cada um com sua linha do pescoço - sob o queixo que a detecção de rosto encontra, ou na altura do queixo daquela direção onde o rosto não aparece. Ajuste o tamanho da cabeça andando e parada, mova a linha do pescoço da direção inteira ou arraste a de um frame, e veja a caminhada ao lado de uma personagem de referência. Salvar grava `head_fit` e `neck_offsets` na spec e empacota as tiras de novo (grátis). `"even_heads": false` deixa as cabeças como desenhadas em vez de igualá-las antes ao modelo 3D.

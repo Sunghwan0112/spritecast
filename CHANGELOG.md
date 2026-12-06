@@ -3,6 +3,14 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.42.1 — 2026-12-05 — white plush on a coloured part kept at the cut-out
+
+- **`charlib.defringe`** *(feedback)*: the white plush rim of a red bunny ear (3-6 px at the frame's size) was made see-through as if it
+  were the halo left by the background ("the bunny ears are still a bit cut"). The halo is now rounded off only where the inside next to
+  it is a dark grey or black (hair, an outline, a boot), so white fur and lace on a coloured part stay solid.
+- READMEs list `headedit.py`; the characters guide says when to make a character's own Tripo model (photoreal, more accurate, more
+  immersive) and how to size the head facing by facing.
+
 ## 0.42.0 — 2026-12-05 — a person's head size and neck line set by hand
 
 From the same Christmas outfit: the user saw the head come out too big and jump from frame to frame, and the neck line differ frame by

@@ -6,7 +6,7 @@
 
 Hay dos formas de hacer un andar: **sobre el maniquí 3D de SpriteCast** - sin hacer un modelo 3D del personaje, unos $0.75 por 8
 orientaciones ([abajo](#maniquí-un-andar-sobre-el-maniquí-3d-de-spritecast)) - o **con su propio modelo 3D** hecho con Tripo, unos $3: lo que necesita un personaje que va a llevar un
-arma y atacar.
+arma y atacar. También es el camino para un personaje fotorrealista, o cuando importan la precisión y la inmersión: el mismo cuerpo, proporciones y ropa en cada orientación y fotograma, sin que la altura o la cara bailen entre fotogramas.
 
 ![una ilustración → 3D → fotogramas dibujados → una caminata en 8 orientaciones](../../../docs/character.es.png)
 
@@ -332,3 +332,5 @@ Luego `touchup.py <spec>.json --apply` (las tiras de un personaje se vuelven a e
 solo; una imagen que se ha vuelto a dibujar después de pintarla guarda lo pintado aparte en lugar de aplicarlo sobre un dibujo distinto.
 
 **Los sprites en píxeles** tienen su propio editor, píxel a píxel: ver [Pixel art](pixel-art.md#pixel-art-tamaño-arcade).
+
+**El tamaño de la cabeza, orientación por orientación** (un personaje con su propio modelo 3D): `$PYTHON skills/spritecast/scripts/headedit.py <spec>.json [--ref otro/out]` abre una página con la vista de pie y los 8 fotogramas del andar de cada orientación, cada uno con su línea del cuello: bajo la barbilla que encuentra la detección de caras, o a la altura de la barbilla de esa orientación donde no se ve la cara. Ajusta el tamaño de la cabeza al caminar y de pie, mueve la línea del cuello de toda la orientación o arrastra la de un fotograma, y mira el andar junto a un personaje de referencia. Al guardar se escriben `head_fit` y `neck_offsets` en la spec y se vuelven a empaquetar las tiras (gratis). `"even_heads": false` deja las cabezas como se dibujaron en vez de igualarlas antes al modelo 3D.

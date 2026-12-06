@@ -685,14 +685,17 @@ def clear_white(im, ren=None, min_area=None):
 
 
 def defringe(im, band=None, inner=None):
-    """the white halo round dark outlines (hair): edge pixels unmixed against the colour a few px inside"""
+    """the white halo round dark outlines (hair): edge pixels unmixed against the colour a few px inside - only where that colour is a dark grey or black"""
     band, inner = band or round(3 * PX), inner or round(4 * PX)
     a = np.array(im.convert('RGBA')).astype(float); al = a[..., 3]; solid = al > 127
     d = ndimage.distance_transform_edt(solid); _, (iy, ix) = ndimage.distance_transform_edt(~(d >= inner), return_indices=True)
     F = a[iy, ix, :3]; lum = lambda c: c[..., 0] * 0.299 + c[..., 1] * 0.587 + c[..., 2] * 0.114
     Lp, Lf = lum(a[..., :3]), lum(F); k = np.clip((255 - Lp) / np.maximum(255 - Lf, 1), 0, 1)
     pred = k[..., None] * F + (1 - k[..., None]) * 255; resid = np.abs(pred - a[..., :3]).max(2)
-    use = solid & (d <= band) & (Lf < 150) & (Lp > Lf + 6) & (resid < 16)
+    # only round a dark, colourless inside (hair, a black outline, a boot): white fur or lace on a coloured part (a red velvet bunny ear's white
+    # plush rim, 3-6 px at the frame's size) mixed with that colour looked like the halo and was made see-through - the user: "토끼귀는 아직 좀 잘려있네"
+    grey = (F.max(2) - F.min(2)) < 60
+    use = solid & (d <= band) & (Lf < 150) & grey & (Lp > Lf + 6) & (resid < 16)
     a[..., 3] = np.where(use, al * k, al); a[..., :3] = np.where(use[..., None], F, a[..., :3])
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 

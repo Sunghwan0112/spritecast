@@ -6,7 +6,7 @@
 
 Two ways to make one walk: **on SpriteCast's own 3D mannequin** - no 3D model made of the character, about $0.75 for 8 facings
 ([below](#mannequin-a-walk-on-spritecasts-3d-mannequin)) - or **with its own 3D model** made by Tripo, about $3: what a character that will hold
-a weapon and attack needs.
+a weapon and attack needs. It is also the way for a photoreal character, or whenever accuracy and immersion matter: the same body, proportions and clothes in every facing and frame, and no height or face wobble between frames.
 
 ![an illustration → 3D → drawn frames → an 8-facing walk](../../docs/character.png)
 
@@ -330,3 +330,5 @@ Then `touchup.py <spec>.json --apply` (a character's strips are packed again). A
 again by itself; a picture drawn again since it was painted keeps its painting aside instead of laying it on a different drawing.
 
 **Pixel sprites** have an editor of their own, pixel by pixel - see [Pixel art](pixel-art.md#pixel-art-arcade-size).
+
+**The head's size, facing by facing** (a character with its own 3D model): `$PYTHON skills/spritecast/scripts/headedit.py <spec>.json [--ref other/out]` opens a page with each facing's standing view and its 8 walk frames, each with its neck line - under the chin the face check finds, or at the facing's chin height where no face shows. Set the walk's and the standing head's size, move the neck line for the whole facing or drag one frame's, and watch the walk play beside a reference character. Saving writes `head_fit` and `neck_offsets` into the spec and packs the strips again (free). `"even_heads": false` leaves the heads as drawn instead of sizing them to the 3D model's first.

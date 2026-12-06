@@ -86,6 +86,7 @@ You just talk to Claude; these are what it runs for you. All run on your compute
 | | |
 |---|---|
 | `bodyedit.py` | **Your animation desk.** Every move played into the next: cut, copy and reorder frames, fix a head, toggle each effect frame by frame. |
+| `headedit.py` | **Size the head by eye.** Facing by facing, walk and standing apart: each frame's neck line under its chin, dragged where it is off; the walk plays beside another character. |
 | `pixeledit.py` | **A pixel editor over every frame.** Pick up a face from one frame, paste it on the next, nudge it, place it. |
 | `lightedit.py` | **Drag a lamp, watch the shadow follow.** Baked from the 3D model. |
 | `touchup.py` · `propedit.py` | **Paint the last touches**; click where a gun's muzzle is. |
