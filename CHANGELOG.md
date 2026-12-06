@@ -3,6 +3,23 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.42.0 — 2026-12-05 — a person's head size and neck line set by hand
+
+From the same Christmas outfit: the user saw the head come out too big and jump from frame to frame, and the neck line differ frame by
+frame ("is that adjustable?").
+- **`headedit.py`** *(feedback)*: a local page (127.0.0.1) for a 3D-guided person's head. Each facing's standing view and all its walk
+  frames in a row, each with the neck line it is scaled about dashed (under the chin found in that frame, or at the facing's soles-to-chin
+  height where no face shows); sliders for the walk's head, the standing view's head, the neck line for every walk frame and the taper
+  under it; a frame's line dragged moves that frame alone. The walk plays beside, scaled with `rescale_head`'s own arithmetic, and
+  `--ref OTHER/out` sets another character beside at the same height, the feet on one line. Save writes the spec and packs out/ (free).
+  creature.py's sets are not read (their heads are evened in `cut`; bodyedit.py's head box does it).
+- **`head_fit` per move and `neck_offsets`**: `head_fit` takes `{facing: {"walk": c, "idle": c}}` beside the old `{facing: c}`;
+  `neck_offsets` (`{facing: {"all", "walk": [px a frame], "idle", "band"}}`) moves the neck line from the one found. Without them, as before.
+- **`frames/prefit/`**: `finish` keeps each frame from just before `head_fit`, with the neck found in it (`necks.json`); `charpipe.py
+  headfit` lays `head_fit` on them again and packs, in seconds instead of a whole `finish` (a facing flipped or mixed from its pair still
+  runs `finish`).
+- **`"even_heads": false`** in the spec leaves the heads as drawn (steadied within a facing) instead of sizing them to the 3D model's.
+
 ## 0.41.0 — 2026-12-05 — a person's head scaled about its chin, short-legged frames, a standing idle
 
 From a photoreal Christmas outfit drawn on the mannequin from above (bunny ears on a headband) and put in a game.

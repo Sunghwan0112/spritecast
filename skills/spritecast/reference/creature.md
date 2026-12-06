@@ -616,3 +616,6 @@ Another build that also stands on straight legs does not need another mannequin 
 (`"kind": "animal"`) whose turnaround is a plain figure like that one → `charpipe.py model` → `"mannequin": "path/to/model.glb"` in
 the creature's spec. In a character spec, `"mannequin": true` renders an animal as the grey figure with coloured legs and no tail,
 and `"fit": {"leg": .., "body": .., "nose_up": .., "nose_out": ..}` stretches it; `creature.py mannequin` writes both.
+
+`headedit.py` (a head's size and neck line per facing, frame by frame) reads charpipe.py's 3D-guided people only; here a box over the head
+in `bodyedit.py` makes one bigger or smaller.

@@ -31,6 +31,9 @@ own rigged model as "rig_glb").
     python charpipe.py pack       CHAR.json           free: frames/ → out/ strips again (after touchup.py --apply; finish does it too);
                                                       --px 64: frames 64 px tall into out-64px/ instead
     python charpipe.py preview    CHAR.json           free: out/sheet.png (every frame), out/walk-<facing>.gif, out/walk-all.mp4 (ffmpeg)
+    python charpipe.py headfit    CHAR.json           free: the frames as `finish` left them before "head_fit" (frames/prefit/) with "head_fit" and
+                                                      "neck_offsets" laid on again, then packed - what headedit.py's save runs (a full
+                                                      `finish` where a facing is flipped or mixed from its pair)
     python charpipe.py facecheck  REF.json --with A.json,B.json [--apply]
                                                       free (needs mediapipe): the head for the height of A, B… against REF's, facing by
                                                       facing, by face landmarks; --apply writes the factors as "head_fit", then `finish`
@@ -88,6 +91,7 @@ def load(path):
     if SIDE: s.setdefault('pitch', 0); s.setdefault('head_up', 0); s['facings'] = 'side'
     s.setdefault('floor', SIDE)          # "floor": a pose whose feet the clip sinks under the ground is lifted onto it (a side view shows the ground as one line)
     s.setdefault('white_shoes', False); os.environ['SPRITECAST_WHITE_SHOES'] = '1' if s.get('white_shoes') else '0'; s.setdefault('head_up', 24); s.setdefault('shoulder_up', 15); s.setdefault('shoulder_wide', 1.05); s.setdefault('pitch', 30); s.setdefault('frames', 8); s.setdefault('neck', 0.16)
+    s.setdefault('even_heads', True)          # false: the drawn heads are not evened to the 3D model's in `finish` (headedit.py sets them by hand)
     global DIRS, FRONT
     s.setdefault('facings', 8)
     fc = {4: 'diagonal', '4': 'diagonal', 'diagonal': 'diagonal', 'diagonals': 'diagonal', 'cardinal': 'cardinal', 'cardinals': 'cardinal', 8: 8, '8': 8, 'side': 'side'}.get(s['facings'])
@@ -1470,15 +1474,80 @@ def even_heads(s, d, report, what):
     if fix: print(f'finish: {what} heads to the 3D model\'s size: ' + ', '.join(f'{x} x{c}' for x, c in fix.items()), flush=True)
 
 
+def prefit(s, d, what):
+    """the frames just before "head_fit" kept in frames/prefit/ (headedit.py shows them, `headfit` starts from them), with the neck line each
+    is scaled about: under the chin found in it (charlib.neck_row), else at its facing's soles-to-chin share (chin_shares) - frames/prefit/necks.json"""
+    pd = d / 'frames/prefit'; pd.mkdir(parents=True, exist_ok=True); nf = pd / 'necks.json'
+    nk = json.loads(nf.read_text()) if nf.exists() else {}
+    dirs = [x for x in DIRS if x not in s['mirrored'] or (what == 'idle' and not SIDE)]
+    if what == 'walk':
+        got = {x: [d / f'frames/walk-{x}-{k}.png' for k in range(s['frames'])] for x in dirs}
+        got = {x: ps for x, ps in got.items() if all(p.exists() for p in ps)}
+        ims = {x: [Image.open(p).convert('RGBA') for p in ps] for x, ps in got.items()}
+        share = CL.chin_shares(ims) if ims else {}; nk['share'] = {**nk.get('share', {}), **share}
+        for x, fs in ims.items():
+            for k, f in enumerate(fs): f.save(pd / f'walk-{x}-{k}.png'); nk[f'walk-{x}-{k}'] = round(float(CL.neck_row(f, s['neck'], share.get(x))), 2)
+    else:
+        for x in dirs:
+            p = d / f'frames/idle-{x}.png'
+            if not p.exists(): continue
+            f = Image.open(p).convert('RGBA'); f.save(pd / f'idle-{x}.png')
+            nk[f'idle-{x}'] = round(float(CL.neck_row(f, s['neck'], (nk.get('share') or {}).get(x))), 2)
+    nf.write_text(json.dumps(nk, indent=1))
+
+
+def fit_factor(fit, x, what):
+    """"head_fit"'s factor for a facing's walk or standing view: a number is both; {"walk": c, "idle": c} each its own (1 where left out)"""
+    v = fit.get(x, 1.0)
+    return float(v.get(what, 1.0)) if isinstance(v, dict) else float(v)
+
+
+def neck_offset(no, x, what, k=0):
+    """px the neck line is moved down (up: less than 0) from the one found, at the frames' own size ("neck_offsets"): a walk frame takes its
+    facing's "all" and its own entry of "walk" (a list a frame, or one number for every frame); the standing view its "idle" """
+    o = no.get(x) or {}
+    if what == 'idle': return float(o.get('idle', 0))
+    w = o.get('walk', 0); w = (w[k] if k < len(w) else 0) if isinstance(w, list) else w
+    return float(o.get('all', 0)) + float(w or 0)
+
+
 def head_fit(s, d, report, what):
-    """`head_fit` in the spec ({facing: factor}, written by `facecheck --apply`): this character's head for its height made another's"""
-    fit = s.get('head_fit') or {}; n = s['frames'] if what == 'walk' else 1
-    for x, c in fit.items():
-        if x not in DIRS or abs(c - 1) < 0.005 or ((what == 'walk' or SIDE) and x in s['mirrored']): continue
+    """`head_fit` in the spec ({facing: factor} or {facing: {"walk": c, "idle": c}}, written by `facecheck --apply` or headedit.py): this
+    character's head for its height set by hand or made another's. With "neck_offsets" (headedit.py) each frame is scaled about its own neck
+    line - the one found (frames/prefit/necks.json) moved as set - and over its own taper ("band": a factor on the 0.06 of the height)"""
+    fit = s.get('head_fit') or {}; no = s.get('neck_offsets') or {}; n = s['frames'] if what == 'walk' else 1
+    nf = d / 'frames/prefit/necks.json'; nk = json.loads(nf.read_text()) if nf.exists() else {}
+    for x in DIRS:
+        if (what == 'walk' or SIDE) and x in s['mirrored']: continue
+        c = fit_factor(fit, x, what)
+        if abs(c - 1) < 0.005: continue
+        legacy = not no and not isinstance(fit.get(x), dict)          # (as before headedit.py: the neck found anew, the 0.06 taper)
+        band = 0.06 * float((no.get(x) or {}).get('band', 1.0))
         for k in range(n):
-            p = d / (f'frames/walk-{x}-{k}.png' if what == 'walk' else f'frames/idle-{x}.png')
-            if p.exists(): CL.rescale_head(Image.open(p).convert('RGBA'), c, s['neck']).save(p)
+            key = f'walk-{x}-{k}' if what == 'walk' else f'idle-{x}'; p = d / f'frames/{key}.png'
+            if not p.exists(): continue
+            im = Image.open(p).convert('RGBA')
+            if legacy: CL.rescale_head(im, c, s['neck']).save(p); continue
+            y = nk.get(key)
+            if y is None: y = CL.neck_row(im, s['neck'], (nk.get('share') or {}).get(x))
+            CL.rescale_head(im, c, s['neck'], band=band, neck_y=float(y) + neck_offset(no, x, what, k)).save(p)
     if fit: report[f'{what} head_fit'] = fit
+    if no: report[f'{what} neck_offsets'] = no
+
+
+def headfit(s, d):
+    """`headfit`: frames/prefit/ with "head_fit" and "neck_offsets" laid on again and packed - free and quick, what headedit.py's save runs.
+    A facing flipped or mixed from its pair is made from the other's finished frames inside `finish`: then the whole `finish`"""
+    pd = d / 'frames/prefit'
+    if s['mirrored'] or best_pairs(d, s) or SIDE or not (pd / 'necks.json').exists() or s['kind'] == 'animal' or not s['draw']:
+        print('headfit: the whole `finish` (a facing flipped or mixed from its pair, a side view, or no frames/prefit/ yet)', flush=True); return finish(s, d)
+    for f in pd.glob('*.png'): shutil.copy(f, d / 'frames' / f.name)
+    old = d / 'out/character.json'; report = json.loads(old.read_text()).get('report', {}) if old.exists() else {}
+    for k in [k for k in report if k.endswith(' head_fit') or k.endswith(' neck_offsets')]: report.pop(k)
+    head_fit(s, d, report, 'walk'); head_fit(s, d, report, 'idle')
+    n = TU.apply(SPEC_PATH) if SPEC_PATH else 0
+    if n: report['touchup'] = n
+    pack(s, d, report); print(f'headfit: {d / "out"} packed with head_fit {s.get("head_fit") or {}}', flush=True)
 
 
 def finish(s, d):
@@ -1508,7 +1577,9 @@ def finish(s, d):
             if wrong: print(f'finish: walk {dr} - the carried thing not where the render has it in frames {wrong} (`redraw` draws those sheets again)')
         print(f'finish: walk {dr} overlap {min(ious):.2f}-{max(ious):.2f}', '  LOW - look at it' if min(ious) < 0.7 else '', flush=True)
     for name in s['actions']: finish_action(s, d, name, report)
-    if s['kind'] != 'animal': even_heads(s, d, report, 'walk'); head_fit(s, d, report, 'walk')
+    if s['kind'] != 'animal':
+        if s['even_heads']: even_heads(s, d, report, 'walk')
+        prefit(s, d, 'walk'); head_fit(s, d, report, 'walk')
     for a, b in best_pairs(d, s):
         # both of a pair drawn: each frame the better of its own drawing and the pair's flipped (frame k + n/2 - flipping swaps the legs),
         # by overlap with this frame's render - the good half of each makes up for the other's poor one
@@ -1547,7 +1618,9 @@ def finish(s, d):
         for n, x in enumerate(ds):
             f, iou = CL.fit_to_render(cut(d, d / f'draw/idle-drawn-{g}.png', n), Image.open(d / f'render/idle-{x}.png').convert('RGBA'))
             CL.defringe(CL.clear_white_unless_ai(f, Image.open(d / f'render/idle-{x}.png'))).save(d / f'frames/idle-{x}.png'); report[f'idle {x}'] = iou
-    if s['kind'] != 'animal': even_heads(s, d, report, 'idle'); head_fit(s, d, report, 'idle')
+    if s['kind'] != 'animal':
+        if s['even_heads']: even_heads(s, d, report, 'idle')
+        prefit(s, d, 'idle'); head_fit(s, d, report, 'idle')
     for x in (s['mirrored'] if SIDE else []):          # a side view: the standing view flipped from its pair's too - once its head is evened, so it is that one in a mirror
         if (d / f'frames/idle-{PAIR[x]}.png').exists(): flipped(Image.open(d / f'frames/idle-{PAIR[x]}.png'), d / f'render/idle-{x}.png').save(d / f'frames/idle-{x}.png'); report[f'idle {x}'] = report.get(f'idle {PAIR[x]}')
     n = TU.apply(SPEC_PATH) if SPEC_PATH else 0                              # what was painted in touchup.py, laid on again
@@ -2036,7 +2109,7 @@ def video(d, meta, S, pad, loops=6):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['turnaround', '3d', 'model', 'rig', 'render', 'draw', 'redraw', 'frame', 'loop', 'finish', 'pack', 'preview', 'facecheck', 'sit'])
+    ap.add_argument('step', choices=['turnaround', '3d', 'model', 'rig', 'render', 'draw', 'redraw', 'frame', 'loop', 'finish', 'pack', 'preview', 'facecheck', 'sit', 'headfit'])
     ap.add_argument('--draw', action='store_true', help='sit: draw the seated views (PAID, ~$0.22) and finish them')
     ap.add_argument('--low', action='store_true', help='redraw: an action\'s sheets that are only a little off the render too')
     ap.add_argument('spec'); ap.add_argument('--yes', action='store_true'); ap.add_argument('--again', action='store_true'); ap.add_argument('--only')
@@ -2047,5 +2120,5 @@ if __name__ == '__main__':
     ap.add_argument('--apply', action='store_true', help='facecheck: write the factors into the other specs as "head_fit"')
     a = ap.parse_args(); s, d = load(a.spec); SPEC_PATH = a.spec
     {'turnaround': lambda: turnaround(s, d, a), '3d': lambda: make3d(s, d, a), 'model': lambda: model(s, d, a), 'rig': lambda: rig(s, d, a), 'render': lambda: render(s, d, a.only.split(',') if a.only else None),
-     'draw': lambda: draw(s, d, a), 'redraw': lambda: redraw(s, d, a), 'frame': lambda: frame_step(s, d, a), 'loop': lambda: loop_gif(s, d, (a.only or 'walk').split(','), a.facing or FRONT), 'finish': lambda: finish(s, d), 'pack': lambda: pack_px(s, d, a.px), 'sit': lambda: sit_draw(s, d, a) if a.draw else sit_render(s, d), 'preview': lambda: preview(s, d),
+     'draw': lambda: draw(s, d, a), 'redraw': lambda: redraw(s, d, a), 'frame': lambda: frame_step(s, d, a), 'loop': lambda: loop_gif(s, d, (a.only or 'walk').split(','), a.facing or FRONT), 'finish': lambda: finish(s, d), 'headfit': lambda: headfit(s, d), 'pack': lambda: pack_px(s, d, a.px), 'sit': lambda: sit_draw(s, d, a) if a.draw else sit_render(s, d), 'preview': lambda: preview(s, d),
      'facecheck': lambda: __import__('facecheck').run(a.spec, (a.others or '').split(','), a.apply)}[a.step]()

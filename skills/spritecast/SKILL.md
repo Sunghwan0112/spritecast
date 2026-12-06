@@ -67,7 +67,7 @@ below and read its reference file before the first step** - this file says what 
 | a lightning dash (drawn sprites): the body across in an instant, a bolt, afterimages, flashes | `dashfx.py` | creature.md "A lightning dash" | - | nothing |
 | a move from elsewhere on the rig (Mixamo FBX, Quaternius / RobotExpressive GLB - CC0, SOMA BVH); a move made of moves; attacks that join into a combo | `addclip.py`, `compose.py`, `motion.py` | character.md "Moves that join" | - | nothing |
 | files for Godot, Unity, Phaser, Aseprite | `export.py` | below | - | nothing |
-| fixing by hand | `touchup.py`; `pixeledit.py`; `bodyedit.py` (a drawn character's proportions and moves, white left over erased, the play order, an effect's muzzle on the drawn frames, the effect shown and turned off frame by frame and kind by kind, a frame's whole size about the feet - laid on a hi-res copy, so a change keeps the cut's sharpness); `propedit.py` (a held model's muzzle) | touchup.md; pixel.md "Fixing by hand"; creature.md "Proportions by hand" | - | nothing |
+| fixing by hand | `touchup.py`; `pixeledit.py`; `bodyedit.py` (a drawn character's proportions and moves, white left over erased, the play order, an effect's muzzle on the drawn frames, the effect shown and turned off frame by frame and kind by kind, a frame's whole size about the feet - laid on a hi-res copy, so a change keeps the cut's sharpness); `propedit.py` (a held model's muzzle); `headedit.py` (a 3D-guided person's head size per facing, walk and standing apart, and the neck line it is scaled about, frame by frame, beside another character) | touchup.md; character.md "Head size by hand"; pixel.md "Fixing by hand"; creature.md "Proportions by hand" | - | nothing |
 
 Two flows are called a creature: a monster for a SIDE view, drawn in 2D with no 3D model of it, is `creature.py`; an ISOMETRIC prop
 whose parts move (a ghost) is `proprig.py` + `propanim.py`.
@@ -310,6 +310,10 @@ pixels back (a white shirt the cut-out took for paper), blue paints a prop's fro
 into place. **It is a server: start it in the background**, give the address, stop it when they are done; then `touchup.py SPEC.json
 --apply`. Offer it whenever a cut-out, a front piece or a seat looks off - painting by hand is the most accurate step. Never paint for
 them without asking.
+`headedit.py CHAR.json [--ref OTHER/out]` (free) is the same kind of local page for a 3D-guided person's head: each facing's
+standing view and walk frames with the neck line found under the chin, sliders for the head (walk, standing), the neck line, the taper,
+a line dragged per frame, the walk playing beside another character at the same height; Save writes `head_fit` and `neck_offsets` and
+runs `charpipe.py headfit` (free). Offer it when the user says a head looks too big or too small, or jumps from frame to frame.
 
 ## Rules
 - Money: the rule at the top. Spend only what the user agreed to; show the free render first.
