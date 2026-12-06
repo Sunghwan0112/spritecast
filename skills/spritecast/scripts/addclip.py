@@ -279,7 +279,10 @@ def write(glb, out, name, r, fps=30):
 
 
 if __name__ == '__main__':
-    spec, fbx, name = sys.argv[1:4]; clear = float(sys.argv[sys.argv.index('--clear-head') + 1]) if '--clear-head' in sys.argv else 0.0; s, d = CP.load(spec); glb = Path(s.get('rig_glb') or d / 'rig/rig.glb'); out = d / f'rig/rig-{name}.glb'
+    import re
+    spec, fbx, name = sys.argv[1:4]
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', name): sys.exit('addclip: NAME must be letters, digits, "_" or "-" only - got ' + repr(name))
+    clear = float(sys.argv[sys.argv.index('--clear-head') + 1]) if '--clear-head' in sys.argv else 0.0; s, d = CP.load(spec); glb = Path(s.get('rig_glb') or d / 'rig/rig.glb'); out = d / f'rig/rig-{name}.glb'
     src, _, cn = fbx.partition('#')          # ("other-rig.glb#clip": that rig's clip)
     if src.lower().endswith('.glb') and not cn: sys.exit('addclip: a GLB gives its clip by name - other-rig.glb#jump_cut')
     arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
