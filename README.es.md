@@ -86,7 +86,7 @@ Tú solo hablas con Claude; esto es lo que ejecuta por ti. Todo corre en tu orde
 | | |
 |---|---|
 | `bodyedit.py` | **Tu mesa de animación.** Cada movimiento enlazado con el siguiente: corta, copia y reordena fotogramas, arregla una cabeza, activa cada efecto fotograma a fotograma. |
-| `headedit.py` | **Ajusta la cabeza a ojo.** Orientación por orientación, caminar y de pie por separado: la línea del cuello bajo la barbilla en cada fotograma, arrastrada donde se desvía; el andar se reproduce junto a otro personaje. |
+| `headedit.py` | **Ajusta la cabeza a ojo.** ¿Orejas de conejo, un sombrero, una diadema o el pelo largo tomados por cabeza, y la cabeza sale grande o pequeña, o el cuello en la cara? Arréglalo aquí. Orientación por orientación, caminar y de pie por separado: la línea del cuello bajo la barbilla en cada fotograma, arrastrada donde se desvía; el andar se reproduce junto a otro personaje. |
 | `pixeledit.py` | **Un editor de píxeles sobre cada fotograma.** Toma una cara de un fotograma, pégala en el siguiente, muévela, colócala. |
 | `lightedit.py` | **Arrastra una lámpara y la sombra la sigue.** Horneada desde el modelo 3D. |
 | `touchup.py` · `propedit.py` | **Pinta los últimos retoques**; haz clic donde está la boca del cañón de una pistola. |

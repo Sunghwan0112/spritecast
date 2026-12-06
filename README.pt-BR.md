@@ -86,7 +86,7 @@ Você só conversa com o Claude; isto é o que ele roda para você. Tudo roda no
 | | |
 |---|---|
 | `bodyedit.py` | **Sua mesa de animação.** Cada movimento tocado no seguinte: corte, copie e reordene frames, conserte uma cabeça, ligue ou desligue cada efeito frame a frame. |
-| `headedit.py` | **Ajuste a cabeça no olho.** Direção por direção, andar e parado separados: a linha do pescoço sob o queixo em cada frame, arrastada onde estiver errada; a caminhada toca ao lado de outro personagem. |
+| `headedit.py` | **Ajuste a cabeça no olho.** Orelhas de coelho, chapéu, tiara ou cabelo comprido tomados por cabeça, e a cabeça saiu grande ou pequena, ou o pescoço no rosto? Conserte aqui. Direção por direção, andar e parado separados: a linha do pescoço sob o queixo em cada frame, arrastada onde estiver errada; a caminhada toca ao lado de outro personagem. |
 | `pixeledit.py` | **Um editor de pixels sobre todos os frames.** Pegue um rosto de um frame, cole no seguinte, ajuste um pouco, encaixe. |
 | `lightedit.py` | **Arraste uma lâmpada e veja a sombra acompanhar.** Assada do modelo 3D. |
 | `touchup.py` · `propedit.py` | **Pinte os últimos retoques**; clique onde fica a boca do cano de uma arma. |
