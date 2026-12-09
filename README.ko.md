@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![위: GPT만으로 vs SpriteCast. GPT의 걸음은 늘 같은 다리가 앞에, 그림자 없이 한 방향뿐이고, SpriteCast는 다리가 번갈아 나가고 3D 그림자가 있음. 아래: 노란 비옷 소녀를 설명하는 한 문장과 그 소녀의 앞·옆·뒤 턴어라운드, 걷는 3D 마네킹, 그 위에 그린 소녀와 같은 걸음의 Lv 5·Lv 10 기사 모습, 칼·번개 돌진·권총으로 싸우는 모습, 그림자와 함께 8방향으로 걷는 여대생, 치비 픽셀아트 캐릭터 넷, 그리고 Godot·Unity·Phaser·Aseprite로 내보내는 횡스크롤 게임 화면](docs/hero.ko.gif)
+![위: GPT·나노 바나나만으로 vs SpriteCast. 혼자 그리면 프레임마다 방향이 바뀌고 같은 포즈가 반복되며, 그림자 없이 한 방향뿐이고, SpriteCast는 한 방향을 지키며 걸음이 이어지고 3D 그림자가 있음. 아래: 노란 비옷 소녀를 설명하는 한 문장과 그 소녀의 앞·옆·뒤 턴어라운드, 걷는 3D 마네킹, 그 위에 그린 소녀와 같은 걸음의 Lv 5·Lv 10 기사 모습, 칼·번개 돌진·권총으로 싸우는 모습, 그림자와 함께 8방향으로 걷는 여대생, 치비 픽셀아트 캐릭터 넷, 그리고 Godot·Unity·Phaser·Aseprite로 내보내는 횡스크롤 게임 화면](docs/hero.ko.gif)
 
 <p align="center"><i>왼쪽 위는 GPT에 걸음을 부탁해서 나온 그대로예요. 나머지는 전부 SpriteCast가 만든 결과물이에요.</i></p>
 
@@ -276,7 +276,9 @@ $PYTHON = "$env:USERPROFILE\.cache\spritecast\venv\Scripts\python.exe"
 - 실제 브랜드, 로고, 기존 게임 캐릭터는 설명에 넣지 마세요.
 - 살아 있는 작가의 그림은 허락 없이 스타일 그림으로 쓰지 마세요.
 - 캐릭터 얼굴을 닮게 하는 `photo`는 동의한 사람의 사진만 쓰세요.
-- 설정: `SPRITECAST_MODEL`(기본값은 `gpt-image-2.6-sunburst`예요. `gpt-image-2.5-sunburst`로 두면 이전 모델로 그려요), `SPRITECAST_QUALITY` (`low` | `medium` | `high`).
+- 설정: `SPRITECAST_MODEL`(기본값은 `gpt-image-2.6-sunburst`예요. `gpt-image-2.5-sunburst`로 두면 이전 모델로 그려요), `SPRITECAST_QUALITY` (`low` | `medium` | `high`). `SPRITECAST_DRAW=nanobanana`로 두면 구글의 Nano Banana 3로 그려요(플러그인 설정에 Gemini 키 필요). 더 낫다는 말이 있어 시험해 봤지만 근거는 없었고, 아직 gpt-image-2.6이 나아요(걷기의 뒷 시트가 약하고, 픽셀아트 느낌이 없어요). 그래서 선택 옵션으로만 두고, `pixelart.py`는 이때도 OpenAI로 그려요.
+
+  ![같은 캐릭터를 gpt-image-2.6(왼쪽, 기본)과 Nano Banana 3(오른쪽, 옵션)로 그린 비교: 마네킹 위 일러스트 걷기는 거의 같고, 8방향 걷기는 Nano Banana 3가 5~8번 프레임에서 흔들리고, 픽셀아트는 gpt 쪽에 픽셀아트 느낌이 있어요](docs/gpt-vs-nanobanana.gif)
 
 ## 자주 묻는 질문
 - **얼마 드나요?** 위쪽의 [항목별 비용](#cost)을 보세요.

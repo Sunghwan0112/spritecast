@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上: GPT だけ と SpriteCast の比較。GPT の歩きはいつも同じ足が前で、影なし、1方向だけ。SpriteCast は足が交互に出て、3Dの影がある。下: 黄色いレインコートの女の子を説明する一文とその前・横・後ろのターンアラウンド、歩く3Dマネキン、その上に描いた女の子と、同じ歩きのまま Lv 5・Lv 10 の騎士になった姿、剣・稲妻の突進・拳銃で戦う姿、影つきで8方向に歩く女子大生、ちびキャラのピクセルアート4人、そして Godot・Unity・Phaser・Aseprite に書き出せる横スクロールゲームの画面](docs/hero.ja.gif)
+![上: GPT と Nano Banana だけ と SpriteCast の比較。単独だとフレームごとに向きが変わり、同じポーズを繰り返し、影なし、1方向だけ。SpriteCast は向きが一定で歩きが続き、3Dの影がある。下: 黄色いレインコートの女の子を説明する一文とその前・横・後ろのターンアラウンド、歩く3Dマネキン、その上に描いた女の子と、同じ歩きのまま Lv 5・Lv 10 の騎士になった姿、剣・稲妻の突進・拳銃で戦う姿、影つきで8方向に歩く女子大生、ちびキャラのピクセルアート4人、そして Godot・Unity・Phaser・Aseprite に書き出せる横スクロールゲームの画面](docs/hero.ja.gif)
 
 <p align="center"><i>左上は GPT に歩きを頼んで出てきたそのまま。ほかはすべて SpriteCast が作ったものです。</i></p>
 
@@ -277,7 +277,9 @@ $PYTHON = "$env:USERPROFILE\.cache\spritecast\venv\Scripts\python.exe"
 - 実在のブランド、ロゴ、既存ゲームのキャラクターは説明文に入れないでください。
 - 存命のアーティストの作品を、本人の許可なくスタイル画像として使わないでください。
 - キャラクターの似姿に使う `photo` は、同意した人のものだけにしてください。
-- 設定: `SPRITECAST_MODEL` (デフォルトは `gpt-image-2.6-sunburst`。`gpt-image-2.5-sunburst` にすると一つ前のモデルで描きます) と `SPRITECAST_QUALITY` (`low` | `medium` | `high`)。
+- 設定: `SPRITECAST_MODEL` (デフォルトは `gpt-image-2.6-sunburst`。`gpt-image-2.5-sunburst` にすると一つ前のモデルで描きます) と `SPRITECAST_QUALITY` (`low` | `medium` | `high`)。`SPRITECAST_DRAW=nanobanana` にすると Google の Nano Banana 3 で描きます(プラグイン設定に Gemini キーが必要)。より良いと言われて試しましたが根拠はなく、まだ gpt-image-2.6 の方が良いです(歩きの後半のシートが弱く、ピクセルアートらしさがない)。そのためオプションとしてのみ残し、`pixelart.py` はその場合も OpenAI で描きます。
+
+  ![同じキャラクターを gpt-image-2.6(左、デフォルト)と Nano Banana 3(右、オプション)で描いた比較: マネキン上のイラストの歩きはほぼ同じ、8方向の歩きは Nano Banana 3 が5〜8フレームでぶれ、ピクセルアートは gpt の方にピクセルアートらしさがあります](docs/gpt-vs-nanobanana.gif)
 
 ## よくある質問
 - **費用は?** 冒頭近くの [項目ごとの費用](#cost) を見てください。

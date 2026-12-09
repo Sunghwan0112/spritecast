@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![Em cima, só o GPT contra o SpriteCast: a caminhada do GPT mantém sempre a mesma perna na frente, sem sombra, numa direção; a do SpriteCast alterna as pernas, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela, com o turnaround dela - de frente, de lado e de costas; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; uma universitária andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
+![Em cima, só GPT e Nano Banana contra o SpriteCast: sozinhos, a direção muda a cada quadro e as poses se repetem, sem sombra, numa direção; o SpriteCast mantém a direção e um passo de verdade, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela, com o turnaround dela - de frente, de lado e de costas; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; uma universitária andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
 
 <p align="center"><i>No alto à esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. Todo o resto é saída do próprio SpriteCast.</i></p>
 
@@ -278,7 +278,9 @@ O feedback decide o que vem a seguir, e o que mudou por causa dele é marcado no
 - Deixe marcas reais, logos e personagens de jogos existentes fora das descrições.
 - Não use o trabalho de um artista vivo como sua imagem de estilo sem a permissão dele.
 - Uma `photo` para a semelhança de um personagem: só de alguém que concordou com isso.
-- Configurações: `SPRITECAST_MODEL` (o padrão é `gpt-image-2.6-sunburst`; com `gpt-image-2.5-sunburst` desenha o modelo anterior) e `SPRITECAST_QUALITY` (`low` | `medium` | `high`).
+- Configurações: `SPRITECAST_MODEL` (o padrão é `gpt-image-2.6-sunburst`; com `gpt-image-2.5-sunburst` desenha o modelo anterior) e `SPRITECAST_QUALITY` (`low` | `medium` | `high`). Com `SPRITECAST_DRAW=nanobanana` desenha o Nano Banana 3 do Google (com uma chave do Gemini nas configurações do plugin): dizem que é melhor, mas nos nossos testes o gpt-image-2.6 ainda é (mais fraco nas folhas seguintes de uma caminhada, sem cara de pixel art), então fica como opção e o `pixelart.py` continua com a OpenAI.
+
+  ![Os mesmos personagens desenhados pelo gpt-image-2.6 (esquerda, padrão) e pelo Nano Banana 3 (direita, opção): as caminhadas ilustradas sobre o manequim, quase iguais; na caminhada em 8 direções o Nano Banana 3 se desvia nos quadros 5-8; no pixel art, o gpt mantém a cara de pixel art](docs/gpt-vs-nanobanana.gif)
 
 ## Perguntas frequentes
 - **Quanto custa?** Veja [quanto custa cada coisa](#cost), perto do começo.

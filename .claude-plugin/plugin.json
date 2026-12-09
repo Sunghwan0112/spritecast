@@ -1,6 +1,6 @@
 {
   "name": "spritecast",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "description": "Game props and characters at their real size and exact camera angle, drawn in your art style - props, standing figures, and 8-direction walking characters (3D-guided).",
   "author": {
     "name": "Sunghwan Baek"
@@ -30,6 +30,12 @@
       "type": "string",
       "title": "Tripo API key (optional)",
       "description": "Walking characters and animals: the 3D model and its rig (75 / 30 credits). From platform.tripo3d.ai.",
+      "sensitive": true
+    },
+    "gemini_api_key": {
+      "type": "string",
+      "title": "Gemini API key (optional)",
+      "description": "Only to try Google's Nano Banana 3 instead of OpenAI (SPRITECAST_DRAW=nanobanana; about $0.06 a sheet). gpt-image-2.6 is still better. From aistudio.google.com, a paid key.",
       "sensitive": true
     },
     "meshy_api_key": {

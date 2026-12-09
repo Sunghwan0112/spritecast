@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上方：只用 GPT 对比 SpriteCast。GPT 画的走路总是同一条腿在前，没有影子，只有一个方向；SpriteCast 双腿交替，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话和她的正面、侧面、背面三视图；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走的女大学生；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
+![上方：只用 GPT / Nano Banana 对比 SpriteCast。单独画时每帧朝向都在变、姿势重复，没有影子，只有一个方向；SpriteCast 保持同一朝向、步伐连贯，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话和她的正面、侧面、背面三视图；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走的女大学生；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
 
 <p align="center"><i>左上是让 GPT 画走路、原样输出的结果。其余每一张都是 SpriteCast 自己生成的。</i></p>
 
@@ -276,7 +276,9 @@ $PYTHON = "$env:USERPROFILE\.cache\spritecast\venv\Scripts\python.exe"
 - 不要在描述中使用真实品牌、商标以及现有游戏中的角色。
 - 未经在世艺术家许可，不要用他们的作品作为你的风格图片。
 - 用于角色肖像的 `photo`：只能使用本人同意的照片。
-- 设置：`SPRITECAST_MODEL`（默认是 `gpt-image-2.6-sunburst`；设为 `gpt-image-2.5-sunburst` 则用上一代模型绘制）和 `SPRITECAST_QUALITY`（`low` | `medium` | `high`）。
+- 设置：`SPRITECAST_MODEL`（默认是 `gpt-image-2.6-sunburst`；设为 `gpt-image-2.5-sunburst` 则用上一代模型绘制）和 `SPRITECAST_QUALITY`（`low` | `medium` | `high`）。设为 `SPRITECAST_DRAW=nanobanana` 则改用 Google 的 Nano Banana 3 绘制（需在插件设置中填 Gemini 密钥）：有人说它更好，我们试过后没有找到依据，gpt-image-2.6 仍然更好（步行的后续图集较弱，像素画没有像素感），所以只作为选项保留，此时 `pixelart.py` 仍用 OpenAI 绘制。
+
+  ![同一批角色分别用 gpt-image-2.6（左，默认）和 Nano Banana 3（右，可选）绘制：人偶上的插画步行几乎一样；8 方向步行中 Nano Banana 3 在第 5-8 帧走样；像素画则是 gpt 更有像素感](docs/gpt-vs-nanobanana.gif)
 
 ## 常见问题
 - **要花多少钱？** 见靠近开头的[各项费用](#cost)。

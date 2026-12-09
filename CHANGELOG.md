@@ -3,6 +3,26 @@
 What changed in each version. The version is the one in `.claude-plugin/plugin.json`; Claude Code offers an update when it goes up.
 Changes made because of a report or a request are marked *(feedback)*.
 
+## 0.44.0 — 2026-12-09 — Google's Nano Banana 3 as an option; gpt-image-2.6 is still better and stays the default
+
+- **`SPRITECAST_DRAW=nanobanana`** *(feedback)*: every drawing step can draw with Google's Nano Banana 3 instead of OpenAI's image
+  model - the same prompts and pictures, drawn at 2K (`SPRITECAST_NB_SIZE`) and brought to the size the step asks. A Gemini key goes in
+  the plugin's settings (new: "Gemini API key"). About $0.06 a sheet - not cheaper.
+- **Why it is only an option:** people say Nano Banana 3 is better, so we tried it on every picture of the README's first picture -
+  and found no grounds for it. **gpt-image-2.6 is still better** and stays the default:
+  - painted, on the mannequin or the 3D model: as good on a first sheet (the side walks, the turnaround, the fight followed the guide as
+    well or better), but weaker on every sheet drawn with an earlier one beside it - an 8-direction walk's second sheets changed size
+    or step (overlap down to 0.43, gpt 0.89-0.97);
+  - pixel art: no pixel-art feel - grainy, mottled clusters and a faint outline where gpt lays big flat clusters and a bold one; at 64 px
+    a hidden arm drawn reaching forward, a chibi's profile turned to the viewer; over the mannequin a second sheet copied the first.
+    So `pixelart.py` draws with OpenAI even when it is set (`SPRITECAST_PIXEL_NB=1` to use Nano Banana 3 anyway);
+  - with no guide: the facing wanders and the poses repeat, as with GPT alone.
+  reference/tips.md has the numbers.
+- **pixelart.py** *(feedback)*: its prompt says an arm or hand a cell of the guide does not show (behind the body) is not drawn.
+- **The first picture's top band**, in six languages *(feedback)*: on the left, today's image models alone - gpt-image-2.6 and Nano
+  Banana 3, each given the design and "an 8-frame walk" (the facing turns, the poses repeat); on the right, SpriteCast's walk drawn
+  again with gpt-image-2.6 over the girl's 3D model, with its 3D shadow.
+
 ## 0.43.0 — 2026-12-06 — headedit.py on a character drawn on the mannequin; the mannequin and Tripo side by side
 
 - **`headedit.py`** *(feedback)*: a person drawn on the mannequin seen from above (`creature.py`) opens in the same page - its walks as they
