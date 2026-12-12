@@ -276,9 +276,7 @@ $PYTHON = "$env:USERPROFILE\.cache\spritecast\venv\Scripts\python.exe"
 - 실제 브랜드, 로고, 기존 게임 캐릭터는 설명에 넣지 마세요.
 - 살아 있는 작가의 그림은 허락 없이 스타일 그림으로 쓰지 마세요.
 - 캐릭터 얼굴을 닮게 하는 `photo`는 동의한 사람의 사진만 쓰세요.
-- 설정: `SPRITECAST_MODEL`(기본값은 `gpt-image-2.6-sunburst`예요. `gpt-image-2.5-sunburst`로 두면 이전 모델로 그려요), `SPRITECAST_QUALITY` (`low` | `medium` | `high`). `SPRITECAST_DRAW=nanobanana`로 두면 구글의 Nano Banana 3로 그려요(플러그인 설정에 Gemini 키 필요). 더 낫다는 말이 있어 시험해 봤지만 근거는 없었고, 아직 gpt-image-2.6이 나아요(걷기의 뒷 시트가 약하고, 픽셀아트 느낌이 없어요). 그래서 선택 옵션으로만 두고, `pixelart.py`는 이때도 OpenAI로 그려요.
-
-  ![같은 캐릭터를 gpt-image-2.6(왼쪽, 기본)과 Nano Banana 3(오른쪽, 옵션)로 그린 비교: 마네킹 위 일러스트 걷기는 거의 같고, 8방향 걷기는 Nano Banana 3가 5~8번 프레임에서 흔들리고, 픽셀아트는 gpt 쪽에 픽셀아트 느낌이 있어요](docs/gpt-vs-nanobanana.gif)
+- 설정: `SPRITECAST_MODEL`(기본값은 `gpt-image-2.6-sunburst`예요. `gpt-image-2.5-sunburst`로 두면 이전 모델로 그려요), `SPRITECAST_QUALITY` (`low` | `medium` | `high`). `SPRITECAST_DRAW=nanobanana`로 두면 구글의 Nano Banana 3로 그려요(플러그인 설정에 Gemini 키 필요). 하지만 gpt-image-2.6을 추천해요. 시험해 보니 Nano Banana 3가 더 못했어요(걷기의 뒤쪽 시트가 약하고, 픽셀아트 느낌이 없어요). `pixelart.py`는 늘 OpenAI로 그려요.
 
 ## 자주 묻는 질문
 - **얼마 드나요?** 위쪽의 [항목별 비용](#cost)을 보세요.

@@ -278,9 +278,7 @@ Feedback decides what comes next, and what changed because of it is marked in th
 - Leave real brands, logos and characters from existing games out of descriptions.
 - Don't use a living artist's work as your style picture without their permission.
 - A `photo` for a character's likeness: only of someone who agreed to it.
-- Settings: `SPRITECAST_MODEL` (the default is `gpt-image-2.6-sunburst`; `gpt-image-2.5-sunburst` draws with the one before) and `SPRITECAST_QUALITY` (`low` | `medium` | `high`). `SPRITECAST_DRAW=nanobanana` draws with Google's Nano Banana 3 instead (a Gemini key in the plugin's settings): people say it is better, but in our tests gpt-image-2.6 still is (weaker on a walk's later sheets, no pixel-art feel), so it stays an option and `pixelart.py` keeps OpenAI.
-
-  ![The same characters drawn by gpt-image-2.6 (left, the default) and Nano Banana 3 (right, an option): painted walks on the mannequin about the same; an 8-direction walk where Nano Banana 3 drifts on frames 5-8; pixel art where gpt keeps the pixel-art feel](docs/gpt-vs-nanobanana.gif)
+- Settings: `SPRITECAST_MODEL` (the default is `gpt-image-2.6-sunburst`; `gpt-image-2.5-sunburst` draws with the one before) and `SPRITECAST_QUALITY` (`low` | `medium` | `high`). `SPRITECAST_DRAW=nanobanana` draws with Google's Nano Banana 3 instead (a Gemini key in the plugin's settings), but we recommend gpt-image-2.6: in our tests Nano Banana 3 did worse (weaker on a walk's later sheets, no pixel-art feel). `pixelart.py` always uses OpenAI.
 
 ## FAQ
 - **What does it cost?** See [what each one costs](#cost), near the top.

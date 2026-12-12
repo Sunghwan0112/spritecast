@@ -278,9 +278,7 @@ Los comentarios deciden lo que viene después, y lo que cambió gracias a ellos 
 - Deja fuera de las descripciones las marcas reales, los logotipos y los personajes de juegos existentes.
 - No uses la obra de un artista vivo como imagen de estilo sin su permiso.
 - Una `photo` para el parecido de un personaje: solo de alguien que lo haya aceptado.
-- Ajustes: `SPRITECAST_MODEL` (el valor por defecto es `gpt-image-2.6-sunburst`; con `gpt-image-2.5-sunburst` dibuja el modelo anterior) y `SPRITECAST_QUALITY` (`low` | `medium` | `high`). Con `SPRITECAST_DRAW=nanobanana` dibuja Nano Banana 3 de Google (con una clave de Gemini en los ajustes del plugin): se dice que es mejor, pero en nuestras pruebas gpt-image-2.6 todavía lo es (más débil en las hojas posteriores de un paseo, sin aspecto de pixel art), así que queda como opción y `pixelart.py` sigue con OpenAI.
-
-  ![Los mismos personajes dibujados por gpt-image-2.6 (izquierda, por defecto) y Nano Banana 3 (derecha, opción): los paseos ilustrados sobre el maniquí, casi iguales; en el paseo en 8 direcciones Nano Banana 3 se desvía en los fotogramas 5-8; en pixel art, gpt conserva el aspecto de pixel art](docs/gpt-vs-nanobanana.gif)
+- Ajustes: `SPRITECAST_MODEL` (el valor por defecto es `gpt-image-2.6-sunburst`; con `gpt-image-2.5-sunburst` dibuja el modelo anterior) y `SPRITECAST_QUALITY` (`low` | `medium` | `high`). Con `SPRITECAST_DRAW=nanobanana` dibuja Nano Banana 3 de Google (con una clave de Gemini en los ajustes del plugin), pero recomendamos gpt-image-2.6: en nuestras pruebas Nano Banana 3 salió peor (más débil en las hojas posteriores de un paseo, sin aspecto de pixel art). `pixelart.py` siempre usa OpenAI.
 
 ## Preguntas frecuentes
 - **¿Cuánto cuesta?** Mira [lo que cuesta cada cosa](#cost), cerca del principio.
