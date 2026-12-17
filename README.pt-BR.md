@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![Em cima, só GPT e Nano Banana contra o SpriteCast: sozinhos, a direção muda a cada quadro e as poses se repetem, sem sombra, numa direção; o SpriteCast mantém a direção e um passo de verdade, com sombra 3D. Embaixo: uma frase descrevendo uma menina de capa de chuva amarela, com o turnaround dela - de frente, de lado e de costas; um manequim 3D andando; a menina desenhada por cima, e depois como cavaleira no Lv 5 e no Lv 10 com a mesma caminhada; lutando com espada, uma investida de raio e uma pistola; uma universitária andando em 8 direções com sombra; quatro personagens chibi em pixel art; e a menina num jogo de rolagem lateral, pronta para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
+![À esquerda, gpt-image-2.6 e Nano Banana 3 sozinhos: a direção muda a cada quadro e as poses se repetem, sem sombra, uma só direção. À direita, o SpriteCast: a menina de capa de chuva amarela anda em 8 direções em volta de uma árvore pixel art num piso isométrico, cada uma com sua sombra 3D; desenhada sobre um manequim 3D e vestida de Lv 1 a cavaleira Lv 10 com o mesmo passo; um combate com raio, golpe e tiro; quatro personagens chibi em pixel art; um gato de capa de chuva; e um jogo de rolagem lateral, pronto para Godot, Unity, Phaser e Aseprite](docs/hero.pt-BR.gif)
 
 <p align="center"><i>No alto à esquerda: o GPT, quando pedimos uma caminhada, do jeito que saiu. Todo o resto é saída do próprio SpriteCast.</i></p>
 

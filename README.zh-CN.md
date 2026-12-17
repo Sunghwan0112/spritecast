@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上方：只用 GPT / Nano Banana 对比 SpriteCast。单独画时每帧朝向都在变、姿势重复，没有影子，只有一个方向；SpriteCast 保持同一朝向、步伐连贯，带 3D 影子。下方：一句描述穿黄色雨衣女孩的话和她的正面、侧面、背面三视图；走路的 3D 人偶；在它上面画出的女孩，以及同样走法的 Lv 5、Lv 10 骑士造型；用剑、闪电突进和手枪战斗；带影子朝 8 个方向行走的女大学生；四个 Q 版像素角色；还有可导出到 Godot、Unity、Phaser、Aseprite 的横版游戏画面](docs/hero.zh-CN.gif)
+![左：只用 gpt-image-2.6 和 Nano Banana 3 画的走路——每帧朝向都在变、姿势重复、没有影子、只有一个方向。右：SpriteCast——穿黄色雨衣的女孩在等距地面上绕着像素树向 8 个方向走，每个方向都有 3D 影子；画在 3D 人偶上，从 Lv 1 换装到 Lv 10 骑士，步伐不变；闪电冲刺、斩击和射击的战斗；四个 Q 版像素角色；穿雨衣的猫；横版游戏画面（Godot·Unity·Phaser·Aseprite）](docs/hero.zh-CN.gif)
 
 <p align="center"><i>左上是让 GPT 画走路、原样输出的结果。其余每一张都是 SpriteCast 自己生成的。</i></p>
 

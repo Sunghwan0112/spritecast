@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![上: GPT と Nano Banana だけ と SpriteCast の比較。単独だとフレームごとに向きが変わり、同じポーズを繰り返し、影なし、1方向だけ。SpriteCast は向きが一定で歩きが続き、3Dの影がある。下: 黄色いレインコートの女の子を説明する一文とその前・横・後ろのターンアラウンド、歩く3Dマネキン、その上に描いた女の子と、同じ歩きのまま Lv 5・Lv 10 の騎士になった姿、剣・稲妻の突進・拳銃で戦う姿、影つきで8方向に歩く女子大生、ちびキャラのピクセルアート4人、そして Godot・Unity・Phaser・Aseprite に書き出せる横スクロールゲームの画面](docs/hero.ja.gif)
+![左: gpt-image-2.6 と Nano Banana 3 だけの歩き - フレームごとに向きが変わり、ポーズが繰り返され、影なしの1方向。右: SpriteCast - 黄色いレインコートの女の子がアイソメの床でピクセルの木の周りを8方向に歩き、それぞれに3Dの影。3Dマネキンの上に描き、Lv 1 から Lv 10 の騎士まで衣装を変えても同じ歩き、稲妻ダッシュ・斬り・射撃のバトル、ちびピクセルキャラ4人、レインコートの猫、横スクロールゲーム(Godot・Unity・Phaser・Aseprite)](docs/hero.ja.gif)
 
 <p align="center"><i>左上は GPT に歩きを頼んで出てきたそのまま。ほかはすべて SpriteCast が作ったものです。</i></p>
 

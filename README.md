@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![On top, GPT and Nano Banana alone against SpriteCast: drawn alone, the facing turns from frame to frame and the poses repeat, no shadow, one direction; SpriteCast keeps one facing and a real step, with a 3D shadow. Below, how SpriteCast works: a sentence describing a girl in a yellow raincoat, with her turnaround - front, side and back; a 3D mannequin walking; the girl drawn over it, then as a knight at Lv 5 and Lv 10 with the same walk; her fighting with a sword, a lightning dash and a pistol; a university student walking in 8 directions with shadows; four chibi pixel-art characters; and the girl in a side-scrolling game, ready for Godot, Unity, Phaser and Aseprite](docs/hero.gif)
+![On the left, gpt-image-2.6 and Nano Banana 3 alone: the facing turns from frame to frame and the poses repeat, no shadow, one direction. On the right, SpriteCast: the girl in a yellow raincoat walking in 8 directions round a pixel-art tree on an isometric floor, each with its 3D shadow; drawn on a 3D mannequin and re-dressed from Lv 1 to a Lv 10 knight with the same walk; a fight with a lightning dash, a slash and a shot; four chibi pixel-art characters; a tabby cat in a raincoat walking; and the girl in a side-scrolling game, ready for Godot, Unity, Phaser and Aseprite](docs/hero.gif)
 
 <p align="center"><i>Top left: GPT asked for a walk, as it came out. Everything else: SpriteCast's own output.</i></p>
 

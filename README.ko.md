@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/banner.gif" alt="SpriteCast" width="100%"></h1>
 
-![위: GPT·나노 바나나만으로 vs SpriteCast. 혼자 그리면 프레임마다 방향이 바뀌고 같은 포즈가 반복되며, 그림자 없이 한 방향뿐이고, SpriteCast는 한 방향을 지키며 걸음이 이어지고 3D 그림자가 있음. 아래: 노란 비옷 소녀를 설명하는 한 문장과 그 소녀의 앞·옆·뒤 턴어라운드, 걷는 3D 마네킹, 그 위에 그린 소녀와 같은 걸음의 Lv 5·Lv 10 기사 모습, 칼·번개 돌진·권총으로 싸우는 모습, 그림자와 함께 8방향으로 걷는 여대생, 치비 픽셀아트 캐릭터 넷, 그리고 Godot·Unity·Phaser·Aseprite로 내보내는 횡스크롤 게임 화면](docs/hero.ko.gif)
+![왼쪽: gpt-image-2.6과 나노 바나나 3만으로 그린 걷기 - 프레임마다 방향이 바뀌고 포즈가 반복되며, 그림자 없이 한 방향뿐. 오른쪽: SpriteCast - 노란 비옷 소녀가 아이소 바닥의 픽셀 나무 둘레를 8방향으로 걷고 방향마다 3D 그림자가 있음. 3D 마네킹 위에 그려 Lv 1부터 Lv 10 기사까지 옷을 바꿔도 같은 걸음, 번개 대시·베기·사격 전투, 치비 픽셀 캐릭터 넷, 비옷 입은 고양이, 횡스크롤 게임 화면(Godot·Unity·Phaser·Aseprite)](docs/hero.ko.gif)
 
 <p align="center"><i>왼쪽 위는 GPT에 걸음을 부탁해서 나온 그대로예요. 나머지는 전부 SpriteCast가 만든 결과물이에요.</i></p>
 
